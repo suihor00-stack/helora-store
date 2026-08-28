@@ -21,6 +21,8 @@ import heroImage from '../attached_assets/generated_images/aurelia-hero.jpg';
 import necklaceImage from '../attached_assets/generated_images/aurelia-necklace.jpg';
 import hoopsImage from '../attached_assets/generated_images/aurelia-hoops.jpg';
 import { fetchProducts } from '@/lib/store-data';
+import { CheckoutDrawer } from '@/components/checkout-drawer';
+import { orderStatus } from '@/lib/checkout';
 
 const queryClient = new QueryClient();
 
@@ -196,6 +198,28 @@ function AppStorefront() {
   const [storyOpen, setStoryOpen] = useState(false);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [bag, setBag] = useState<BagLine[]>([]);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [paidOrder, setPaidOrder] = useState<{ no: string; status: string } | null>(null);
+
+  useEffect(() => {
+    // Stripe 付完會把客人送回 /?order=HEL-…&paid=1
+    const params = new URLSearchParams(window.location.search);
+    const orderNo = params.get('order');
+
+    if (params.get('cancelled') === '1') {
+      // 中途反悔 —— 購物車留著，只把網址清乾淨
+      window.history.replaceState(null, '', window.location.pathname);
+      return;
+    }
+    if (!orderNo || params.get('paid') !== '1') return;
+
+    setBag([]);
+    window.history.replaceState(null, '', window.location.pathname);
+    // 不完全相信轉址，跟資料庫確認一次真的收到錢了沒
+    orderStatus(orderNo).then((status) => {
+      setPaidOrder({ no: orderNo, status: status || 'pending_payment' });
+    });
+  }, []);
   const [products, setProducts] = useState<Product[]>(seedProducts);
 
   useEffect(() => {
@@ -463,8 +487,35 @@ function AppStorefront() {
             {bag.length === 0 ? (
               <div className="empty-bag" data-testid="status-empty-bag"><div className="empty-bag-mark"><ShoppingBag size={24} strokeWidth={1} /></div><h3>Your bag is waiting.</h3><p>Pieces you love will live here.</p><button className="text-button" type="button" onClick={() => { setBagOpen(false); scrollToPieces(); }} data-testid="button-browse-bag">Browse the collection <ArrowRight size={15} /></button></div>
             ) : (
-              <><div className="bag-lines">{bag.map((item) => <div className="bag-line" key={item.id} data-testid={`row-bag-item-${item.id}`}><img src={item.image} alt="" /><div className="bag-line-copy"><h3>{item.name}</h3><p>{money(item.price)}</p><div className="quantity-control"><button type="button" onClick={() => updateQuantity(item.id, -1)} aria-label={`Decrease ${item.name} quantity`} data-testid={`button-decrease-${item.id}`}><Minus size={13} /></button><span data-testid={`text-quantity-${item.id}`}>{item.quantity}</span><button type="button" onClick={() => updateQuantity(item.id, 1)} aria-label={`Increase ${item.name} quantity`} data-testid={`button-increase-${item.id}`}><Plus size={13} /></button></div></div><span className="bag-line-total">{money(item.price * item.quantity)}</span></div>)}</div><div className="bag-summary"><div><span>Subtotal</span><strong>{money(bagTotal)}</strong></div><p>Shipping calculated at checkout. Complimentary over $150.</p><button className="dark-button checkout-button" type="button" onClick={() => setBagOpen(false)} data-testid="button-checkout">Continue to checkout <ArrowRight size={16} /></button></div></>
+              <><div className="bag-lines">{bag.map((item) => <div className="bag-line" key={item.id} data-testid={`row-bag-item-${item.id}`}><img src={item.image} alt="" /><div className="bag-line-copy"><h3>{item.name}</h3><p>{money(item.price)}</p><div className="quantity-control"><button type="button" onClick={() => updateQuantity(item.id, -1)} aria-label={`Decrease ${item.name} quantity`} data-testid={`button-decrease-${item.id}`}><Minus size={13} /></button><span data-testid={`text-quantity-${item.id}`}>{item.quantity}</span><button type="button" onClick={() => updateQuantity(item.id, 1)} aria-label={`Increase ${item.name} quantity`} data-testid={`button-increase-${item.id}`}><Plus size={13} /></button></div></div><span className="bag-line-total">{money(item.price * item.quantity)}</span></div>)}</div><div className="bag-summary"><div><span>Subtotal</span><strong>{money(bagTotal)}</strong></div><p>Shipping calculated at checkout. Complimentary over $150.</p><button className="dark-button checkout-button" type="button" onClick={() => { setBagOpen(false); setCheckoutOpen(true); }} data-testid="button-checkout">Continue to checkout <ArrowRight size={16} /></button></div></>
             )}
+          </aside>
+        </div>
+      )}
+
+      <CheckoutDrawer
+        open={checkoutOpen}
+        onClose={() => setCheckoutOpen(false)}
+        items={bag.map((line) => ({ id: line.id, qty: line.quantity }))}
+        total={money(bagTotal)}
+        itemCount={bagCount}
+      />
+
+      {paidOrder && (
+        <div className="bag-layer" role="dialog" aria-modal="true" data-testid="dialog-paid">
+          <button className="bag-scrim" type="button" aria-label="Close" onClick={() => setPaidOrder(null)} />
+          <aside className="quick-view paid-note">
+            <button className="modal-close" type="button" onClick={() => setPaidOrder(null)} aria-label="Close">
+              <X size={16} />
+            </button>
+            <p className="eyebrow">{paidOrder.status === 'paid' ? 'Payment received' : 'Payment processing'}</p>
+            <h2>{paidOrder.status === 'paid' ? 'Thank you.' : 'Almost there.'}</h2>
+            <p>
+              {paidOrder.status === 'paid'
+                ? 'Your order is confirmed. We’ll email tracking details once it ships.'
+                : 'Your bank hasn’t confirmed the payment yet — this can take a few minutes with online banking. We’ll email you as soon as it clears.'}
+            </p>
+            <p className="paid-order-no">Order {paidOrder.no}</p>
           </aside>
         </div>
       )}
