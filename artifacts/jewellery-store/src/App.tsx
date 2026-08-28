@@ -424,22 +424,102 @@ function AppStorefront() {
       )}
 
       {storyOpen && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="story-title" data-testid="dialog-our-story">
-          <article className="story-view">
-            <button className="modal-close" type="button" onClick={() => setStoryOpen(false)} data-testid="button-close-story" aria-label="Close our story"><X size={19} /></button>
+        <div className="modal-backdrop about-backdrop" role="dialog" aria-modal="true" aria-labelledby="story-title" data-testid="dialog-our-story">
+          <article className="story-view about-view">
+            <button className="modal-close" type="button" onClick={() => setStoryOpen(false)} data-testid="button-close-story" aria-label="Close about page"><X size={19} /></button>
             <div className="story-kicker">
-              <span className="eyebrow">Our story / 01</span>
+              <span className="eyebrow">HELORA / About</span>
               <span className="story-mark">✦</span>
             </div>
-            <div className="story-copy">
-              <h2 id="story-title">Wear Your <em>Aura.</em></h2>
-              <p>When I first entered the corporate world, my love for dressing up and jewellery earned me the nickname “butterfly.” I was once told to tone it down — to look more professional and less expressive.</p>
-              <p>It made me wonder:</p>
-              <p className="story-question">Why should we become less of ourselves just to fit someone else's idea of who we should be?</p>
-              <p>That thought became HELORA.</p>
-              <p>We create jewellery not to change who you are, but to reflect who you already are — pieces you choose because they feel like you, not because they seek anyone else's approval.</p>
-              <p>And I learned something along the way: when you feel free to be yourself, you quietly give others permission to do the same.</p>
-              <p className="story-closing">You were never meant to blend in.<br /><strong>Wear Your Aura.</strong></p>
+            <div className="about-content">
+              <section className="about-hero" aria-labelledby="story-title">
+                <p className="about-hero-wordmark">HELORA</p>
+                <h2 id="story-title">Wear Your <em>Aura.</em></h2>
+                <p className="about-hero-copy">Jewellery that reflects who you already are.</p>
+                <button className="text-button" type="button" onClick={() => document.getElementById('about-philosophy')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} data-testid="button-discover-helora">
+                  Discover HELORA <ArrowRight size={15} />
+                </button>
+              </section>
+
+              <section className="about-section about-philosophy" id="about-philosophy" aria-labelledby="about-philosophy-title">
+                <div className="about-section-label"><span className="eyebrow">Our philosophy</span><span>02</span></div>
+                <h3 id="about-philosophy-title">There is something about you<br />that can’t be copied.</h3>
+                <div className="about-section-copy">
+                  <p className="about-lead">Not just how you look,<br />but how you carry yourself.<br />Your energy.<br />Your presence.<br />Your aura.</p>
+                  <p>HELORA is inspired by halo + aura — the light that is seen and the individuality that is felt.</p>
+                  <p>Jewellery does not create your shine. It simply gives you another way to wear it.</p>
+                  <p className="about-closing-line">Wear Your Aura.</p>
+                </div>
+              </section>
+
+              <section className="about-section about-meaning" aria-labelledby="about-meaning-title">
+                <div className="about-section-label"><span className="eyebrow">The meaning</span><span>03</span></div>
+                <div className="about-meaning-grid">
+                  <h3 id="about-meaning-title">HALO + AURA<br /><em>= HELORA</em></h3>
+                  <p>Halo represents the light that surrounds you.<br /><br />Aura is the presence that makes you unmistakably you.<br /><br />Together, they inspired HELORA — a name that celebrates both what is seen and what is felt.</p>
+                </div>
+              </section>
+
+              <section className="about-section about-product" aria-labelledby="about-product-title">
+                <div className="about-section-label"><span className="eyebrow">Designed to be yours</span><span>04</span></div>
+                <h3 id="about-product-title">Made to be worn your way.</h3>
+                <div className="about-section-copy">
+                  <p>HELORA creates modern jewellery with distinctive details and refined proportions — pieces designed to become part of your everyday style.</p>
+                  <p>They are not made to define you.<br /><strong>You make them yours.</strong></p>
+                </div>
+              </section>
+
+              <section className="about-section about-founder" aria-labelledby="about-founder-title">
+                <div className="about-section-label"><span className="eyebrow">A note from our founder</span><span>05</span></div>
+                <div className="about-founder-grid">
+                  <h3 id="about-founder-title">A little more<br /><em>of yourself.</em></h3>
+                  <div className="about-section-copy">
+                    <p>When I first entered the corporate world, my love for dressing up and jewellery earned me the nickname “butterfly.”</p>
+                    <p>I was once told to tone it down — to look more professional and less expressive.</p>
+                    <p>It left me with one question:</p>
+                    <p className="about-question">Why should we become less of ourselves just to fit someone else’s idea of who we should be?</p>
+                    <p>That thought became HELORA.</p>
+                    <p>I wanted to create jewellery people choose for themselves — not for anyone else’s approval, but simply because it feels like them.</p>
+                    <p>And over time, I noticed something unexpected: the people around me began expressing themselves more too.</p>
+                    <p>Perhaps being yourself does more than make you feel good. Sometimes, it gives someone else permission to do the same.</p>
+                    <p className="about-signoff">Founder of HELORA</p>
+                  </div>
+                </div>
+              </section>
+
+              <section className="about-belief" aria-label="HELORA belief statement">
+                <p>You never needed permission<br />to be yourself.</p>
+                <p>Wear what feels like you.</p>
+                <strong>HELORA</strong>
+                <span>Wear Your Aura.</span>
+              </section>
+
+              <section className="about-section about-trust" aria-labelledby="about-trust-title">
+                <div className="about-section-label"><span className="eyebrow">Quality / trust</span><span>07</span></div>
+                <div className="about-trust-heading">
+                  <h3 id="about-trust-title">Good things,<br /><em>made to stay.</em></h3>
+                  <p>What you wear should feel as considered as why you chose it.</p>
+                </div>
+                <div className="about-trust-grid">
+                  <div><span className="about-fact-number">01</span><h4>Materials</h4><p>14k recycled gold, sterling silver vermeil and freshwater pearls across the current edit.</p></div>
+                  <div><span className="about-fact-number">02</span><h4>Made by hand</h4><p>Pieces are hand-finished in our London studio, with the marks of their making left visible.</p></div>
+                  <div><span className="about-fact-number">03</span><h4>Made for keeping</h4><p>Adjustable chains, light hoops and polished surfaces are designed for everyday wear and care.</p></div>
+                </div>
+              </section>
+
+              <section className="about-final-cta" aria-labelledby="about-final-title">
+                <p className="eyebrow">Find your piece</p>
+                <h3 id="about-final-title">Your style.<br />Your story.<br /><em>Your aura.</em></h3>
+                <p>Find the pieces that feel like you.</p>
+                <div className="about-cta-actions">
+                  <button className="dark-button" type="button" onClick={() => { setStoryOpen(false); scrollToPieces(); }} data-testid="button-shop-jewellery">
+                    Shop Jewellery <ArrowRight size={16} />
+                  </button>
+                  <button className="text-button" type="button" onClick={() => { setStoryOpen(false); setActiveCategory('All pieces'); scrollToPieces(); }} data-testid="button-explore-collections">
+                    Explore Collections <ArrowRight size={15} />
+                  </button>
+                </div>
+              </section>
             </div>
           </article>
         </div>
