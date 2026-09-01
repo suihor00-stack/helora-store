@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Heart,
   Menu,
   Minus,
@@ -106,6 +108,15 @@ const seedProducts: Product[] = [
 
 const categories = ['All pieces', 'Necklaces', 'Earrings', 'Rings'];
 
+const heroSlides = [
+  { image: heroImage, label: 'Objects with a pulse' },
+  { image: necklaceImage, label: 'A small, luminous anchor' },
+  { image: hoopsImage, label: 'Everyday, with a little edge' },
+  { image: heroImage, label: 'Made to gather stories' },
+  { image: necklaceImage, label: 'A quiet thing to keep' },
+  { image: hoopsImage, label: 'Considered in every curve' },
+];
+
 function money(value: number) {
    return `RM ${value.toLocaleString('en-US')}`;
 }
@@ -194,6 +205,7 @@ function AppStorefront() {
   const [mobileNav, setMobileNav] = useState(false);
   const [quickProduct, setQuickProduct] = useState<Product | null>(null);
   const [storyOpen, setStoryOpen] = useState(false);
+  const [heroSlide, setHeroSlide] = useState(0);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [bag, setBag] = useState<BagLine[]>([]);
   const [products, setProducts] = useState<Product[]>(seedProducts);
@@ -246,6 +258,10 @@ function AppStorefront() {
     document.getElementById('pieces')?.scrollIntoView({ behavior: 'smooth' });
   }
 
+  function changeHeroSlide(direction: number) {
+    setHeroSlide((current) => (current + direction + heroSlides.length) % heroSlides.length);
+  }
+
   return (
     <div className="helora-app">
       <div className="announcement-bar">
@@ -274,10 +290,16 @@ function AppStorefront() {
           <IconButton label="Search" onClick={() => setSearchOpen(true)} testId="button-open-search"><Search size={18} strokeWidth={1.5} /></IconButton>
           <IconButton label="Open wishlist" onClick={() => { setQuery(''); scrollToPieces(); }} testId="button-open-wishlist" active={favorites.length > 0}><Heart size={18} strokeWidth={1.5} /></IconButton>
           <button className="bag-button" type="button" onClick={() => setBagOpen(true)} data-testid="button-open-bag">
-            Bag <span className="bag-count">{bagCount}</span>
+            <ShoppingBag size={17} strokeWidth={1.5} /> <span>Bag</span> <span className="bag-count">{bagCount}</span>
           </button>
         </div>
       </header>
+
+      <div className="trust-strip" aria-label="HELORA service promises">
+        <span><strong>01</strong> Complimentary over RM 150</span>
+        <span><strong>02</strong> Hand-finished in London</span>
+        <span><strong>03</strong> Recycled gold &amp; responsible stones</span>
+      </div>
 
       <main>
         <section className="hero-section">
@@ -285,13 +307,41 @@ function AppStorefront() {
             <p className="eyebrow">A small jewellery house</p>
             <h1>Keep what<br /><em>matters.</em></h1>
             <p className="hero-intro">Jewellery for the life you are already living. Made by hand, meant to gather stories.</p>
-            <button className="dark-button" type="button" onClick={scrollToPieces} data-testid="button-shop-new">
-              Shop the new collection <ArrowRight size={16} />
-            </button>
+            <div className="hero-actions">
+              <button className="dark-button hero-cta" type="button" onClick={scrollToPieces} data-testid="button-shop-new">
+                Shop the new collection <ArrowRight size={17} />
+              </button>
+              <button className="text-button hero-secondary" type="button" onClick={() => { setActiveCategory('All pieces'); scrollToPieces(); }} data-testid="button-view-best-sellers">
+                View best sellers <ArrowRight size={15} />
+              </button>
+            </div>
+            <p className="hero-proof">Hand-finished in London <span>·</span> Complimentary shipping over RM 150</p>
           </div>
           <div className="hero-visual reveal-in">
-            <img src={heroImage} alt="HELORA gold jewellery arranged in warm afternoon light" />
-            <div className="image-caption"><span>01 / 06</span><span>Objects with a pulse</span></div>
+            <img src={heroSlides[heroSlide].image} alt={`HELORA jewellery — ${heroSlides[heroSlide].label}`} />
+            <div className="hero-carousel-controls" aria-label="Hero image carousel controls">
+              <button type="button" className="carousel-arrow" onClick={() => changeHeroSlide(-1)} aria-label="Previous hero image" data-testid="button-hero-previous">
+                <ChevronLeft size={17} strokeWidth={1.4} />
+              </button>
+              <div className="carousel-dots" role="tablist" aria-label="Choose hero image">
+                {heroSlides.map((slide, index) => (
+                  <button
+                    key={`${slide.label}-${index}`}
+                    type="button"
+                    className={`carousel-dot ${heroSlide === index ? 'is-active' : ''}`}
+                    onClick={() => setHeroSlide(index)}
+                    aria-label={`Show hero image ${index + 1}`}
+                    aria-selected={heroSlide === index}
+                    role="tab"
+                    data-testid={`button-hero-slide-${index + 1}`}
+                  />
+                ))}
+              </div>
+              <button type="button" className="carousel-arrow" onClick={() => changeHeroSlide(1)} aria-label="Next hero image" data-testid="button-hero-next">
+                <ChevronRight size={17} strokeWidth={1.4} />
+              </button>
+            </div>
+            <div className="image-caption"><span>{String(heroSlide + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')}</span><span>{heroSlides[heroSlide].label}</span></div>
           </div>
           <div className="hero-note">EST.<br />2018<br /><span>London</span></div>
         </section>
