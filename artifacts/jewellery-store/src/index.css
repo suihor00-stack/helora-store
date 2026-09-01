@@ -1105,6 +1105,16 @@ h2 { font: clamp(49px, 6vw, 90px)/.85 var(--app-font-serif); letter-spacing: -.0
 .stone-enquiry { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 5px; }
 .stone-enquiry p { font-size: 12px; color: #718078; }
 .stone-enquiry input { border: 0; border-bottom: 1px solid var(--ink); background: none; width: 100%; padding: 12px 0; outline: 0; margin: 6px 0 15px; font-size: 13px; }
+.stone-enquiry-layer { position: fixed; z-index: 80; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.stone-enquiry-scrim { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(30,51,46,.54); backdrop-filter: blur(3px); }
+.stone-enquiry-panel { position: relative; width: min(460px, calc(100vw - 40px)); background: var(--shell); padding: 58px 48px 46px; box-shadow: 0 25px 70px rgba(20,35,31,.26); animation: enquiry-panel-in .35s cubic-bezier(.2,.7,.2,1); }
+.stone-enquiry-panel .eyebrow { margin: 0 38px 25px 0; color: var(--clay); }
+.stone-enquiry-panel h2 { margin: 0 0 18px; color: var(--ink); font: italic 48px/.92 var(--app-font-serif); letter-spacing: -.045em; }
+.stone-enquiry-panel > p:not(.eyebrow) { margin: 0; max-width: 315px; color: #65766e; font-size: 12px; line-height: 1.65; }
+.stone-enquiry-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 38px; }
+.stone-enquiry-options a { min-height: 51px; padding: 0 15px; border: 1px solid var(--line); color: var(--ink); display: flex; align-items: center; justify-content: space-between; font: 9px var(--app-font-mono); text-transform: uppercase; text-decoration: none; transition: color .2s, background .2s, border-color .2s; }
+.stone-enquiry-options a:hover { border-color: var(--moss); background: var(--moss); color: var(--shell); }
+@keyframes enquiry-panel-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .stone-related { max-width: 1180px; margin: 140px auto 0; border-top: 1px solid var(--line); padding-top: 30px; }
 .stone-related h2 { font-size: 62px; margin-bottom: 30px; }
 .stone-related > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -1127,6 +1137,10 @@ h2 { font: clamp(49px, 6vw, 90px)/.85 var(--app-font-serif); letter-spacing: -.0
   .stone-detail { display: block; margin-top: 25px; }
   .stone-info { padding-top: 52px; }
   .stone-info h1 { font-size: 74px; }
+  .stone-enquiry-layer { align-items: flex-end; padding: 0; }
+  .stone-enquiry-panel { width: 100%; padding: 48px 25px 35px; }
+  .stone-enquiry-panel h2 { font-size: 42px; }
+  .stone-enquiry-options { grid-template-columns: 1fr; }
   .stone-related { margin-top: 85px; }
   .stone-related h2 { font-size: 52px; }
   .stone-related > div { gap: 10px; }

@@ -69,7 +69,7 @@ const localeCopy: Record<Locale, {
   footer: { tagline: string; explore: string; visit: string; studio: string; legal: string; contact: string; ourStory: string; journal: string; care: string; terms: string; privacy: string; shipping: string; returns: string; cookies: string; madeSlowly: string };
 }> = {
   en: {
-    nav: { necklaces: 'Necklaces', earrings: 'Earrings', rings: 'Rings', looseStones: 'Loose stones', all: 'All pieces' },
+    nav: { necklaces: 'Necklaces', earrings: 'Earrings', rings: 'Rings', looseStones: 'Stone library', all: 'All pieces' },
     hero: { eyebrow: 'Designed & made in Malaysia', before: 'Keep what ', emphasis: 'matters.', intro: 'For the light you carry through ordinary days.', cta: 'Find your piece', note: 'Handmade in Malaysia since 2018' },
     announcement: 'Complimentary shipping on orders over RM 150',
     bag: 'Bag',
@@ -78,7 +78,7 @@ const localeCopy: Record<Locale, {
     footer: { tagline: 'Jewellery for keeping.', explore: 'Explore', visit: 'Visit', studio: 'Studio', legal: 'Legal', contact: 'Contact us', ourStory: 'Our Story', journal: 'Journal', care: 'Care Guide', terms: 'Terms & Conditions', privacy: 'Privacy Policy', shipping: 'Shipping Policy', returns: 'Refund & Return Policy', cookies: 'Cookie Policy', madeSlowly: 'Made slowly, worn often.' },
   },
   ms: {
-    nav: { necklaces: 'Kalung', earrings: 'Anting-anting', rings: 'Cincin', looseStones: 'Batu lepas', all: 'Semua karya' },
+    nav: { necklaces: 'Kalung', earrings: 'Anting-anting', rings: 'Cincin', looseStones: 'Perpustakaan batu', all: 'Semua karya' },
     hero: { eyebrow: 'Direka & dibuat di Malaysia', before: 'Simpan yang ', emphasis: 'bermakna.', intro: 'Untuk cahaya yang menemani hari-hari biasa.', cta: 'Cari pilihan anda', note: 'Dibuat tangan di Malaysia sejak 2018' },
     announcement: 'Penghantaran percuma untuk pesanan melebihi RM 150',
     bag: 'Beg',
@@ -394,7 +394,7 @@ function LooseStoneCard({ stone, onAdd, onOpen }: { stone: LooseStone; onAdd: ()
   </article>;
 }
 
-function LooseStonesPage({ addToBag }: { addToBag: (product: Product) => void }) {
+function LooseStonesPage({ addToBag, basePath = '/loose-stones' }: { addToBag: (product: Product) => void; basePath?: string }) {
   const [, setLocation] = useLocation();
   const [colour, setColour] = useState('All');
   const [shape, setShape] = useState<LooseShape | 'All'>('All');
@@ -405,20 +405,21 @@ function LooseStonesPage({ addToBag }: { addToBag: (product: Product) => void })
   const clear = () => { setColour('All'); setShape('All'); setMaxCarat(2); };
   return <div className="loose-page">
     <JournalHeader locale="en" />
-    <section className="loose-intro"><div><p className="eyebrow">The loose stone counter / 01</p><h1>Loose Stones</h1></div><p className="loose-subtitle">Precision-cut moissanite, available in every colour and shape.</p></section>
+    <section className="loose-intro"><div><p className="eyebrow">The stone library / 01</p><h1>Stone Library</h1></div><p className="loose-subtitle">Precision-cut moissanite, in every colour and shape.</p></section>
     <section className="loose-counter"><aside className="loose-filters">
       <div className="filter-heading"><span>Refine selection</span><button type="button" onClick={clear} data-testid="button-clear-stone-filters">Clear</button></div>
       <fieldset><legend>Colour</legend><div className="colour-swatches">{colours.map(c => <button key={c.name} type="button" title={c.name} aria-label={`Colour ${c.name}`} className={`colour-swatch ${colour === c.name ? 'selected' : ''}`} style={c.name === 'All' ? undefined : { background: c.value }} onClick={() => setColour(c.name)} data-testid={`filter-colour-${c.name.toLowerCase()}`}><span>{c.name === 'All' ? 'All' : ''}</span></button>)}</div><small>{colour}</small></fieldset>
       <fieldset><legend>Shape</legend><div className="shape-filters">{shapes.map(s => <button key={s} type="button" className={shape === s ? 'selected' : ''} onClick={() => setShape(shape === s ? 'All' : s)} data-testid={`filter-shape-${s}`}><LooseShapeIcon shape={s} /><span>{s}</span></button>)}</div></fieldset>
       <fieldset><legend>Carat / size</legend><div className="range-label"><span>0.50 ct</span><strong>Up to {maxCarat.toFixed(2)} ct</strong></div><input type="range" min=".5" max="2" step=".25" value={maxCarat} onChange={e => setMaxCarat(Number(e.target.value))} data-testid="input-carat-range" /></fieldset>
-    </aside><div className="loose-results"><div className="loose-results-head"><span>{filtered.length} stones</span><span>Showing available selection</span></div>{filtered.length ? <div className="loose-grid">{filtered.map(stone => <LooseStoneCard key={stone.id} stone={stone} onAdd={() => addToBag(stoneAsProduct(stone))} onOpen={() => setLocation(`/loose-stones/${stone.id}`)} />)}</div> : <div className="loose-empty"><p className="eyebrow">No matching stones</p><h2>Open the filter a little.</h2><button className="text-button" type="button" onClick={clear}>Clear selection <ArrowRight size={14} /></button></div>}</div></section>
+    </aside><div className="loose-results"><div className="loose-results-head"><span>{filtered.length} stones</span><span>Showing available selection</span></div>{filtered.length ? <div className="loose-grid">{filtered.map(stone => <LooseStoneCard key={stone.id} stone={stone} onAdd={() => addToBag(stoneAsProduct(stone))} onOpen={() => setLocation(`${basePath}/${stone.id}`)} />)}</div> : <div className="loose-empty"><p className="eyebrow">No matching stones</p><h2>Open the filter a little.</h2><button className="text-button" type="button" onClick={clear}>Clear selection <ArrowRight size={14} /></button></div>}</div></section>
   </div>;
 }
 
-function LooseStoneDetailPage({ addToBag }: { addToBag: (product: Product) => void }) {
+function LooseStoneDetailPage({ addToBag, basePath = '/loose-stones', stoneId }: { addToBag: (product: Product) => void; basePath?: string; stoneId?: string }) {
   const [, params] = useRoute('/loose-stones/:id');
   const [, setLocation] = useLocation();
-  const stone = looseStones.find(s => s.id === params?.id) ?? looseStones[0];
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const stone = looseStones.find(s => s.id === (stoneId ?? params?.id)) ?? looseStones[0];
   const [activeMedia, setActiveMedia] = useState(0);
   const mediaItems = [
     { label: 'Front', src: stone.primary, kind: 'image' as const },
@@ -428,10 +429,52 @@ function LooseStoneDetailPage({ addToBag }: { addToBag: (product: Product) => vo
     ...(stone.video ? [{ label: 'Video', src: stone.video, kind: 'video' as const }] : []),
   ];
   const selectedMedia = mediaItems[activeMedia] ?? mediaItems[0];
-  return <div className="stone-detail-page"><JournalHeader locale="en" /><button className="detail-back" type="button" onClick={() => setLocation('/loose-stones')} data-testid="button-back-loose-stones"><ChevronLeft size={15} /> Loose stones</button><main className="stone-detail">
+  return <div className="stone-detail-page"><JournalHeader locale="en" /><button className="detail-back" type="button" onClick={() => setLocation(basePath)} data-testid="button-back-loose-stones"><ChevronLeft size={15} /> Stone library</button><main className="stone-detail">
     <section className="stone-media-panel"><div className="stone-main-media">{selectedMedia.kind === 'video' ? <video src={selectedMedia.src} autoPlay loop muted controls playsInline aria-label={`${stone.name} rotating video`} /> : <img src={selectedMedia.src} alt={`${stone.name} ${selectedMedia.label.toLowerCase()} temporary media`} />}</div><div className="stone-thumbs">{mediaItems.map((item, index) => <button key={item.label} type="button" className={activeMedia === index ? 'selected' : ''} onClick={() => setActiveMedia(index)} data-testid={`button-media-${item.label.toLowerCase()}`}>{item.kind === 'video' ? <span className="stone-video-thumb">Video</span> : <img src={item.src} alt="" />}<span>{item.label}</span></button>)}</div><p className="media-note">Temporary finished-jewellery media — macro stone assets can be added to this product record.</p></section>
-    <section className="stone-info"><p className="eyebrow">Loose stone / {stone.id}</p><h1>{stone.name}</h1><p className="stone-lead">A single {stone.colourName.toLowerCase()} moissanite, cut for a clean, quiet flash.</p><div className="stone-price">RM {stone.priceFrom}–{stone.priceTo}</div><div className="stone-actions"><button className="dark-button" type="button" onClick={() => addToBag(stoneAsProduct(stone))} data-testid="button-add-detail-stone">Add to bag <ShoppingBag size={15} /></button><button className="light-stone-button" type="button" onClick={() => document.getElementById('stone-enquiry')?.scrollIntoView({ behavior: 'smooth' })} data-testid="button-enquire-stone">Enquire about this stone <ArrowRight size={14} /></button></div><div className="stone-specs"><h2>Specifications</h2><dl><div><dt>Shape</dt><dd>{stone.shape}</dd></div><div><dt>Carat Weight</dt><dd>{stone.carat.toFixed(2)} ct</dd></div><div><dt>Dimensions (mm)</dt><dd>{stone.dimensions}</dd></div><div><dt>Colour Grade</dt><dd>{stone.colourName}</dd></div><div><dt>Cut Grade</dt><dd>{stone.cut}</dd></div><div><dt>Origin (Lab-grown)</dt><dd>Lab-grown</dd></div></dl><p className="quality-note">Each stone is individually inspected for brilliance, symmetry and cut precision before it leaves our studio.</p></div><form id="stone-enquiry" className="stone-enquiry" onSubmit={e => { e.preventDefault(); (e.currentTarget.querySelector('button') as HTMLButtonElement).textContent = 'Enquiry received'; }}><h2>Need a second opinion?</h2><p>Tell us what you are making and our studio will help you compare.</p><input required placeholder="Your email" type="email" aria-label="Your email" data-testid="input-stone-enquiry-email" /><button className="text-button" type="submit" data-testid="button-submit-stone-enquiry">Send enquiry <ArrowRight size={14} /></button></form></section>
-  </main><section className="stone-related"><p className="eyebrow">A considered pairing</p><h2>You may also like</h2><div>{looseStones.filter(s => s.id !== stone.id).slice(0, 3).map(s => <button type="button" key={s.id} onClick={() => setLocation(`/loose-stones/${s.id}`)}><img src={s.primary} alt="" /><span>{s.name}</span></button>)}</div></section></div>;
+    <section className="stone-info">
+      <p className="eyebrow">Loose stone / {stone.id}</p>
+      <h1>{stone.name}</h1>
+      <p className="stone-lead">A single {stone.colourName.toLowerCase()} moissanite, cut for a clean, quiet flash.</p>
+      <div className="stone-price">RM {stone.priceFrom}–{stone.priceTo}</div>
+      <div className="stone-actions">
+        <button className="dark-button" type="button" onClick={() => addToBag(stoneAsProduct(stone))} data-testid="button-add-detail-stone">Add to bag <ShoppingBag size={15} /></button>
+        <button className="light-stone-button" type="button" onClick={() => setEnquiryOpen(true)} data-testid="button-enquire-stone">Enquire about this stone <ArrowRight size={14} /></button>
+      </div>
+      <div className="stone-specs">
+        <h2>Specifications</h2>
+        <dl>
+          <div><dt>Shape</dt><dd>{stone.shape}</dd></div>
+          <div><dt>Carat Weight</dt><dd>{stone.carat.toFixed(2)} ct</dd></div>
+          <div><dt>Dimensions (mm)</dt><dd>{stone.dimensions}</dd></div>
+          <div><dt>Colour Grade</dt><dd>{stone.colourName}</dd></div>
+          <div><dt>Cut Grade</dt><dd>{stone.cut}</dd></div>
+          <div><dt>Origin (Lab-grown)</dt><dd>Lab-grown</dd></div>
+        </dl>
+        <p className="quality-note">Each stone is individually inspected for brilliance, symmetry and cut precision — before it finds its setting.</p>
+      </div>
+    </section>
+  </main>
+  <section className="stone-related">
+    <p className="eyebrow">A considered pairing</p>
+    <h2>You may also like</h2>
+    <div>{looseStones.filter(s => s.id !== stone.id).slice(0, 3).map(s => <button type="button" key={s.id} onClick={() => setLocation(`${basePath}/${s.id}`)}><img src={s.primary} alt="" /><span>{s.name}</span></button>)}</div>
+  </section>
+  {enquiryOpen && (
+    <div className="stone-enquiry-layer" role="dialog" aria-modal="true" aria-labelledby="stone-enquiry-title">
+      <button className="stone-enquiry-scrim" type="button" onClick={() => setEnquiryOpen(false)} aria-label="Close enquiry options" />
+      <div className="stone-enquiry-panel">
+        <button className="modal-close" type="button" onClick={() => setEnquiryOpen(false)} aria-label="Close enquiry options"><X size={17} /></button>
+        <p className="eyebrow">Enquire about {stone.name}</p>
+        <h2 id="stone-enquiry-title">Tell us what you're building.</h2>
+        <p>Share your vision with the studio and we will help you compare the right stone.</p>
+        <div className="stone-enquiry-options">
+          <a href={`https://wa.me/?text=${encodeURIComponent(`I'm enquiring about the HELORA ${stone.name}.`)}`} target="_blank" rel="noreferrer" data-testid="link-enquire-whatsapp">WhatsApp <ArrowRight size={14} /></a>
+          <a href={`mailto:hello@helora.my?subject=${encodeURIComponent(`Enquiry about ${stone.name}`)}`} data-testid="link-enquire-email">Email the studio <ArrowRight size={14} /></a>
+        </div>
+      </div>
+    </div>
+  )}
+  </div>;
 }
 
 function LooseStonesRoute() {
@@ -444,6 +487,19 @@ function LooseStoneDetailRoute() {
   const [added, setAdded] = useState(0);
   const add = () => setAdded(count => count + 1);
   return <><LooseStoneDetailPage addToBag={add} />{added > 0 && <div className="stone-bag-toast" role="status">Added to bag · {added}</div>}</>;
+}
+
+function StoneLibraryRoute() {
+  const [added, setAdded] = useState(0);
+  const add = () => setAdded(count => count + 1);
+  return <><LooseStonesPage addToBag={add} basePath="/stone-library" />{added > 0 && <div className="stone-bag-toast" role="status">Added to bag · {added}</div>}</>;
+}
+
+function StoneLibraryDetailRoute() {
+  const [, params] = useRoute('/stone-library/:id');
+  const [added, setAdded] = useState(0);
+  const add = () => setAdded(count => count + 1);
+  return <><LooseStoneDetailPage addToBag={add} basePath="/stone-library" stoneId={params?.id} />{added > 0 && <div className="stone-bag-toast" role="status">Added to bag · {added}</div>}</>;
 }
 
 function money(value: number) {
@@ -697,7 +753,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
           <button type="button" onClick={() => { setActiveCategory('Necklaces'); scrollToPieces(); setMobileNav(false); }} data-testid="link-necklaces">{copy.nav.necklaces}</button>
           <button type="button" onClick={() => { setActiveCategory('Earrings'); scrollToPieces(); setMobileNav(false); }} data-testid="link-earrings">{copy.nav.earrings}</button>
           <button type="button" onClick={() => { setActiveCategory('Rings'); scrollToPieces(); setMobileNav(false); }} data-testid="link-rings">{copy.nav.rings}</button>
-          <button type="button" onClick={() => { setLocation('/loose-stones'); setMobileNav(false); }} data-testid="link-loose-stones">{copy.nav.looseStones}</button>
+          <button type="button" onClick={() => { setLocation('/stone-library'); setMobileNav(false); }} data-testid="link-loose-stones">{copy.nav.looseStones}</button>
           <button type="button" onClick={() => { setActiveCategory('All pieces'); scrollToPieces(); setMobileNav(false); }} data-testid="link-all-pieces">{copy.nav.all}</button>
         </nav>
         <button className="wordmark" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} data-testid="link-home">
@@ -852,11 +908,11 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
 
         <section className="collection-banner">
           <div className="banner-copy">
-            <p className="eyebrow">Collection no. 03</p>
-            <h2>Lines that<br /><em>linger.</em></h2>
-            <p>For the in-between moments. A study in soft edges, warm metal and the things we return to.</p>
-            <button className="light-button" type="button" onClick={() => setLocation(localizedPath(locale, '/collections/lines-that-linger'))} data-testid="button-explore-collection">
-              Explore the collection <ArrowRight size={16} />
+            <p className="eyebrow">The Stone Library</p>
+            <h2>Stones without<br /><em>settings.</em></h2>
+            <p>Every shape, every shade. Hand-selected moissanite,<br />ready for your vision.</p>
+            <button className="light-button" type="button" onClick={() => setLocation('/stone-library')} data-testid="button-explore-collection">
+              Browse the library <ArrowRight size={16} />
             </button>
           </div>
           <div className="banner-detail">
@@ -866,8 +922,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
             <span className="gemstone-orbit gemstone-orbit-champagne"><GemstoneIcon colour="#bfa477" /></span>
             <span className="gemstone-orbit gemstone-orbit-violet"><GemstoneIcon colour="#8e809b" /></span>
             <div className="detail-caption">
-              <span>Form / function / feeling</span>
-              <small>Colour, cut, character — every stone finds its light.</small>
+              <span>Cut / colour / clarity</span>
             </div>
           </div>
         </section>
@@ -1313,6 +1368,8 @@ function Router() {
   return (
     <RoutedErrorBoundary>
       <Switch>
+        <Route path="/stone-library/:id" component={StoneLibraryDetailRoute} />
+        <Route path="/stone-library" component={StoneLibraryRoute} />
         <Route path="/loose-stones/:id" component={LooseStoneDetailRoute} />
         <Route path="/loose-stones" component={LooseStonesRoute} />
         <Route path="/:locale/collections/lines-that-linger" component={LocalizedCollectionRoute} />
