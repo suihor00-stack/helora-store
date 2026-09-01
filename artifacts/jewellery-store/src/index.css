@@ -464,9 +464,7 @@ button { cursor: pointer; }
 .bag-button { display: flex; align-items: center; gap: 7px; }
 .bag-count { display: grid; place-items: center; min-width: 21px; height: 21px; padding: 0 4px; background: var(--clay); color: var(--shell); font: 11px var(--app-font-mono); border-radius: 50%; }
 @keyframes icon-pulse { 50% { transform: scale(1.12); } }
-.trust-strip { min-height: 42px; padding: 0 5vw; display: flex; justify-content: center; align-items: center; gap: clamp(25px, 6vw, 92px); border-bottom: 1px solid var(--line); color: #63746d; font: 9px var(--app-font-mono); letter-spacing: .06em; text-transform: uppercase; }
-.trust-strip span { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
-.trust-strip strong { color: var(--clay); font-weight: 400; }
+.brand-line { min-height: 42px; padding: 0 5vw; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid var(--line); color: #63746d; font: 10px var(--app-font-mono); letter-spacing: .08em; text-transform: uppercase; text-align: center; }
 .mobile-menu { display: none; background: none; border: 0; color: var(--ink); }
 .hero-section { min-height: min(760px, calc(100vh - 108px)); padding: 5.4vw 9vw 5vw 10vw; display: grid; grid-template-columns: 43% 49% 8%; gap: 0; align-items: center; position: relative; }
 .hero-copy { position: relative; z-index: 1; padding-top: 1.5vw; }
@@ -705,9 +703,7 @@ h2 { font: clamp(49px, 6vw, 90px)/.85 var(--app-font-serif); letter-spacing: -.0
   .header-actions { width: auto; gap: 2px; }
   .header-actions .icon-button:nth-child(2) { display: none; }
   .bag-button { margin-left: 2px; }
-  .trust-strip { min-height: 62px; padding: 10px 14px; gap: 9px; align-items: stretch; }
-  .trust-strip span { display: block; flex: 1; white-space: normal; text-align: center; line-height: 1.35; }
-  .trust-strip strong { display: block; margin-bottom: 4px; }
+  .brand-line { min-height: 50px; padding: 9px 24px; font-size: 8px; line-height: 1.45; }
   .hero-section { min-height: unset; padding: 38px 20px 60px; display: flex; flex-direction: column; align-items: stretch; }
   .hero-copy { padding: 14px 8px 30px; }
   .hero-copy h1 { font-size: clamp(78px, 22vw, 150px); margin-bottom: 30px; }

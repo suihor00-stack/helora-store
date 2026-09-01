@@ -186,7 +186,7 @@ function ProductCard({
       <div className="product-meta">
         <div>
           <h3 data-testid={`text-product-${product.id}`}>{product.name}</h3>
-          <p>{product.tone}</p>
+          <p>{product.note}</p>
         </div>
         <span className="product-price">{money(product.price)}</span>
       </div>
@@ -295,10 +295,8 @@ function AppStorefront() {
         </div>
       </header>
 
-      <div className="trust-strip" aria-label="HELORA service promises">
-        <span><strong>01</strong> Complimentary over RM 150</span>
-        <span><strong>02</strong> Hand-finished in London</span>
-        <span><strong>03</strong> Recycled gold &amp; responsible stones</span>
+      <div className="brand-line" aria-label="HELORA brand statement">
+        HELORA is for the light you carry into ordinary days.
       </div>
 
       <main>
@@ -306,16 +304,16 @@ function AppStorefront() {
           <div className="hero-copy reveal-up">
             <p className="eyebrow">A small jewellery house</p>
             <h1>Keep what<br /><em>matters.</em></h1>
-            <p className="hero-intro">Jewellery for the life you are already living. Made by hand, meant to gather stories.</p>
+            <p className="hero-intro">Not for special occasions. For every ordinary day that deserves one.</p>
             <div className="hero-actions">
               <button className="dark-button hero-cta" type="button" onClick={scrollToPieces} data-testid="button-shop-new">
-                Shop the new collection <ArrowRight size={17} />
+                Find your piece <ArrowRight size={17} />
               </button>
               <button className="text-button hero-secondary" type="button" onClick={() => { setActiveCategory('All pieces'); scrollToPieces(); }} data-testid="button-view-best-sellers">
-                View best sellers <ArrowRight size={15} />
+                See what stays <ArrowRight size={15} />
               </button>
             </div>
-            <p className="hero-proof">Hand-finished in London <span>·</span> Complimentary shipping over RM 150</p>
+            <p className="hero-proof">Made slowly in London <span>·</span> Worn often, kept close</p>
           </div>
           <div className="hero-visual reveal-in">
             <img src={heroSlides[heroSlide].image} alt={`HELORA jewellery — ${heroSlides[heroSlide].label}`} />
@@ -349,8 +347,8 @@ function AppStorefront() {
         <section className="manifesto-section">
           <div className="section-kicker">Our point of view <span>02</span></div>
           <div className="manifesto-copy">
-            <p className="large-serif">The best pieces become part of your vocabulary.</p>
-            <p className="manifesto-body">HELORA is an independent jewellery house creating modern heirlooms from recycled gold, responsible stones and a deep respect for the hand. Nothing loud. Nothing disposable. Just good things, made to stay.</p>
+            <p className="large-serif">Some things stay with you.</p>
+            <p className="manifesto-body">A glint at the coffee shop. A familiar weight at your collarbone. HELORA makes room for the small, lasting moments that become part of your everyday.</p>
             <button className="text-button" type="button" onClick={() => setStoryOpen(true)} data-testid="button-read-story">
               Read our story <ArrowRight size={15} />
             </button>
@@ -485,7 +483,7 @@ function AppStorefront() {
               <section className="about-hero" aria-labelledby="story-title">
                 <p className="about-hero-wordmark">HELORA</p>
                 <h2 id="story-title">Wear Your <em>Aura.</em></h2>
-                <p className="about-hero-copy">Jewellery that reflects who you already are.</p>
+                <p className="about-hero-copy">A little light for the person you already are.</p>
                 <button className="text-button" type="button" onClick={() => document.getElementById('about-philosophy')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} data-testid="button-discover-helora">
                   Discover HELORA <ArrowRight size={15} />
                 </button>
@@ -514,7 +512,7 @@ function AppStorefront() {
                 <div className="about-section-label"><span className="eyebrow">Designed to be yours</span><span>04</span></div>
                 <h3 id="about-product-title">Made to be worn your way.</h3>
                 <div className="about-section-copy">
-                  <p>HELORA creates modern jewellery with distinctive details and refined proportions — pieces designed to become part of your everyday style.</p>
+                  <p>HELORA creates quiet, expressive pieces for the way you move through a day — a warm glint, a familiar weight, something that slowly feels like yours.</p>
                   <p>They are not made to define you.<br /><strong>You make them yours.</strong></p>
                 </div>
               </section>
@@ -551,22 +549,22 @@ function AppStorefront() {
                   <p>What you wear should feel as considered as why you chose it.</p>
                 </div>
                 <div className="about-trust-grid">
-                  <div><span className="about-fact-number">01</span><h4>Materials</h4><p>14k recycled gold, sterling silver vermeil and freshwater pearls across the current edit.</p></div>
-                  <div><span className="about-fact-number">02</span><h4>Made by hand</h4><p>Pieces are hand-finished in our London studio, with the marks of their making left visible.</p></div>
-                  <div><span className="about-fact-number">03</span><h4>Made for keeping</h4><p>Adjustable chains, light hoops and polished surfaces are designed for everyday wear and care.</p></div>
+                  <div><span className="about-fact-number">01</span><h4>Quiet shine</h4><p>Light finds the small details first — a soft glimmer, a warm surface, a little brightness close to the skin.</p></div>
+                  <div><span className="about-fact-number">02</span><h4>Made with feeling</h4><p>Each piece is finished in our London studio, leaving a trace of the hand that made it.</p></div>
+                  <div><span className="about-fact-number">03</span><h4>Made for keeping</h4><p>Designed for ordinary days, familiar rituals and the moments you will want to remember.</p></div>
                 </div>
               </section>
 
               <section className="about-final-cta" aria-labelledby="about-final-title">
                 <p className="eyebrow">Find your piece</p>
                 <h3 id="about-final-title">Your style.<br />Your story.<br /><em>Your aura.</em></h3>
-                <p>Find the pieces that feel like you.</p>
+                <p>Find the one that feels like yours.</p>
                 <div className="about-cta-actions">
                   <button className="dark-button" type="button" onClick={() => { setStoryOpen(false); scrollToPieces(); }} data-testid="button-shop-jewellery">
-                    Shop Jewellery <ArrowRight size={16} />
+                    Find your piece <ArrowRight size={16} />
                   </button>
                   <button className="text-button" type="button" onClick={() => { setStoryOpen(false); setActiveCategory('All pieces'); scrollToPieces(); }} data-testid="button-explore-collections">
-                    Explore Collections <ArrowRight size={15} />
+                    See what stays <ArrowRight size={15} />
                   </button>
                 </div>
               </section>
