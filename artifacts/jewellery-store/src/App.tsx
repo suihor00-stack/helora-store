@@ -779,8 +779,15 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
                 <div className="about-founder-grid">
                   <img src={necklaceImage} alt="A close view of a HELORA piece being held" />
                   <div className="about-section-copy">
-                    <h3 id="about-founder-title">The moment it<br /><em>began.</em></h3>
-                    <p>One evening, before a first day at a new job, I stood by the kitchen sink turning a small ring in my fingers. I wanted something that felt like me — not a uniform, not an answer. That quiet decision became the beginning of HELORA. We make pieces for the moment you choose yourself.</p>
+                    <h3 id="about-founder-title">A little more<br /><em>of yourself.</em></h3>
+                    <p>When I first entered the corporate world, my love for dressing up and jewellery earned me the nickname “butterfly.” I was once told to tone it down — to look more professional and less expressive.</p>
+                    <p>It made me wonder:</p>
+                    <p className="about-question">Why should we become less of ourselves just to fit someone else's idea of who we should be?</p>
+                    <p>That thought became HELORA.</p>
+                    <p>We create jewellery not to change who you are, but to reflect who you already are — pieces you choose because they feel like you, not because they seek anyone else's approval.</p>
+                    <p>And I learned something along the way: when you feel free to be yourself, you quietly give others permission to do the same.</p>
+                    <p>You were never meant to blend in.</p>
+                    <p className="about-closing-line">Wear Your Aura.</p>
                     <p className="about-signoff">Founder of HELORA</p>
                   </div>
                 </div>
@@ -789,11 +796,14 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
               <section className="about-section about-meaning" aria-labelledby="about-meaning-title">
                 <div className="about-section-label"><span className="eyebrow">The meaning</span><span>02</span></div>
                 <div className="about-meaning-grid">
-                  <h3 id="about-meaning-title">HALO + AURA<br /><em>= HELORA</em></h3>
+                  <h3 id="about-meaning-title">More Than<br /><em>a Name</em></h3>
                   <div>
-                    <p>HELORA brings together halo and aura: the light around you and the presence only you carry.</p>
-                    <p>It is a name for jewellery that catches what is seen, and leaves room for what is felt.</p>
-                    <p className="about-closing-line">Objects with a pulse, made to become part of yours.</p>
+                    <p className="about-lead">What makes you, you?</p>
+                    <p>The way you dress. The way you carry yourself. The little details you choose — even when no one else notices.</p>
+                    <p>We call that your aura.</p>
+                    <p>HELORA is inspired by halo + aura — the light you show and the presence you carry.</p>
+                    <p>Because the most beautiful thing you can wear isn&apos;t someone else&apos;s idea of you.</p>
+                    <p className="about-closing-line">It&apos;s your own.</p>
                   </div>
                 </div>
               </section>
