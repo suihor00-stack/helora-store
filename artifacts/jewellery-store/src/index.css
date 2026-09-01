@@ -567,7 +567,75 @@ h2 { font: clamp(49px, 6vw, 90px)/.85 var(--app-font-serif); letter-spacing: -.0
 .detail-circle { position: absolute; width: min(33vw, 440px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(232,224,212,.38); top: 50%; left: 48%; transform: translate(-50%, -50%); }
 .detail-circle::before, .detail-circle::after { content: ''; position: absolute; border-radius: 50%; border: 1px solid rgba(232,224,212,.2); inset: 15%; }
 .detail-circle::after { inset: 30%; border-color: rgba(200,130,110,.7); }
-.detail-caption { position: absolute; right: 0; bottom: 1%; font: italic 18px var(--app-font-serif); color: #d4bbae; }
+.gemstone-icon { width: 100%; height: 100%; display: block; filter: saturate(.72); }
+.gemstone-orbit { position: absolute; z-index: 2; width: 48px; aspect-ratio: 1; filter: drop-shadow(0 7px 10px rgba(8,22,18,.18)); }
+.gemstone-orbit-rose { left: 43%; top: 2%; width: 54px; transform: rotate(-12deg); }
+.gemstone-orbit-teal { left: 9%; top: 43%; width: 43px; transform: rotate(18deg); }
+.gemstone-orbit-champagne { right: 5%; top: 51%; width: 57px; transform: rotate(9deg); }
+.gemstone-orbit-violet { left: 45%; bottom: 0; width: 45px; transform: rotate(-20deg); }
+.detail-caption { position: absolute; right: 0; bottom: -5%; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; color: #d4bbae; text-align: right; }
+.detail-caption > span { font: italic 18px var(--app-font-serif); }
+.detail-caption small { max-width: 310px; color: #aebdb4; font: italic 13px/1.35 var(--app-font-serif); }
+
+/* Lines that linger collection */
+.collection-detail-page { min-height: 100vh; background: var(--shell); color: var(--ink); }
+.collection-detail-hero { min-height: 690px; padding: 0 7vw 7vw; position: relative; overflow: hidden; background: var(--moss); color: var(--shell); }
+.collection-detail-hero::before, .collection-detail-hero::after { content: ''; position: absolute; border: 1px solid rgba(232,224,212,.16); border-radius: 50%; pointer-events: none; }
+.collection-detail-hero::before { width: min(54vw, 720px); aspect-ratio: 1; right: -12%; top: 13%; }
+.collection-detail-hero::after { width: min(35vw, 470px); aspect-ratio: 1; right: 1%; top: 28%; }
+.collection-detail-nav { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(232,224,212,.2); position: relative; z-index: 3; }
+.collection-detail-nav button { border: 0; background: transparent; color: var(--shell); }
+.collection-detail-nav > button:first-child { font: 39px var(--app-font-serif); letter-spacing: -.055em; }
+.collection-detail-nav .collection-back { display: inline-flex; align-items: center; gap: 11px; padding-bottom: 5px; border-bottom: 1px solid rgba(232,224,212,.55); font: 9px var(--app-font-mono); text-transform: uppercase; letter-spacing: .05em; }
+.collection-detail-title { min-height: 500px; padding-top: 8vw; display: flex; align-items: flex-end; justify-content: space-between; gap: 8vw; position: relative; z-index: 2; }
+.collection-detail-title .eyebrow { color: #c9baaa; }
+.collection-detail-title h1 { margin: 0; font: clamp(92px, 12vw, 178px)/.72 var(--app-font-serif); letter-spacing: -.065em; font-weight: 400; }
+.collection-detail-title h1 em { color: var(--clay-light); font-style: italic; }
+.collection-detail-title > p { width: 250px; margin: 0 5vw 1vw 0; color: #c2cdc5; font: italic 19px/1.25 var(--app-font-serif); }
+.collection-hero-stones { position: absolute; right: 7vw; top: 145px; width: min(35vw, 430px); height: 330px; z-index: 1; }
+.collection-hero-stones .gemstone-icon { position: absolute; width: 62px; height: 62px; }
+.collection-hero-stones .gemstone-icon:nth-child(1) { left: 8%; top: 29%; transform: rotate(-13deg); }
+.collection-hero-stones .gemstone-icon:nth-child(2) { left: 47%; top: 2%; width: 48px; height: 48px; transform: rotate(17deg); }
+.collection-hero-stones .gemstone-icon:nth-child(3) { right: 0; top: 43%; width: 70px; height: 70px; transform: rotate(8deg); }
+.collection-hero-stones .gemstone-icon:nth-child(4) { left: 35%; bottom: 0; width: 53px; height: 53px; transform: rotate(-20deg); }
+.collection-detail-main { padding: 0 7vw 10vw; }
+.collection-filters { min-height: 150px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.35fr auto; gap: 5vw; align-items: center; }
+.collection-filter-group { display: flex; align-items: center; gap: 25px; }
+.collection-filter-label { color: #687970; font: 9px var(--app-font-mono); text-transform: uppercase; letter-spacing: .1em; }
+.colour-filter-options, .shape-filter-options { display: flex; align-items: center; gap: 10px; }
+.colour-filter-options button { width: 30px; height: 30px; padding: 0; border: 1px solid transparent; border-radius: 50%; background: transparent; display: grid; place-items: center; transition: border-color .25s, transform .25s; }
+.colour-filter-options button > span { width: 17px; height: 17px; border-radius: 50%; position: relative; box-shadow: inset 2px 2px 5px rgba(255,255,255,.28), inset -2px -2px 4px rgba(30,51,46,.12); overflow: hidden; }
+.colour-filter-options button > span::after { content: ''; position: absolute; inset: -80% -30%; background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.7) 50%, transparent 58%); transform: translateX(-65%); }
+.colour-filter-options button:hover > span::after { animation: gemstone-shine .65s ease-out; }
+.colour-filter-options button:hover { transform: translateY(-2px); }
+.colour-filter-options button.is-active { border-color: var(--ink); }
+@keyframes gemstone-shine { to { transform: translateX(65%); } }
+.shape-filter-options button { min-width: 48px; padding: 5px 5px 7px; border: 0; border-bottom: 1px solid transparent; background: transparent; color: #76877e; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: color .25s, border-color .25s; }
+.shape-filter-options button svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.15; }
+.shape-filter-options .shape-facet { opacity: .38; }
+.shape-filter-options button span { font: 7px var(--app-font-mono); text-transform: uppercase; letter-spacing: .03em; }
+.shape-filter-options button:hover, .shape-filter-options button.is-active { color: var(--clay); border-color: currentColor; }
+.collection-filter-status { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; color: #728078; font: 9px var(--app-font-mono); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.collection-filter-status button { padding: 0 0 3px; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: var(--clay); font: inherit; text-transform: inherit; letter-spacing: inherit; }
+.collection-product-grid { padding: 7vw 0 9vw; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7vw 2.5vw; }
+.collection-product-card:nth-child(3n + 2) { margin-top: 6vw; }
+.collection-product-media { position: relative; aspect-ratio: 1 / 1.16; overflow: hidden; background: var(--shell-deep); }
+.collection-product-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.8); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .5s; }
+.collection-product-secondary { opacity: 0; transform: scale(1.04); }
+.collection-product-view { position: absolute; left: 17px; bottom: 15px; z-index: 2; color: var(--shell); font: 8px var(--app-font-mono); text-transform: uppercase; letter-spacing: .05em; opacity: 0; transform: translateY(5px); transition: opacity .3s, transform .3s; }
+.collection-product-card:hover .collection-product-primary { opacity: 0; transform: scale(1.03); }
+.collection-product-card:hover .collection-product-secondary { opacity: 1; transform: scale(1); filter: saturate(.95); }
+.collection-product-card:hover .collection-product-view { opacity: 1; transform: translateY(0); }
+.collection-product-meta { padding-top: 18px; display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+.collection-product-meta p { margin: 0 0 9px; color: var(--clay); font: 8px var(--app-font-mono); text-transform: uppercase; letter-spacing: .07em; }
+.collection-product-meta h2 { margin: 0 0 8px; font: 30px/.92 var(--app-font-serif); letter-spacing: -.025em; }
+.collection-product-meta span { color: #6f7e77; font-size: 11px; }
+.collection-product-meta strong { color: #5c6e65; font: 10px var(--app-font-mono); font-weight: 400; white-space: nowrap; }
+.collection-empty { min-height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.collection-empty h2 { font-size: 57px; margin-bottom: 27px; }
+.collection-stone-note { margin-left: auto; max-width: 640px; padding: 35px 0 0 24%; border-top: 1px solid var(--line); }
+.collection-stone-note span { color: var(--clay); font: 9px var(--app-font-mono); text-transform: uppercase; letter-spacing: .1em; }
+.collection-stone-note p { margin: 16px 0 0; color: #52655c; font: 25px/1.35 var(--app-font-serif); }
 .journal-section { padding: 10vw 10vw 11vw; display: grid; grid-template-columns: 32% 68%; gap: 5vw; }
 .journal-intro h2 { font-size: clamp(58px, 7vw, 108px); line-height: .77; margin-bottom: 38px; }
 .journal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; align-items: end; }
@@ -840,9 +908,46 @@ h2 { font: clamp(49px, 6vw, 90px)/.85 var(--app-font-serif); letter-spacing: -.0
   .product-price { display: block; margin-top: 8px; }
   .collection-banner { display: block; min-height: 620px; padding: 72px 28px; }
   .banner-copy h2 { font-size: 95px; }
-  .banner-detail { min-height: 230px; margin-top: 20px; }
-  .detail-circle { width: 290px; left: 55%; }
-  .detail-caption { right: 0; bottom: 0; }
+  .banner-detail { min-height: 330px; margin-top: 45px; }
+  .detail-circle { width: 285px; left: 52%; }
+  .gemstone-orbit-rose { left: 41%; top: 1%; }
+  .gemstone-orbit-teal { left: 4%; top: 42%; }
+  .gemstone-orbit-champagne { right: 0; top: 49%; }
+  .gemstone-orbit-violet { left: 45%; bottom: 12px; }
+  .detail-caption { right: 0; bottom: -38px; }
+  .detail-caption small { max-width: 260px; }
+  .collection-detail-hero { min-height: 600px; padding: 0 20px 65px; }
+  .collection-detail-hero::before { width: 440px; right: -210px; top: 140px; }
+  .collection-detail-hero::after { width: 280px; right: -110px; top: 230px; }
+  .collection-detail-nav { height: 68px; }
+  .collection-detail-nav > button:first-child { font-size: 31px; }
+  .collection-detail-nav .collection-back { font-size: 8px; }
+  .collection-detail-title { min-height: 480px; padding: 85px 4px 0; display: block; }
+  .collection-detail-title h1 { font-size: clamp(82px, 25vw, 112px); }
+  .collection-detail-title > p { width: 235px; margin: 42px 0 0; font-size: 17px; }
+  .collection-hero-stones { right: -13px; top: 128px; width: 190px; height: 250px; opacity: .72; }
+  .collection-hero-stones .gemstone-icon { width: 47px; height: 47px; }
+  .collection-hero-stones .gemstone-icon:nth-child(2) { width: 38px; height: 38px; }
+  .collection-hero-stones .gemstone-icon:nth-child(3) { width: 52px; height: 52px; }
+  .collection-hero-stones .gemstone-icon:nth-child(4) { width: 42px; height: 42px; }
+  .collection-detail-main { padding: 0 20px 85px; }
+  .collection-filters { padding: 33px 0 27px; display: block; }
+  .collection-filter-group { display: block; margin-bottom: 29px; }
+  .collection-filter-label { display: block; margin-bottom: 14px; }
+  .colour-filter-options { gap: 12px; }
+  .shape-filter-options { justify-content: space-between; gap: 3px; }
+  .shape-filter-options button { min-width: 45px; }
+  .collection-filter-status { padding-top: 18px; border-top: 1px solid var(--line); flex-direction: row; justify-content: space-between; align-items: center; }
+  .collection-product-grid { padding: 55px 0 80px; grid-template-columns: 1fr 1fr; gap: 48px 13px; }
+  .collection-product-card:nth-child(3n + 2) { margin-top: 0; }
+  .collection-product-card:nth-child(even) { margin-top: 28px; }
+  .collection-product-meta { display: block; padding-top: 13px; }
+  .collection-product-meta h2 { font-size: 22px; }
+  .collection-product-meta span { display: block; min-height: 31px; font-size: 9px; line-height: 1.45; }
+  .collection-product-meta strong { display: block; margin-top: 9px; }
+  .collection-product-view { display: none; }
+  .collection-stone-note { padding: 28px 0 0; }
+  .collection-stone-note p { font-size: 22px; }
   .journal-section { display: block; padding: 72px 20px; }
   .journal-intro { margin-bottom: 45px; padding: 0 4px; }
   .journal-intro h2 { font-size: 82px; }

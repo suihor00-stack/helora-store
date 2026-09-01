@@ -164,6 +164,41 @@ const seedProducts: Product[] = [
   },
 ];
 
+type CollectionShape = 'round' | 'oval' | 'cushion' | 'marquise' | 'pear';
+type CollectionProduct = Product & {
+  secondImage: string;
+  colour: string;
+  shape: CollectionShape;
+};
+
+const collectionColours = [
+  { id: 'rose', label: 'Rose', value: '#b88e96' },
+  { id: 'champagne', label: 'Champagne', value: '#c7aa7e' },
+  { id: 'teal', label: 'Teal', value: '#719a96' },
+  { id: 'violet', label: 'Violet', value: '#91829e' },
+  { id: 'ice', label: 'Ice blue', value: '#90aab2' },
+  { id: 'garnet', label: 'Garnet', value: '#9a6668' },
+];
+
+const collectionShapes: { id: CollectionShape; label: string }[] = [
+  { id: 'round', label: 'Round cut' },
+  { id: 'oval', label: 'Oval cut' },
+  { id: 'cushion', label: 'Cushion cut' },
+  { id: 'marquise', label: 'Marquise cut' },
+  { id: 'pear', label: 'Pear cut' },
+];
+
+const collectionProducts: CollectionProduct[] = [
+  { id: 'line-01', name: 'Rose Current', category: 'Pendant', price: 325, image: necklaceImage, secondImage: heroImage, tone: 'Rose', note: 'A soft light, held close.', detail: 'A considered pendant for the days that ask for a little colour.', colour: 'rose', shape: 'round' },
+  { id: 'line-02', name: 'Quiet Orbit', category: 'Ring', price: 360, image: heroImage, secondImage: necklaceImage, tone: 'Teal', note: 'A line that keeps returning.', detail: 'A smooth ring with a cool flash that moves with the hand.', colour: 'teal', shape: 'oval' },
+  { id: 'line-03', name: 'Afterglow Arc', category: 'Earrings', price: 290, image: hoopsImage, secondImage: necklaceImage, tone: 'Champagne', note: 'Warm light, softly framed.', detail: 'Small arcs that catch the room without taking it over.', colour: 'champagne', shape: 'cushion' },
+  { id: 'line-04', name: 'Violet Trace', category: 'Pendant', price: 345, image: necklaceImage, secondImage: hoopsImage, tone: 'Violet', note: 'A little depth for everyday.', detail: 'A quiet stone suspended on a fine chain, made to sit near the collarbone.', colour: 'violet', shape: 'marquise' },
+  { id: 'line-05', name: 'Blue Hour Band', category: 'Ring', price: 380, image: heroImage, secondImage: hoopsImage, tone: 'Ice blue', note: 'The last light before evening.', detail: 'A sculpted band with a cool, pale glint that changes as you move.', colour: 'ice', shape: 'pear' },
+  { id: 'line-06', name: 'Garnet After Rain', category: 'Earrings', price: 315, image: hoopsImage, secondImage: heroImage, tone: 'Garnet', note: 'A deeper note, close to skin.', detail: 'A pair of small drops with a softened jewel tone and an easy swing.', colour: 'garnet', shape: 'round' },
+  { id: 'line-07', name: 'Soft Meridian', category: 'Necklace', price: 410, image: necklaceImage, secondImage: heroImage, tone: 'Teal', note: 'A fine line, a clear point.', detail: 'A delicate chain finished with an elongated stone that finds the light.', colour: 'teal', shape: 'marquise' },
+  { id: 'line-08', name: 'Cushion Light', category: 'Ring', price: 395, image: heroImage, secondImage: necklaceImage, tone: 'Champagne', note: 'A warm shape to keep.', detail: 'A low profile ring with a gently softened square cut.', colour: 'champagne', shape: 'cushion' },
+];
+
 const categories = ['All pieces', 'Necklaces', 'Earrings', 'Rings'];
 
 const heroSlides = [
@@ -387,6 +422,49 @@ function ProductCard({
       <button className="add-link" type="button" onClick={onAdd} data-testid={`button-add-product-${product.id}`}>
         Add to bag <ArrowRight size={14} />
       </button>
+    </article>
+  );
+}
+
+function GemstoneIcon({ colour }: { colour: string }) {
+  return (
+    <svg className="gemstone-icon" viewBox="0 0 44 44" aria-hidden="true">
+      <polygon points="22,3 36,10 42,23 33,38 14,40 3,25 8,10" fill={colour} />
+      <path d="M8 10 22 3l14 7-4 12 1 16-11-16-8 18V22L8 10Zm6 12h18L22 3 14 22Z" fill="none" stroke="rgba(243,238,229,.64)" strokeWidth="1" />
+      <path d="m3 25 11-3 8 0 10 0 10 1M14 40l8-18 11 16" fill="none" stroke="rgba(30,51,46,.35)" strokeWidth=".8" />
+    </svg>
+  );
+}
+
+function ShapeIcon({ shape }: { shape: CollectionShape }) {
+  return (
+    <svg viewBox="0 0 34 34" aria-hidden="true">
+      {shape === 'round' && <circle cx="17" cy="17" r="10.5" />}
+      {shape === 'oval' && <ellipse cx="17" cy="17" rx="8.5" ry="12" />}
+      {shape === 'cushion' && <rect x="7" y="7" width="20" height="20" rx="5.5" />}
+      {shape === 'marquise' && <path d="M5 17C10 7 15 5 17 5s7 2 12 12c-5 10-10 12-12 12S10 27 5 17Z" />}
+      {shape === 'pear' && <path d="M17 4c1.8 5.2 9.5 10.2 9.5 16.2A9.5 9.5 0 1 1 7.5 20.2C7.5 14.2 15.2 9.2 17 4Z" />}
+      <path className="shape-facet" d="m17 7-4 10 4 10 4-10-4-10Zm-9 10h18" />
+    </svg>
+  );
+}
+
+function CollectionCard({ product }: { product: CollectionProduct }) {
+  return (
+    <article className="collection-product-card" data-testid={`collection-product-${product.id}`}>
+      <div className="collection-product-media">
+        <img className="collection-product-primary" src={product.image} alt={`${product.name} finished jewellery`} />
+        <img className="collection-product-secondary" src={product.secondImage} alt={`${product.name} worn or styled`} />
+        <span className="collection-product-view">View in another light</span>
+      </div>
+      <div className="collection-product-meta">
+        <div>
+          <p>{product.category} / {product.tone}</p>
+          <h2>{product.name}</h2>
+          <span>{product.note}</span>
+        </div>
+        <strong>{money(product.price)}</strong>
+      </div>
     </article>
   );
 }
@@ -674,13 +752,20 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
             <p className="eyebrow">Collection no. 03</p>
             <h2>Lines that<br /><em>linger.</em></h2>
             <p>For the in-between moments. A study in soft edges, warm metal and the things we return to.</p>
-            <button className="light-button" type="button" onClick={() => { setActiveCategory('All pieces'); scrollToPieces(); }} data-testid="button-explore-collection">
+            <button className="light-button" type="button" onClick={() => setLocation(localizedPath(locale, '/collections/lines-that-linger'))} data-testid="button-explore-collection">
               Explore the collection <ArrowRight size={16} />
             </button>
           </div>
           <div className="banner-detail">
             <span className="detail-circle"></span>
-            <span className="detail-caption">Form / function / feeling</span>
+            <span className="gemstone-orbit gemstone-orbit-rose"><GemstoneIcon colour="#b78994" /></span>
+            <span className="gemstone-orbit gemstone-orbit-teal"><GemstoneIcon colour="#6f9992" /></span>
+            <span className="gemstone-orbit gemstone-orbit-champagne"><GemstoneIcon colour="#bfa477" /></span>
+            <span className="gemstone-orbit gemstone-orbit-violet"><GemstoneIcon colour="#8e809b" /></span>
+            <div className="detail-caption">
+              <span>Form / function / feeling</span>
+              <small>Colour, cut, character — every stone finds its light.</small>
+            </div>
           </div>
         </section>
 
@@ -857,6 +942,121 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
   );
 }
 
+function CollectionDetailPage({ locale = 'en' }: { locale?: Locale }) {
+  const [, setLocation] = useLocation();
+  const [activeColour, setActiveColour] = useState<string | null>(null);
+  const [activeShape, setActiveShape] = useState<CollectionShape | null>(null);
+
+  useEffect(() => window.scrollTo(0, 0), []);
+
+  const visibleProducts = useMemo(
+    () => collectionProducts.filter((product) => (
+      (!activeColour || product.colour === activeColour) &&
+      (!activeShape || product.shape === activeShape)
+    )),
+    [activeColour, activeShape],
+  );
+  const hasFilters = Boolean(activeColour || activeShape);
+
+  const clearFilters = () => {
+    setActiveColour(null);
+    setActiveShape(null);
+  };
+
+  return (
+    <div className="collection-detail-page">
+      <header className="collection-detail-hero">
+        <nav className="collection-detail-nav" aria-label="Collection navigation">
+          <button type="button" onClick={() => setLocation(localizedPath(locale, '/'))}>HELORA</button>
+          <button className="collection-back" type="button" onClick={() => setLocation(localizedPath(locale, '/'))}>
+            Back to the house <ArrowRight size={14} />
+          </button>
+        </nav>
+        <div className="collection-detail-title">
+          <div>
+            <p className="eyebrow">Collection no. 03</p>
+            <h1>Lines that<br /><em>linger.</em></h1>
+          </div>
+          <p>Colour, cut, character — every stone finds its light.</p>
+        </div>
+        <div className="collection-hero-stones" aria-hidden="true">
+          <GemstoneIcon colour="#b78994" />
+          <GemstoneIcon colour="#6f9992" />
+          <GemstoneIcon colour="#bfa477" />
+          <GemstoneIcon colour="#8e809b" />
+        </div>
+      </header>
+
+      <main className="collection-detail-main">
+        <section className="collection-filters" aria-label="Filter collection">
+          <div className="collection-filter-group">
+            <span className="collection-filter-label">Colour</span>
+            <div className="colour-filter-options">
+              {collectionColours.map((colour) => (
+                <button
+                  type="button"
+                  key={colour.id}
+                  className={activeColour === colour.id ? 'is-active' : ''}
+                  aria-label={`Filter by ${colour.label}`}
+                  aria-pressed={activeColour === colour.id}
+                  onClick={() => setActiveColour(activeColour === colour.id ? null : colour.id)}
+                  data-testid={`filter-colour-${colour.id}`}
+                >
+                  <span style={{ backgroundColor: colour.value }} />
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="collection-filter-group">
+            <span className="collection-filter-label">Shape</span>
+            <div className="shape-filter-options">
+              {collectionShapes.map((shape) => (
+                <button
+                  type="button"
+                  key={shape.id}
+                  className={activeShape === shape.id ? 'is-active' : ''}
+                  aria-label={`Filter by ${shape.label}`}
+                  aria-pressed={activeShape === shape.id}
+                  onClick={() => setActiveShape(activeShape === shape.id ? null : shape.id)}
+                  data-testid={`filter-shape-${shape.id}`}
+                >
+                  <ShapeIcon shape={shape.id} />
+                  <span>{shape.label.replace(' cut', '')}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="collection-filter-status">
+            <span>{visibleProducts.length} pieces</span>
+            {hasFilters && <button type="button" onClick={clearFilters} data-testid="clear-collection-filters">Clear filters</button>}
+          </div>
+        </section>
+
+        {visibleProducts.length > 0 ? (
+          <section className="collection-product-grid" aria-live="polite" aria-label="Lines that linger products">
+            {visibleProducts.map((product) => <CollectionCard product={product} key={product.id} />)}
+          </section>
+        ) : (
+          <div className="collection-empty">
+            <p className="eyebrow">No pieces in this light</p>
+            <h2>Try another pairing.</h2>
+            <button type="button" className="text-button" onClick={clearFilters}>Clear filters <ArrowRight size={14} /></button>
+          </div>
+        )}
+
+        <aside className="collection-stone-note">
+          <span>Stone note</span>
+          <p>Each stone is hand-selected for brilliance and precision cut. From soft pastels to deep jewel tones.</p>
+        </aside>
+      </main>
+      <footer className="journal-page-footer">
+        <button type="button" onClick={() => setLocation(localizedPath(locale, '/'))}>Back to HELORA</button>
+        <span>Collection no. 03</span>
+      </footer>
+    </div>
+  );
+}
+
 function JournalHeader({ locale = 'en' }: { locale?: Locale }) {
   const [, setLocation] = useLocation();
   return (
@@ -971,6 +1171,12 @@ function EnglishJournalArticleRoute() {
   return <JournalArticlePage locale="en" slug={params?.slug} />;
 }
 
+function LocalizedCollectionRoute() {
+  const [, params] = useRoute('/:locale/collections/lines-that-linger');
+  if (!isLocale(params?.locale)) return <NotFound />;
+  return <CollectionDetailPage locale={params.locale} />;
+}
+
 function LocalizedJournalArticleRoute() {
   const [, params] = useRoute('/:locale/journal/:slug');
   if (!isLocale(params?.locale)) return <NotFound />;
@@ -1004,9 +1210,11 @@ function Router() {
   return (
     <RoutedErrorBoundary>
       <Switch>
+        <Route path="/:locale/collections/lines-that-linger" component={LocalizedCollectionRoute} />
         <Route path="/:locale/journal/:slug" component={LocalizedJournalArticleRoute} />
         <Route path="/:locale/journal" component={LocalizedJournalListRoute} />
         <Route path="/:locale/legal/:slug" component={LocalizedLegalRoute} />
+        <Route path="/collections/lines-that-linger"><CollectionDetailPage locale="en" /></Route>
         <Route path="/journal/:slug" component={EnglishJournalArticleRoute} />
         <Route path="/journal"><JournalListPage locale="en" /></Route>
         <Route path="/legal/:slug" component={EnglishLegalRoute} />
