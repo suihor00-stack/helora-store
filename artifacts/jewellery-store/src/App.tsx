@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
-  BadgeCheck,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
+  CreditCard,
   Gem,
   Heart,
   Hammer,
@@ -12,11 +12,12 @@ import {
   Menu,
   Minus,
   Plus,
+  QrCode,
   Search,
-  ShieldCheck,
   ShoppingBag,
   Sparkles,
   Truck,
+  WalletCards,
   X,
 } from 'lucide-react';
 import { type FormEvent, type ReactNode } from 'react';
@@ -46,9 +47,9 @@ type Product = {
 };
 
 type BagLine = Product & { quantity: number };
-type Locale = 'en' | 'ms' | 'th';
+type Locale = 'en' | 'ms';
 
-const supportedLocales: Locale[] = ['en', 'ms', 'th'];
+const supportedLocales: Locale[] = ['en', 'ms'];
 
 function isLocale(value: string | undefined): value is Locale {
   return !!value && supportedLocales.includes(value as Locale);
@@ -73,7 +74,7 @@ const localeCopy: Record<Locale, {
     announcement: 'Complimentary shipping on orders over RM 150',
     bag: 'Bag',
     brandLine: 'HELORA is for the light you carry into ordinary days.',
-    trust: ['Hand-finished pieces', '30-Day Returns', 'Precision-cut Moissanite', 'Ships across SEA', 'Quality Checked'],
+    trust: ['Hand-finished pieces', 'Precision-cut Moissanite', 'Ships across SEA'],
     footer: { tagline: 'Jewellery for keeping.', explore: 'Explore', visit: 'Visit', studio: 'Studio', legal: 'Legal', contact: 'Contact us', ourStory: 'Our Story', journal: 'Journal', care: 'Care Guide', terms: 'Terms & Conditions', privacy: 'Privacy Policy', shipping: 'Shipping Policy', returns: 'Refund & Return Policy', cookies: 'Cookie Policy', madeSlowly: 'Made slowly, worn often.' },
   },
   ms: {
@@ -82,21 +83,20 @@ const localeCopy: Record<Locale, {
     announcement: 'Penghantaran percuma untuk pesanan melebihi RM 150',
     bag: 'Beg',
     brandLine: 'HELORA untuk cahaya yang anda bawa dalam hari-hari biasa.',
-    trust: ['Dikemas tangan', 'Pulangan 30 Hari', 'Moissanite potongan tepat', 'Dihantar seluruh SEA', 'Diperiksa kualiti'],
+    trust: ['Dikemas tangan', 'Moissanite potongan tepat', 'Dihantar seluruh SEA'],
     footer: { tagline: 'Barang kemas untuk disimpan.', explore: 'Teroka', visit: 'Kunjungi', studio: 'Studio', legal: 'Undang-undang', contact: 'Hubungi kami', ourStory: 'Kisah Kami', journal: 'Jurnal', care: 'Panduan Penjagaan', terms: 'Terma & Syarat', privacy: 'Dasar Privasi', shipping: 'Dasar Penghantaran', returns: 'Dasar Pulangan', cookies: 'Dasar Kuki', madeSlowly: 'Dibuat perlahan, dipakai selalu.' },
-  },
-  th: {
-    nav: { necklaces: 'สร้อยคอ', earrings: 'ต่างหู', rings: 'แหวน', all: 'ทุกชิ้นงาน' },
-    hero: { eyebrow: 'ออกแบบและทำในมาเลเซีย', before: 'เก็บสิ่งที่ ', emphasis: 'มีความหมาย', intro: 'เพื่อแสงที่คุณพกพาไปในทุกวันธรรมดา', cta: 'ค้นหาชิ้นที่ใช่', note: 'ทำด้วยมือในมาเลเซียตั้งแต่ปี 2018' },
-    announcement: 'จัดส่งฟรีเมื่อสั่งซื้อมากกว่า RM 150',
-    bag: 'ถุง',
-    brandLine: 'HELORA สำหรับแสงที่คุณพกพาไปในวันธรรมดา',
-    trust: ['ทำด้วยมือ', 'คืนสินค้า 30 วัน', 'โมซาไนต์เจียระไน', 'จัดส่งทั่ว SEA', 'ตรวจสอบคุณภาพ'],
-    footer: { tagline: 'เครื่องประดับที่อยากเก็บไว้', explore: 'สำรวจ', visit: 'เยี่ยมชม', studio: 'สตูดิโอ', legal: 'ข้อกำหนด', contact: 'ติดต่อเรา', ourStory: 'เรื่องราวของเรา', journal: 'บันทึก', care: 'คู่มือการดูแล', terms: 'ข้อกำหนดและเงื่อนไข', privacy: 'นโยบายความเป็นส่วนตัว', shipping: 'นโยบายการจัดส่ง', returns: 'นโยบายการคืนสินค้า', cookies: 'นโยบายคุกกี้', madeSlowly: 'ค่อย ๆ ทำ เพื่อสวมใส่บ่อย ๆ' },
   },
 };
 
-const trustIcons = [Hammer, ShieldCheck, Gem, Truck, BadgeCheck];
+const trustIcons = [Hammer, Gem, Truck];
+
+function PaymentMark({ kind, label }: { kind: 'card' | 'mastercard' | 'qr' | 'wallet'; label: string }) {
+  if (kind === 'mastercard') {
+    return <span className="payment-icon payment-mastercard" role="img" aria-label={label}><i /><i /></span>;
+  }
+  const Icon = kind === 'card' ? CreditCard : kind === 'qr' ? QrCode : WalletCards;
+  return <span className={`payment-icon payment-${kind}`} role="img" aria-label={label}><Icon size={17} strokeWidth={1.35} /></span>;
+}
 
 const seedProducts: Product[] = [
   {
@@ -535,7 +535,6 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
             >
               <option value="en">EN</option>
               <option value="ms">MS</option>
-              <option value="th">TH</option>
             </select>
             <ChevronDown size={11} />
           </label>
@@ -739,7 +738,15 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
           <div><p className="eyebrow">{copy.footer.legal}</p><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/terms'))} data-testid="footer-terms">{copy.footer.terms}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/privacy'))} data-testid="footer-privacy">{copy.footer.privacy}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/refunds-returns'))} data-testid="footer-returns">{copy.footer.returns}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/cookies'))} data-testid="footer-cookies">{copy.footer.cookies}</button></div>
         </div>
         <div className="footer-end">
-          <div className="footer-legal"><span>© 2026 HELORA Malaysia</span><div className="payment-marks" aria-label="Accepted payment methods"><span>VISA</span><span>MC</span><span>FPX</span><span>GrabPay</span></div></div>
+          <div className="footer-legal">
+            <span>© 2026 HELORA Malaysia</span>
+            <div className="payment-marks" aria-label="Accepted payment methods">
+              <PaymentMark kind="card" label="Visa" />
+              <PaymentMark kind="mastercard" label="Mastercard" />
+              <PaymentMark kind="qr" label="FPX" />
+              <PaymentMark kind="wallet" label="GrabPay" />
+            </div>
+          </div>
           <div className="footer-social"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="HELORA on Instagram" data-testid="link-instagram"><Instagram size={16} strokeWidth={1.3} /></a><span>{copy.footer.madeSlowly}</span></div>
         </div>
       </footer>
@@ -757,7 +764,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
       )}
 
       {storyOpen && (
-        <div className="modal-backdrop about-backdrop" role="dialog" aria-modal="true" aria-labelledby="story-title" data-testid="dialog-our-story">
+        <div className="modal-backdrop about-backdrop" role="dialog" aria-modal="true" aria-labelledby="about-founder-title" data-testid="dialog-our-story">
           <article className="story-view about-view">
             <button className="modal-close" type="button" onClick={() => setStoryOpen(false)} data-testid="button-close-story" aria-label="Close about page"><X size={19} /></button>
             <div className="story-kicker">
@@ -765,29 +772,23 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
               <span className="story-mark">✦</span>
             </div>
             <div className="about-content">
-              <section className="about-hero" aria-labelledby="story-title">
-                <div>
-                  <p className="about-hero-wordmark">HELORA</p>
-                  <h2 id="story-title">Wear Your <em>Aura.</em></h2>
-                  <p className="about-hero-copy">A little light for the person you already are.</p>
-                </div>
-                <img src={heroImage} alt="A HELORA piece resting in warm studio light" />
-              </section>
-
               <section className="about-section about-founder" id="about-founder" aria-labelledby="about-founder-title">
                 <div className="about-section-label"><span className="eyebrow">A note from our founder</span><span>01</span></div>
                 <div className="about-founder-grid">
-                  <img src={necklaceImage} alt="A close view of a HELORA piece being held" />
+                  <div className="founder-photo-slot" role="img" aria-label="Founder portrait space">
+                    <span>Founder portrait</span>
+                    <small>Your photograph will live here</small>
+                  </div>
                   <div className="about-section-copy">
-                    <h3 id="about-founder-title">A little more<br /><em>of yourself.</em></h3>
+                    <h3 id="about-founder-title">Be more<br /><em>of yourself.</em></h3>
                     <p>When I first entered the corporate world, my love for dressing up and jewellery earned me the nickname “butterfly.” I was once told to tone it down — to look more professional and less expressive.</p>
                     <p>It made me wonder:</p>
                     <p className="about-question">Why should we become less of ourselves just to fit someone else's idea of who we should be?</p>
                     <p>That thought became HELORA.</p>
                     <p>We create jewellery not to change who you are, but to reflect who you already are — pieces you choose because they feel like you, not because they seek anyone else's approval.</p>
                     <p>And I learned something along the way: when you feel free to be yourself, you quietly give others permission to do the same.</p>
-                    <p>You were never meant to blend in.</p>
-                    <p className="about-closing-line">Wear Your Aura.</p>
+                    <p className="about-founder-declaration">You were never meant to blend in.</p>
+                    <p className="about-aura-lockup">Wear Your <em>Aura.</em></p>
                     <p className="about-signoff">Founder of HELORA</p>
                   </div>
                 </div>
@@ -796,7 +797,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
               <section className="about-section about-meaning" aria-labelledby="about-meaning-title">
                 <div className="about-section-label"><span className="eyebrow">The meaning</span><span>02</span></div>
                 <div className="about-meaning-grid">
-                  <h3 id="about-meaning-title">More Than<br /><em>a Name</em></h3>
+                  <h3 id="about-meaning-title"><span>HALO</span><b>+</b><span>AURA</span><em>= HELORA</em></h3>
                   <div>
                     <p className="about-lead">What makes you, you?</p>
                     <p>The way you dress. The way you carry yourself. The little details you choose — even when no one else notices.</p>
