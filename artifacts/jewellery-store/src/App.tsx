@@ -349,7 +349,10 @@ function AppStorefront() {
   }
 
   function scrollToPieces() {
-    document.getElementById('pieces')?.scrollIntoView({ behavior: 'smooth' });
+    const pieces = document.getElementById('pieces');
+    if (!pieces) return;
+    const top = pieces.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top, behavior: 'smooth' });
   }
 
   function changeHeroSlide(direction: number) {
@@ -406,46 +409,46 @@ function AppStorefront() {
       <main>
         <section className="hero-section">
           <div className="hero-copy reveal-up">
-            <p className="eyebrow">A small jewellery house</p>
-            <h1>Keep what<br /><em>matters.</em></h1>
-            <p className="hero-intro">Not for special occasions. For every ordinary day that deserves one.</p>
+            <p className="eyebrow hero-eyebrow">Designed &amp; made in Malaysia</p>
+            <h1>Keep what <em>matters.</em></h1>
+            <p className="hero-intro">For the light you carry through ordinary days.</p>
             <div className="hero-actions">
-              <button className="dark-button hero-cta" type="button" onClick={scrollToPieces} data-testid="button-shop-new">
+              <a className="dark-button hero-cta" href="#pieces" data-testid="button-shop-new">
                 Find your piece <ArrowRight size={17} />
-              </button>
-              <button className="text-button hero-secondary" type="button" onClick={() => { setActiveCategory('All pieces'); scrollToPieces(); }} data-testid="button-view-best-sellers">
-                See what stays <ArrowRight size={15} />
-              </button>
+              </a>
             </div>
-            <p className="hero-proof">Made slowly in London <span>·</span> Worn often, kept close</p>
           </div>
-          <div className="hero-visual reveal-in">
-            <img src={heroSlides[heroSlide].image} alt={`HELORA jewellery — ${heroSlides[heroSlide].label}`} />
-            <div className="hero-carousel-controls" aria-label="Hero image carousel controls">
-              <button type="button" className="carousel-arrow" onClick={() => changeHeroSlide(-1)} aria-label="Previous hero image" data-testid="button-hero-previous">
-                <ChevronLeft size={17} strokeWidth={1.4} />
-              </button>
-              <div className="carousel-dots" role="tablist" aria-label="Choose hero image">
-                {heroSlides.map((slide, index) => (
-                  <button
-                    key={`${slide.label}-${index}`}
-                    type="button"
-                    className={`carousel-dot ${heroSlide === index ? 'is-active' : ''}`}
-                    onClick={() => setHeroSlide(index)}
-                    aria-label={`Show hero image ${index + 1}`}
-                    aria-selected={heroSlide === index}
-                    role="tab"
-                    data-testid={`button-hero-slide-${index + 1}`}
-                  />
-                ))}
+          <div className="hero-media reveal-in">
+            <div className="hero-visual">
+              <img src={heroSlides[heroSlide].image} alt={`HELORA jewellery — ${heroSlides[heroSlide].label}`} />
+              <div className="image-caption"><span>{heroSlides[heroSlide].label}</span></div>
+            </div>
+            <div className="hero-carousel-footer">
+              <div className="hero-carousel-controls" aria-label="Hero image carousel controls">
+                <button type="button" className="carousel-arrow" onClick={() => changeHeroSlide(-1)} aria-label="Previous hero image" data-testid="button-hero-previous">
+                  <ChevronLeft size={17} strokeWidth={1.4} />
+                </button>
+                <div className="carousel-dots" role="tablist" aria-label="Choose hero image">
+                  {heroSlides.map((slide, index) => (
+                    <button
+                      key={`${slide.label}-${index}`}
+                      type="button"
+                      className={`carousel-dot ${heroSlide === index ? 'is-active' : ''}`}
+                      onClick={() => setHeroSlide(index)}
+                      aria-label={`Show hero image ${index + 1}`}
+                      aria-selected={heroSlide === index}
+                      role="tab"
+                      data-testid={`button-hero-slide-${index + 1}`}
+                    />
+                  ))}
+                </div>
+                <button type="button" className="carousel-arrow" onClick={() => changeHeroSlide(1)} aria-label="Next hero image" data-testid="button-hero-next">
+                  <ChevronRight size={17} strokeWidth={1.4} />
+                </button>
               </div>
-              <button type="button" className="carousel-arrow" onClick={() => changeHeroSlide(1)} aria-label="Next hero image" data-testid="button-hero-next">
-                <ChevronRight size={17} strokeWidth={1.4} />
-              </button>
+              <div className="hero-note">Handmade in <span>Malaysia</span> since 2018</div>
             </div>
-            <div className="image-caption"><span>{String(heroSlide + 1).padStart(2, '0')} / {String(heroSlides.length).padStart(2, '0')}</span><span>{heroSlides[heroSlide].label}</span></div>
           </div>
-          <div className="hero-note">EST.<br />2018<br /><span>London</span></div>
         </section>
 
         <section className="manifesto-section">

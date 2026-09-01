@@ -1,1 +1,2 @@
 - [Auto-dismiss panels](auto-dismiss-panels.md) — pause-on-interaction state must reset whenever a transient panel closes or reopens.
+- [Same-page navigation](same-page-navigation.md) — use native anchors for static section CTAs; reserve scripted scrolling for actions that also change state.
