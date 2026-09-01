@@ -1,0 +1,1 @@
+- [Auto-dismiss panels](auto-dismiss-panels.md) — pause-on-interaction state must reset whenever a transient panel closes or reopens.

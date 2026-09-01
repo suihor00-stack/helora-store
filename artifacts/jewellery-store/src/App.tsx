@@ -3,7 +3,9 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   Heart,
+  Instagram,
   Menu,
   Minus,
   Plus,
@@ -12,13 +14,13 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { type ReactNode } from 'react';
+import { type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { Route, Switch, useLocation, useRoute, Router as WouterRouter } from 'wouter';
 import heroImage from '../attached_assets/generated_images/aurelia-hero.jpg';
 import necklaceImage from '../attached_assets/generated_images/aurelia-necklace.jpg';
 import hoopsImage from '../attached_assets/generated_images/aurelia-hoops.jpg';
@@ -117,6 +119,68 @@ const heroSlides = [
   { image: hoopsImage, label: 'Considered in every curve' },
 ];
 
+type JournalEntry = {
+  slug: string;
+  category: string;
+  title: string;
+  summary: string;
+  date: string;
+  paragraphs: string[];
+};
+
+const journalEntries: JournalEntry[] = [
+  {
+    slug: 'a-little-polish-a-longer-life',
+    category: 'On care',
+    title: 'A little polish, a longer life.',
+    summary: 'The quiet ritual of caring for the pieces that stay close.',
+    date: '12.06.24',
+    paragraphs: [
+      'There is a particular kind of comfort in caring for something you wear every day. A soft cloth, a little time, the familiar shape resting in your palm.',
+      'Polishing is less about making a piece look new than letting it return to itself. Wipe away the day gently. Let the small marks remain. They are part of the story too.',
+      'Keep your pieces somewhere dry and close at hand. Take them off before sleep, swimming or a long shower, then let them wait for you in their own quiet place.',
+      'The best things are not kept perfect. They are kept with care.',
+    ],
+  },
+  {
+    slug: 'why-the-hand-still-matters',
+    category: 'In the studio',
+    title: 'Why the hand still matters.',
+    summary: 'On the traces, pauses and small decisions that make a piece feel alive.',
+    date: '28.05.24',
+    paragraphs: [
+      'A hand notices what a machine can pass over. The slight turn of a surface. The place where a curve should soften. The moment when something feels finished, not merely complete.',
+      'In the studio, making is a conversation between the material and the person holding it. The pace is slower. The marks are allowed to stay visible.',
+      'That is what gives an everyday piece its pulse — not perfection, but attention.',
+      'We make things to be worn often, and to gather a little of your life as they go.',
+    ],
+  },
+  {
+    slug: 'the-light-between-moments',
+    category: 'A note from HELORA',
+    title: 'The light between moments.',
+    summary: 'A small note on ordinary days, warm rooms and the things we keep.',
+    date: '09.04.24',
+    paragraphs: [
+      'Some of the moments we remember best were not meant to be remembered. A hand on a shoulder in a crowded room. Late light across the kitchen table. The walk home after everyone else has gone.',
+      'A little shine catches those moments without asking them to become more than they were.',
+      'Wear what brings you back to yourself. Let it be quiet. Let it be enough.',
+    ],
+  },
+  {
+    slug: 'care-for-what-you-keep',
+    category: 'On care',
+    title: 'Care for what you keep.',
+    summary: 'A slower way to live with the small things that matter.',
+    date: '18.03.24',
+    paragraphs: [
+      'Keeping something is an active kind of love. It asks for attention, but never all at once.',
+      'Make a small place for the things you reach for most. A dish beside the bed. A soft cloth in the drawer. A pause before you leave the house.',
+      'Over time, care becomes part of the object. And the object becomes part of the rhythm of your days.',
+    ],
+  },
+];
+
 function money(value: number) {
    return `RM ${value.toLocaleString('en-US')}`;
 }
@@ -127,19 +191,21 @@ function IconButton({
   children,
   testId,
   active = false,
+  pulse = false,
 }: {
   label: string;
   onClick: () => void;
   children: ReactNode;
   testId: string;
   active?: boolean;
+  pulse?: boolean;
 }) {
   return (
     <button
       aria-label={label}
       data-testid={testId}
       onClick={onClick}
-      className={`icon-button ${active ? 'is-active' : ''}`}
+      className={`icon-button ${active ? 'is-active' : ''} ${pulse ? 'is-pulsing' : ''}`}
       type="button"
     >
       {children}
@@ -198,10 +264,14 @@ function ProductCard({
 }
 
 function AppStorefront() {
+  const [, setLocation] = useLocation();
   const [activeCategory, setActiveCategory] = useState('All pieces');
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [bagOpen, setBagOpen] = useState(false);
+  const [miniCartOpen, setMiniCartOpen] = useState(false);
+  const [miniCartPaused, setMiniCartPaused] = useState(false);
+  const [lastAddedProduct, setLastAddedProduct] = useState<Product | null>(null);
   const [mobileNav, setMobileNav] = useState(false);
   const [quickProduct, setQuickProduct] = useState<Product | null>(null);
   const [storyOpen, setStoryOpen] = useState(false);
@@ -209,6 +279,11 @@ function AppStorefront() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [bag, setBag] = useState<BagLine[]>([]);
   const [products, setProducts] = useState<Product[]>(seedProducts);
+  const [favoritePulse, setFavoritePulse] = useState(false);
+  const [bagPulse, setBagPulse] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterState, setNewsletterState] = useState<'idle' | 'error' | 'success'>('idle');
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
     // 從 Supabase 讀真正的商品；讀不到就沿用上面寫死的那組
@@ -216,6 +291,19 @@ function AppStorefront() {
       if (live.length) setProducts(live);
     });
   }, []);
+
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > window.innerHeight * 0.8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!miniCartOpen || miniCartPaused) return;
+    const timeout = window.setTimeout(() => setMiniCartOpen(false), 5000);
+    return () => window.clearTimeout(timeout);
+  }, [miniCartOpen, miniCartPaused, lastAddedProduct]);
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
@@ -239,11 +327,17 @@ function AppStorefront() {
       }
       return [...current, { ...product, quantity: 1 }];
     });
-    setBagOpen(true);
+    setLastAddedProduct(product);
+    setMiniCartPaused(false);
+    setMiniCartOpen(true);
+    setBagPulse(true);
+    window.setTimeout(() => setBagPulse(false), 420);
   }
 
   function toggleFavorite(id: string) {
     setFavorites((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+    setFavoritePulse(true);
+    window.setTimeout(() => setFavoritePulse(false), 380);
   }
 
   function updateQuantity(id: string, delta: number) {
@@ -260,6 +354,16 @@ function AppStorefront() {
 
   function changeHeroSlide(direction: number) {
     setHeroSlide((current) => (current + direction + heroSlides.length) % heroSlides.length);
+  }
+
+  function submitNewsletter(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const email = newsletterEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setNewsletterState('error');
+      return;
+    }
+    setNewsletterState('success');
   }
 
   return (
@@ -288,8 +392,8 @@ function AppStorefront() {
         </button>
         <div className="header-actions">
           <IconButton label="Search" onClick={() => setSearchOpen(true)} testId="button-open-search"><Search size={18} strokeWidth={1.5} /></IconButton>
-          <IconButton label="Open wishlist" onClick={() => { setQuery(''); scrollToPieces(); }} testId="button-open-wishlist" active={favorites.length > 0}><Heart size={18} strokeWidth={1.5} /></IconButton>
-          <button className="bag-button" type="button" onClick={() => setBagOpen(true)} data-testid="button-open-bag">
+          <IconButton label="Open wishlist" onClick={() => { setQuery(''); scrollToPieces(); }} testId="button-open-wishlist" active={favorites.length > 0} pulse={favoritePulse}><Heart size={18} strokeWidth={1.5} /><span className="wishlist-count">{favorites.length}</span></IconButton>
+          <button className={`bag-button ${bagPulse ? 'is-pulsing' : ''}`} type="button" onClick={() => { setMiniCartOpen(false); setBagOpen(true); }} data-testid="button-open-bag">
             <ShoppingBag size={17} strokeWidth={1.5} /> <span>Bag</span> <span className="bag-count">{bagCount}</span>
           </button>
         </div>
@@ -427,39 +531,61 @@ function AppStorefront() {
           <div className="journal-intro">
             <p className="eyebrow">From the journal</p>
             <h2>Notes on<br /><em>keeping.</em></h2>
-            <button className="text-button" type="button" onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })} data-testid="button-view-journal">View all notes <ArrowRight size={15} /></button>
           </div>
           <div className="journal-grid">
             <article className="journal-card journal-card-tall">
               <div className="journal-art art-still-life"><span>care / 01</span></div>
               <p className="eyebrow">On care</p>
               <h3>A little polish,<br />a longer life.</h3>
-              <button type="button" onClick={() => setSearchOpen(true)} data-testid="button-read-care">Read the note <ArrowRight size={14} /></button>
+              <button type="button" onClick={() => setLocation('/journal/a-little-polish-a-longer-life')} data-testid="button-read-care">Read the note <ArrowRight size={14} /></button>
             </article>
             <article className="journal-card">
               <div className="journal-art art-workshop"><span>making / 02</span></div>
               <p className="eyebrow">In the studio</p>
               <h3>Why the hand<br />still matters.</h3>
-              <button type="button" onClick={() => setQuickProduct(products[2] ?? products[0] ?? null)} data-testid="button-read-studio">Read the note <ArrowRight size={14} /></button>
+              <button type="button" onClick={() => setLocation('/journal/why-the-hand-still-matters')} data-testid="button-read-studio">Read the note <ArrowRight size={14} /></button>
             </article>
+            <button className="text-button journal-all-link" type="button" onClick={() => setLocation('/journal')} data-testid="button-view-journal">View all notes <ArrowRight size={15} /></button>
           </div>
         </section>
 
         <section className="newsletter-section">
           <div><p className="eyebrow">HELORA, in your inbox</p><h2>Keep in touch.</h2></div>
-          <form className="newsletter-form" onSubmit={(event) => { event.preventDefault(); (event.currentTarget.elements.namedItem('email') as HTMLInputElement).value = ''; }} >
-            <input name="email" type="email" placeholder="Your email address" required data-testid="input-newsletter-email" />
-            <button type="submit" aria-label="Subscribe to newsletter" data-testid="button-subscribe"><ArrowRight size={18} /></button>
-          </form>
-          <p className="newsletter-fineprint">Studio notes, new pieces and the occasional good idea. No noise.</p>
+          {newsletterState === 'success' ? (
+            <div className="newsletter-confirmation" data-testid="status-newsletter-success">You're in. Watch your inbox.</div>
+          ) : (
+            <form className="newsletter-form" onSubmit={submitNewsletter} noValidate>
+              <input
+                name="email"
+                type="email"
+                value={newsletterEmail}
+                onChange={(event) => { setNewsletterEmail(event.target.value); if (newsletterState === 'error') setNewsletterState('idle'); }}
+                placeholder="Your email address"
+                aria-invalid={newsletterState === 'error'}
+                data-testid="input-newsletter-email"
+              />
+              <button type="submit" aria-label="Subscribe to newsletter" data-testid="button-subscribe"><ArrowRight size={18} /></button>
+              {newsletterState === 'error' && <span className="newsletter-error" data-testid="status-newsletter-error">That doesn't look right.</span>}
+            </form>
+          )}
+          <p className="newsletter-fineprint">Studio notes, new pieces, occasional thoughts. Unsubscribe anytime.</p>
         </section>
       </main>
 
       <footer className="site-footer">
         <div className="footer-brand"><span className="wordmark-small">HELORA</span><p>Jewellery for keeping.</p></div>
-        <div className="footer-links"><div><p className="eyebrow">Explore</p><button type="button" onClick={scrollToPieces} data-testid="footer-shop">Shop all pieces</button><button type="button" onClick={() => setActiveCategory('Rings')} data-testid="footer-rings">Rings</button><button type="button" onClick={() => setActiveCategory('Necklaces')} data-testid="footer-necklaces">Necklaces</button></div><div><p className="eyebrow">Visit</p><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-contact">Contact us</button><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-shipping">Shipping & returns</button><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-care">Jewellery care</button></div></div>
-        <div className="footer-end"><span>© 2024 HELORA London</span><span>Made slowly, worn often.</span></div>
+        <div className="footer-links">
+          <div><p className="eyebrow">Explore</p><button type="button" onClick={scrollToPieces} data-testid="footer-shop">Shop all pieces</button><button type="button" onClick={() => setActiveCategory('Rings')} data-testid="footer-rings">Rings</button><button type="button" onClick={() => setActiveCategory('Necklaces')} data-testid="footer-necklaces">Necklaces</button></div>
+          <div><p className="eyebrow">Visit</p><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-contact">Contact us</button><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-shipping">Shipping &amp; returns</button><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-care">Jewellery care</button></div>
+          <div><p className="eyebrow">Studio</p><button type="button" onClick={() => setStoryOpen(true)} data-testid="footer-story">Our Story</button><button type="button" onClick={() => setLocation('/journal')} data-testid="footer-journal">Journal</button><button type="button" onClick={() => setLocation('/journal/care-for-what-you-keep')} data-testid="footer-care-guide">Care Guide</button></div>
+        </div>
+        <div className="footer-end">
+          <div className="footer-legal"><span>© 2024 HELORA London</span><label><span className="sr-only">Language and region</span><select aria-label="Choose language and region" defaultValue="en-my"><option value="en-my">EN / MY</option><option value="en-gb">EN / UK</option></select><ChevronDown size={12} /></label></div>
+          <div className="footer-social"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="HELORA on Instagram" data-testid="link-instagram"><Instagram size={16} strokeWidth={1.3} /></a><span>Made slowly, worn often.</span></div>
+        </div>
       </footer>
+
+      {showBackToTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} data-testid="button-back-to-top">↑ Back to top</button>}
 
       {searchOpen && (
         <div className="search-overlay" role="dialog" aria-modal="true" data-testid="dialog-search">
@@ -583,6 +709,22 @@ function AppStorefront() {
         </div>
       )}
 
+      {miniCartOpen && lastAddedProduct && (
+        <aside
+          className="mini-cart"
+          aria-live="polite"
+          data-testid="mini-cart"
+          onMouseEnter={() => setMiniCartPaused(true)}
+          onMouseLeave={() => setMiniCartPaused(false)}
+          onFocusCapture={() => setMiniCartPaused(true)}
+          onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setMiniCartPaused(false); }}
+        >
+          <div className="mini-cart-top"><p className="eyebrow">Added to your bag</p><button type="button" onClick={() => { setMiniCartPaused(false); setMiniCartOpen(false); }} aria-label="Close mini cart" data-testid="button-close-mini-cart"><X size={17} /></button></div>
+          <div className="mini-cart-product"><img src={lastAddedProduct.image} alt="" /><div><h3>{lastAddedProduct.name}</h3><p>{lastAddedProduct.note}</p><span>{money(lastAddedProduct.price)}</span></div></div>
+          <button className="text-button" type="button" onClick={() => { setMiniCartPaused(false); setMiniCartOpen(false); setBagOpen(true); }} data-testid="button-view-bag-mini">View your bag <ArrowRight size={14} /></button>
+        </aside>
+      )}
+
       {bagOpen && (
         <div className="bag-layer" role="dialog" aria-modal="true" data-testid="dialog-shopping-bag">
           <button className="bag-scrim" type="button" aria-label="Close shopping bag" onClick={() => setBagOpen(false)} data-testid="button-close-bag-scrim" />
@@ -600,10 +742,90 @@ function AppStorefront() {
   );
 }
 
+function JournalHeader() {
+  const [, setLocation] = useLocation();
+  return (
+    <header className="journal-site-header">
+      <button type="button" onClick={() => setLocation('/')} data-testid="journal-home">HELORA</button>
+      <button className="text-button" type="button" onClick={() => setLocation('/')} data-testid="journal-back-home">Back to the house <ArrowRight size={14} /></button>
+    </header>
+  );
+}
+
+function JournalListPage() {
+  const [, setLocation] = useLocation();
+
+  useEffect(() => window.scrollTo(0, 0), []);
+
+  return (
+    <div className="journal-page">
+      <JournalHeader />
+      <main>
+        <header className="journal-page-intro">
+          <p className="eyebrow">HELORA / Journal</p>
+          <h1>Notes on<br /><em>keeping.</em></h1>
+          <p>On care, making, light, and the ordinary moments that stay with us.</p>
+        </header>
+        <section className="journal-list-grid" aria-label="All journal notes">
+          {journalEntries.map((entry, index) => (
+            <article className="journal-list-card" key={entry.slug}>
+              <div className={`journal-list-art journal-list-art-${(index % 3) + 1}`}><span>{String(index + 1).padStart(2, '0')}</span></div>
+              <div className="journal-list-meta"><span>{entry.category}</span><time>{entry.date}</time></div>
+              <h2>{entry.title}</h2>
+              <p>{entry.summary}</p>
+              <button type="button" onClick={() => setLocation(`/journal/${entry.slug}`)} data-testid={`journal-entry-${entry.slug}`}>Read the note <ArrowRight size={14} /></button>
+            </article>
+          ))}
+        </section>
+      </main>
+      <footer className="journal-page-footer"><span>HELORA Journal</span><span>Made slowly, read quietly.</span></footer>
+    </div>
+  );
+}
+
+function JournalArticlePage() {
+  const [, params] = useRoute('/journal/:slug');
+  const [, setLocation] = useLocation();
+  const entryIndex = journalEntries.findIndex((item) => item.slug === params?.slug);
+  const entry = journalEntries[entryIndex];
+
+  useEffect(() => window.scrollTo(0, 0), [params?.slug]);
+
+  if (!entry) return <NotFound />;
+
+  const previous = journalEntries[(entryIndex - 1 + journalEntries.length) % journalEntries.length];
+  const next = journalEntries[(entryIndex + 1) % journalEntries.length];
+
+  return (
+    <div className="journal-page journal-article-page">
+      <JournalHeader />
+      <main>
+        <article className="journal-article">
+          <header>
+            <div className="journal-article-meta"><span>{entry.category}</span><time>{entry.date}</time></div>
+            <h1>{entry.title}</h1>
+            <p className="journal-article-summary">{entry.summary}</p>
+          </header>
+          <div className="journal-article-body">
+            {entry.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+        </article>
+        <nav className="journal-article-nav" aria-label="Journal article navigation">
+          <button type="button" onClick={() => setLocation(`/journal/${previous.slug}`)} data-testid="journal-previous"><span>← Previous note</span><strong>{previous.title}</strong></button>
+          <button type="button" onClick={() => setLocation(`/journal/${next.slug}`)} data-testid="journal-next"><span>Next note →</span><strong>{next.title}</strong></button>
+        </nav>
+      </main>
+      <footer className="journal-page-footer"><button type="button" onClick={() => setLocation('/journal')}>All notes</button><span>HELORA Journal</span></footer>
+    </div>
+  );
+}
+
 function Router() {
   return (
     <RoutedErrorBoundary>
       <Switch>
+        <Route path="/journal/:slug" component={JournalArticlePage} />
+        <Route path="/journal" component={JournalListPage} />
         <Route path="/" component={AppStorefront} />
         <Route component={NotFound} />
       </Switch>
