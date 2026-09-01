@@ -1,17 +1,22 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
+  BadgeCheck,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
+  Gem,
   Heart,
+  Hammer,
   Instagram,
   Menu,
   Minus,
   Plus,
   Search,
+  ShieldCheck,
   ShoppingBag,
   Sparkles,
+  Truck,
   X,
 } from 'lucide-react';
 import { type FormEvent, type ReactNode } from 'react';
@@ -41,6 +46,57 @@ type Product = {
 };
 
 type BagLine = Product & { quantity: number };
+type Locale = 'en' | 'ms' | 'th';
+
+const supportedLocales: Locale[] = ['en', 'ms', 'th'];
+
+function isLocale(value: string | undefined): value is Locale {
+  return !!value && supportedLocales.includes(value as Locale);
+}
+
+function localizedPath(locale: Locale, path: string) {
+  return `/${locale}${path === '/' ? '' : path}`;
+}
+
+const localeCopy: Record<Locale, {
+  nav: { necklaces: string; earrings: string; rings: string; all: string };
+  hero: { eyebrow: string; before: string; emphasis: string; intro: string; cta: string; note: string };
+  announcement: string;
+  bag: string;
+  brandLine: string;
+  trust: string[];
+  footer: { tagline: string; explore: string; visit: string; studio: string; legal: string; contact: string; ourStory: string; journal: string; care: string; terms: string; privacy: string; shipping: string; returns: string; cookies: string; madeSlowly: string };
+}> = {
+  en: {
+    nav: { necklaces: 'Necklaces', earrings: 'Earrings', rings: 'Rings', all: 'All pieces' },
+    hero: { eyebrow: 'Designed & made in Malaysia', before: 'Keep what ', emphasis: 'matters.', intro: 'For the light you carry through ordinary days.', cta: 'Find your piece', note: 'Handmade in Malaysia since 2018' },
+    announcement: 'Complimentary shipping on orders over RM 150',
+    bag: 'Bag',
+    brandLine: 'HELORA is for the light you carry into ordinary days.',
+    trust: ['Hand-finished pieces', '30-Day Returns', 'Precision-cut Moissanite', 'Ships across SEA', 'Quality Checked'],
+    footer: { tagline: 'Jewellery for keeping.', explore: 'Explore', visit: 'Visit', studio: 'Studio', legal: 'Legal', contact: 'Contact us', ourStory: 'Our Story', journal: 'Journal', care: 'Care Guide', terms: 'Terms & Conditions', privacy: 'Privacy Policy', shipping: 'Shipping Policy', returns: 'Refund & Return Policy', cookies: 'Cookie Policy', madeSlowly: 'Made slowly, worn often.' },
+  },
+  ms: {
+    nav: { necklaces: 'Kalung', earrings: 'Anting-anting', rings: 'Cincin', all: 'Semua karya' },
+    hero: { eyebrow: 'Direka & dibuat di Malaysia', before: 'Simpan yang ', emphasis: 'bermakna.', intro: 'Untuk cahaya yang menemani hari-hari biasa.', cta: 'Cari pilihan anda', note: 'Dibuat tangan di Malaysia sejak 2018' },
+    announcement: 'Penghantaran percuma untuk pesanan melebihi RM 150',
+    bag: 'Beg',
+    brandLine: 'HELORA untuk cahaya yang anda bawa dalam hari-hari biasa.',
+    trust: ['Dikemas tangan', 'Pulangan 30 Hari', 'Moissanite potongan tepat', 'Dihantar seluruh SEA', 'Diperiksa kualiti'],
+    footer: { tagline: 'Barang kemas untuk disimpan.', explore: 'Teroka', visit: 'Kunjungi', studio: 'Studio', legal: 'Undang-undang', contact: 'Hubungi kami', ourStory: 'Kisah Kami', journal: 'Jurnal', care: 'Panduan Penjagaan', terms: 'Terma & Syarat', privacy: 'Dasar Privasi', shipping: 'Dasar Penghantaran', returns: 'Dasar Pulangan', cookies: 'Dasar Kuki', madeSlowly: 'Dibuat perlahan, dipakai selalu.' },
+  },
+  th: {
+    nav: { necklaces: 'สร้อยคอ', earrings: 'ต่างหู', rings: 'แหวน', all: 'ทุกชิ้นงาน' },
+    hero: { eyebrow: 'ออกแบบและทำในมาเลเซีย', before: 'เก็บสิ่งที่ ', emphasis: 'มีความหมาย', intro: 'เพื่อแสงที่คุณพกพาไปในทุกวันธรรมดา', cta: 'ค้นหาชิ้นที่ใช่', note: 'ทำด้วยมือในมาเลเซียตั้งแต่ปี 2018' },
+    announcement: 'จัดส่งฟรีเมื่อสั่งซื้อมากกว่า RM 150',
+    bag: 'ถุง',
+    brandLine: 'HELORA สำหรับแสงที่คุณพกพาไปในวันธรรมดา',
+    trust: ['ทำด้วยมือ', 'คืนสินค้า 30 วัน', 'โมซาไนต์เจียระไน', 'จัดส่งทั่ว SEA', 'ตรวจสอบคุณภาพ'],
+    footer: { tagline: 'เครื่องประดับที่อยากเก็บไว้', explore: 'สำรวจ', visit: 'เยี่ยมชม', studio: 'สตูดิโอ', legal: 'ข้อกำหนด', contact: 'ติดต่อเรา', ourStory: 'เรื่องราวของเรา', journal: 'บันทึก', care: 'คู่มือการดูแล', terms: 'ข้อกำหนดและเงื่อนไข', privacy: 'นโยบายความเป็นส่วนตัว', shipping: 'นโยบายการจัดส่ง', returns: 'นโยบายการคืนสินค้า', cookies: 'นโยบายคุกกี้', madeSlowly: 'ค่อย ๆ ทำ เพื่อสวมใส่บ่อย ๆ' },
+  },
+};
+
+const trustIcons = [Hammer, ShieldCheck, Gem, Truck, BadgeCheck];
 
 const seedProducts: Product[] = [
   {
@@ -51,7 +107,7 @@ const seedProducts: Product[] = [
     image: necklaceImage,
     tone: '14k recycled gold · freshwater pearl',
     note: 'A small, luminous anchor.',
-    detail: 'Hand-finished in our London studio, the Solace holds one quiet pearl on a fine, adjustable chain.',
+    detail: 'Hand-finished in our Malaysia studio, the Solace holds one quiet pearl on a fine, adjustable chain.',
     featured: true,
   },
   {
@@ -136,10 +192,11 @@ const journalEntries: JournalEntry[] = [
     summary: 'The quiet ritual of caring for the pieces that stay close.',
     date: '12.06.24',
     paragraphs: [
-      'There is a particular kind of comfort in caring for something you wear every day. A soft cloth, a little time, the familiar shape resting in your palm.',
-      'Polishing is less about making a piece look new than letting it return to itself. Wipe away the day gently. Let the small marks remain. They are part of the story too.',
-      'Keep your pieces somewhere dry and close at hand. Take them off before sleep, swimming or a long shower, then let them wait for you in their own quiet place.',
-      'The best things are not kept perfect. They are kept with care.',
+      'A ring catches the last of the afternoon while you wipe down the kitchen. For a moment, the day feels held in your hand.',
+      'Caring for a piece is less about keeping it untouched than letting it return to itself. Use a soft, dry cloth and take your time around the edges. A little warmth from your palm is enough to bring back the quiet shine. Small marks are not a failure; they are a record of where the piece has been.',
+      'Keep jewellery somewhere dry and close at hand, ideally in its own soft place. Take it off before sleep, swimming, a long shower, or any moment when it may catch on the day. Let it rest before you reach for it again. The ritual need not be elaborate. It only needs to happen often enough to feel familiar.',
+      'Every few weeks, look a little closer. Check the clasp, follow the chain with your fingertips, and notice whether a setting has shifted. If something feels different, pause wearing it until a jeweller can take a look. A small repair made early keeps an ordinary piece in the rhythm of your life.',
+      'The best things are not kept perfect. They are kept close, and cared for in between.',
     ],
   },
   {
@@ -149,10 +206,11 @@ const journalEntries: JournalEntry[] = [
     summary: 'On the traces, pauses and small decisions that make a piece feel alive.',
     date: '28.05.24',
     paragraphs: [
-      'A hand notices what a machine can pass over. The slight turn of a surface. The place where a curve should soften. The moment when something feels finished, not merely complete.',
-      'In the studio, making is a conversation between the material and the person holding it. The pace is slower. The marks are allowed to stay visible.',
-      'That is what gives an everyday piece its pulse — not perfection, but attention.',
-      'We make things to be worn often, and to gather a little of your life as they go.',
+      'Before the final polish, a maker turns the piece toward the window and waits for the light to answer.',
+      'A hand notices what a machine can pass over: the slight turn of a surface, the place where a curve should soften, the moment something feels finished rather than merely complete. These decisions are small enough to miss when you are in a hurry. They are also the decisions that make a piece comfortable to return to.',
+      'In the studio, making is a conversation between the material and the person holding it. The pace is slower. A tool leaves a trace, a thumb tests the balance, and a surface is allowed to keep a little evidence of its making. The aim is not to disguise the process, but to give the object a life beyond it.',
+      'Finishing by hand also means knowing when to stop. Too much polish can erase the softness of an edge; too much correction can remove the character that made the form worth keeping. Attention is not the same as control. Sometimes the most considered choice is to leave a quiet irregularity exactly where it is.',
+      'Wear it often enough and the hand that made it meets the hand that keeps it somewhere in the middle.',
     ],
   },
   {
@@ -162,9 +220,11 @@ const journalEntries: JournalEntry[] = [
     summary: 'A small note on ordinary days, warm rooms and the things we keep.',
     date: '09.04.24',
     paragraphs: [
-      'Some of the moments we remember best were not meant to be remembered. A hand on a shoulder in a crowded room. Late light across the kitchen table. The walk home after everyone else has gone.',
-      'A little shine catches those moments without asking them to become more than they were.',
-      'Wear what brings you back to yourself. Let it be quiet. Let it be enough.',
+      'Late light moves across the table, and a small glint answers from your wrist.',
+      'Some of the moments we remember best were not meant to be remembered: a hand on a shoulder in a crowded room, a familiar voice from the next room, the walk home after everyone else has gone. They arrive without ceremony and stay because something in them felt true.',
+      'A little shine can hold a moment without asking it to become more than it was. It becomes part of the background of a life: present at the first coffee, a long train ride, a quiet dinner, a day that changed shape halfway through. Jewellery does not need to announce the memory. It only needs to be there when you look down.',
+      'Perhaps that is why the smallest pieces often become the hardest to leave behind. They are easy to wear without thinking, then suddenly carry the shape of a season. Their value gathers quietly: in photographs, in gestures, in the familiar place they occupy against the skin. Nothing dramatic has to happen for something to begin to matter.',
+      'Wear what brings you back to yourself. Let the light fall where it does.',
     ],
   },
   {
@@ -174,9 +234,77 @@ const journalEntries: JournalEntry[] = [
     summary: 'A slower way to live with the small things that matter.',
     date: '18.03.24',
     paragraphs: [
-      'Keeping something is an active kind of love. It asks for attention, but never all at once.',
-      'Make a small place for the things you reach for most. A dish beside the bed. A soft cloth in the drawer. A pause before you leave the house.',
-      'Over time, care becomes part of the object. And the object becomes part of the rhythm of your days.',
+      'Beside the bed, a small dish waits for the pieces you will reach for tomorrow.',
+      'Keeping something is an active kind of love. It asks for attention, but never all at once. Make a small place for the things you wear most: a dish beside the bed, a soft cloth in the drawer, a pause before you leave the house. When a piece has somewhere to return to, it becomes easier to notice when it needs a little care.',
+      'Look over chains before they knot. Keep separate surfaces from rubbing together. Let a pendant rest flat and give earrings a quiet pair of seconds before they disappear into a pocket. These gestures are ordinary, which is why they last. Care becomes part of the rhythm rather than another task to complete.',
+      'If a piece goes unworn for a while, let that be part of the relationship too. There is no need to force it back into rotation. Clean it, put it somewhere safe, and wait for the day it feels right again. Keeping is not constant use. Sometimes it is simply leaving the door open for a return.',
+      'Over time, the object remembers your hands. You begin to remember where you left it.',
+    ],
+  },
+];
+
+type LegalPage = {
+  slug: string;
+  title: string;
+  eyebrow: string;
+  intro: string;
+  sections: { heading: string; body: string }[];
+};
+
+const legalPages: LegalPage[] = [
+  {
+    slug: 'terms',
+    title: 'Terms & Conditions',
+    eyebrow: 'Legal / 01',
+    intro: 'A plain-language draft of the terms that guide purchases from HELORA.',
+    sections: [
+      { heading: 'Purchases', body: 'By placing an order, you confirm that the information provided is accurate and that you are authorised to use the selected payment method. An order is accepted once HELORA confirms it by email. Product availability, pricing and descriptions may change without notice before confirmation.' },
+      { heading: 'Intellectual property', body: 'The HELORA name, wordmark, imagery, writing and original product designs belong to HELORA or its licensors. Please do not copy, modify, reproduce or use them commercially without written permission.' },
+      { heading: 'Governing law', body: 'These terms are intended to be governed by the laws of Malaysia. Any dispute should first be raised with HELORA so that we can try to resolve it thoughtfully; unresolved disputes may be referred to the courts of Malaysia.' },
+    ],
+  },
+  {
+    slug: 'privacy',
+    title: 'Privacy Policy',
+    eyebrow: 'Legal / 02',
+    intro: 'This draft explains the personal information HELORA may collect and why.',
+    sections: [
+      { heading: 'What we collect', body: 'We may collect your name, contact details, delivery address, order details and messages you choose to send us. Payment details are handled by our payment provider and are not stored by HELORA in full.' },
+      { heading: 'How we use it', body: 'We use information to fulfil orders, answer questions, provide service updates and, only with your permission, send studio notes. We do not sell personal data. You may ask to access, correct or withdraw consent for your personal data, subject to applicable Malaysian PDPA requirements.' },
+      { heading: 'Keeping it safe', body: 'We take reasonable steps to protect personal information and keep it only as long as needed for the purpose collected or required by law. Please contact HELORA if you have a privacy question or concern.' },
+    ],
+  },
+  {
+    slug: 'shipping',
+    title: 'Shipping Policy',
+    eyebrow: 'Legal / 03',
+    intro: 'A starting point for delivery expectations across Malaysia and Southeast Asia.',
+    sections: [
+      { heading: 'Malaysia', body: 'Orders within Malaysia are prepared with care and usually dispatched within 2–4 business days. Delivery timing varies by destination and courier. Shipping charges, if any, are shown at checkout before payment.' },
+      { heading: 'Singapore, Thailand and SEA', body: 'We ship across Southeast Asia. International delivery is usually dispatched within 2–4 business days and may take approximately 5–12 business days in transit, depending on customs and the destination.' },
+      { heading: 'Delays and duties', body: 'Courier or customs delays are outside HELORA’s direct control. Any import duties, taxes or clearance fees charged by the destination country are the customer’s responsibility unless stated otherwise at checkout.' },
+    ],
+  },
+  {
+    slug: 'refunds-returns',
+    title: 'Refund & Return Policy',
+    eyebrow: 'Legal / 04',
+    intro: 'Our draft 30-day return framework for pieces that do not feel right.',
+    sections: [
+      { heading: '30-day window', body: 'You may request a return within 30 days of delivery. The piece must be unworn, undamaged and returned in its original packaging, with any tags or accompanying materials included.' },
+      { heading: 'How to start', body: 'Email HELORA with your order number and a short reason for the return. We will review the request and share the return address and next steps. Please wait for approval before sending anything back.' },
+      { heading: 'Refunds and exceptions', body: 'Once the return is received and checked, approved refunds are issued to the original payment method, excluding non-refundable delivery charges where applicable. Custom, personalised, worn or damaged pieces may not qualify. Faulty items will be reviewed with care.' },
+    ],
+  },
+  {
+    slug: 'cookies',
+    title: 'Cookie Policy',
+    eyebrow: 'Legal / 05',
+    intro: 'A short draft describing the small data files a website may use.',
+    sections: [
+      { heading: 'Essential cookies', body: 'Some cookies are needed for basic site functions such as remembering a bag or keeping a page secure. These cannot be switched off through the site.' },
+      { heading: 'Optional measurement', body: 'If HELORA adds analytics or marketing tools, those tools may use optional cookies to understand visits and improve the experience. We will request consent where required and explain the choices available.' },
+      { heading: 'Your choices', body: 'You can adjust cookie settings in your browser and remove existing cookies. This draft must be reviewed and updated to match the tools actually active on the published site.' },
     ],
   },
 ];
@@ -263,8 +391,9 @@ function ProductCard({
   );
 }
 
-function AppStorefront() {
+function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
   const [, setLocation] = useLocation();
+  const copy = localeCopy[locale];
   const [activeCategory, setActiveCategory] = useState('All pieces');
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -372,7 +501,7 @@ function AppStorefront() {
   return (
     <div className="helora-app">
       <div className="announcement-bar">
-        Complimentary shipping on orders over $150 <span>·</span> Made slowly in London
+        {copy.announcement} <span>·</span> Malaysia
       </div>
       <header className="site-header">
         <button
@@ -385,10 +514,10 @@ function AppStorefront() {
           <Menu size={20} />
         </button>
         <nav className={`main-nav ${mobileNav ? 'mobile-open' : ''}`} aria-label="Main navigation">
-          <button type="button" onClick={() => { setActiveCategory('Necklaces'); scrollToPieces(); setMobileNav(false); }} data-testid="link-necklaces">Necklaces</button>
-          <button type="button" onClick={() => { setActiveCategory('Earrings'); scrollToPieces(); setMobileNav(false); }} data-testid="link-earrings">Earrings</button>
-          <button type="button" onClick={() => { setActiveCategory('Rings'); scrollToPieces(); setMobileNav(false); }} data-testid="link-rings">Rings</button>
-          <button type="button" onClick={() => { setActiveCategory('All pieces'); scrollToPieces(); setMobileNav(false); }} data-testid="link-all-pieces">All pieces</button>
+          <button type="button" onClick={() => { setActiveCategory('Necklaces'); scrollToPieces(); setMobileNav(false); }} data-testid="link-necklaces">{copy.nav.necklaces}</button>
+          <button type="button" onClick={() => { setActiveCategory('Earrings'); scrollToPieces(); setMobileNav(false); }} data-testid="link-earrings">{copy.nav.earrings}</button>
+          <button type="button" onClick={() => { setActiveCategory('Rings'); scrollToPieces(); setMobileNav(false); }} data-testid="link-rings">{copy.nav.rings}</button>
+          <button type="button" onClick={() => { setActiveCategory('All pieces'); scrollToPieces(); setMobileNav(false); }} data-testid="link-all-pieces">{copy.nav.all}</button>
         </nav>
         <button className="wordmark" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} data-testid="link-home">
           HELORA
@@ -396,25 +525,39 @@ function AppStorefront() {
         <div className="header-actions">
           <IconButton label="Search" onClick={() => setSearchOpen(true)} testId="button-open-search"><Search size={18} strokeWidth={1.5} /></IconButton>
           <IconButton label="Open wishlist" onClick={() => { setQuery(''); scrollToPieces(); }} testId="button-open-wishlist" active={favorites.length > 0} pulse={favoritePulse}><Heart size={18} strokeWidth={1.5} /><span className="wishlist-count">{favorites.length}</span></IconButton>
+          <label className="header-locale">
+            <span className="sr-only">Language</span>
+            <select
+              aria-label="Choose language"
+              value={locale}
+              onChange={(event) => setLocation(localizedPath(event.target.value as Locale, '/'))}
+              data-testid="select-language"
+            >
+              <option value="en">EN</option>
+              <option value="ms">MS</option>
+              <option value="th">TH</option>
+            </select>
+            <ChevronDown size={11} />
+          </label>
           <button className={`bag-button ${bagPulse ? 'is-pulsing' : ''}`} type="button" onClick={() => { setMiniCartOpen(false); setBagOpen(true); }} data-testid="button-open-bag">
-            <ShoppingBag size={17} strokeWidth={1.5} /> <span>Bag</span> <span className="bag-count">{bagCount}</span>
+            <ShoppingBag size={17} strokeWidth={1.5} /> <span>{copy.bag}</span> <span className="bag-count">{bagCount}</span>
           </button>
         </div>
       </header>
 
       <div className="brand-line" aria-label="HELORA brand statement">
-        HELORA is for the light you carry into ordinary days.
+        {copy.brandLine}
       </div>
 
       <main>
         <section className="hero-section">
           <div className="hero-copy reveal-up">
-            <p className="eyebrow hero-eyebrow">Designed &amp; made in Malaysia</p>
-            <h1>Keep what <em>matters.</em></h1>
-            <p className="hero-intro">For the light you carry through ordinary days.</p>
+            <p className="eyebrow hero-eyebrow">{copy.hero.eyebrow}</p>
+            <h1>{copy.hero.before}<em>{copy.hero.emphasis}</em></h1>
+            <p className="hero-intro">{copy.hero.intro}</p>
             <div className="hero-actions">
               <a className="dark-button hero-cta" href="#pieces" data-testid="button-shop-new">
-                Find your piece <ArrowRight size={17} />
+                {copy.hero.cta} <ArrowRight size={17} />
               </a>
             </div>
           </div>
@@ -446,9 +589,21 @@ function AppStorefront() {
                   <ChevronRight size={17} strokeWidth={1.4} />
                 </button>
               </div>
-              <div className="hero-note">Handmade in <span>Malaysia</span> since 2018</div>
+              <div className="hero-note">{copy.hero.note}</div>
             </div>
           </div>
+        </section>
+
+        <section className="trust-bar" aria-label="HELORA service promises">
+          {copy.trust.map((label, index) => {
+            const TrustIcon = trustIcons[index];
+            return (
+              <div className="trust-item" key={label}>
+                <TrustIcon size={25} strokeWidth={1.25} aria-hidden="true" />
+                <span>{label}</span>
+              </div>
+            );
+          })}
         </section>
 
         <section className="manifesto-section">
@@ -540,15 +695,15 @@ function AppStorefront() {
               <div className="journal-art art-still-life"><span>care / 01</span></div>
               <p className="eyebrow">On care</p>
               <h3>A little polish,<br />a longer life.</h3>
-              <button type="button" onClick={() => setLocation('/journal/a-little-polish-a-longer-life')} data-testid="button-read-care">Read the note <ArrowRight size={14} /></button>
+              <button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/a-little-polish-a-longer-life'))} data-testid="button-read-care">Read the note <ArrowRight size={14} /></button>
             </article>
             <article className="journal-card">
               <div className="journal-art art-workshop"><span>making / 02</span></div>
               <p className="eyebrow">In the studio</p>
               <h3>Why the hand<br />still matters.</h3>
-              <button type="button" onClick={() => setLocation('/journal/why-the-hand-still-matters')} data-testid="button-read-studio">Read the note <ArrowRight size={14} /></button>
+              <button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/why-the-hand-still-matters'))} data-testid="button-read-studio">Read the note <ArrowRight size={14} /></button>
             </article>
-            <button className="text-button journal-all-link" type="button" onClick={() => setLocation('/journal')} data-testid="button-view-journal">View all notes <ArrowRight size={15} /></button>
+            <button className="text-button journal-all-link" type="button" onClick={() => setLocation(localizedPath(locale, '/journal'))} data-testid="button-view-journal">View all notes <ArrowRight size={15} /></button>
           </div>
         </section>
 
@@ -576,15 +731,16 @@ function AppStorefront() {
       </main>
 
       <footer className="site-footer">
-        <div className="footer-brand"><span className="wordmark-small">HELORA</span><p>Jewellery for keeping.</p></div>
+        <div className="footer-brand"><span className="wordmark-small">HELORA</span><p>{copy.footer.tagline}</p></div>
         <div className="footer-links">
-          <div><p className="eyebrow">Explore</p><button type="button" onClick={scrollToPieces} data-testid="footer-shop">Shop all pieces</button><button type="button" onClick={() => setActiveCategory('Rings')} data-testid="footer-rings">Rings</button><button type="button" onClick={() => setActiveCategory('Necklaces')} data-testid="footer-necklaces">Necklaces</button></div>
-          <div><p className="eyebrow">Visit</p><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-contact">Contact us</button><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-shipping">Shipping &amp; returns</button><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-care">Jewellery care</button></div>
-          <div><p className="eyebrow">Studio</p><button type="button" onClick={() => setStoryOpen(true)} data-testid="footer-story">Our Story</button><button type="button" onClick={() => setLocation('/journal')} data-testid="footer-journal">Journal</button><button type="button" onClick={() => setLocation('/journal/care-for-what-you-keep')} data-testid="footer-care-guide">Care Guide</button></div>
+          <div><p className="eyebrow">{copy.footer.explore}</p><button type="button" onClick={scrollToPieces} data-testid="footer-shop">{copy.nav.all}</button><button type="button" onClick={() => setActiveCategory('Rings')} data-testid="footer-rings">{copy.nav.rings}</button><button type="button" onClick={() => setActiveCategory('Necklaces')} data-testid="footer-necklaces">{copy.nav.necklaces}</button></div>
+          <div><p className="eyebrow">{copy.footer.visit}</p><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-contact">{copy.footer.contact}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/shipping'))} data-testid="footer-shipping">{copy.footer.shipping}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/care-for-what-you-keep'))} data-testid="footer-care">{copy.footer.care}</button></div>
+          <div><p className="eyebrow">{copy.footer.studio}</p><button type="button" onClick={() => setStoryOpen(true)} data-testid="footer-story">{copy.footer.ourStory}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal'))} data-testid="footer-journal">{copy.footer.journal}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/care-for-what-you-keep'))} data-testid="footer-care-guide">{copy.footer.care}</button></div>
+          <div><p className="eyebrow">{copy.footer.legal}</p><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/terms'))} data-testid="footer-terms">{copy.footer.terms}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/privacy'))} data-testid="footer-privacy">{copy.footer.privacy}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/refunds-returns'))} data-testid="footer-returns">{copy.footer.returns}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/cookies'))} data-testid="footer-cookies">{copy.footer.cookies}</button></div>
         </div>
         <div className="footer-end">
-          <div className="footer-legal"><span>© 2024 HELORA London</span><label><span className="sr-only">Language and region</span><select aria-label="Choose language and region" defaultValue="en-my"><option value="en-my">EN / MY</option><option value="en-gb">EN / UK</option></select><ChevronDown size={12} /></label></div>
-          <div className="footer-social"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="HELORA on Instagram" data-testid="link-instagram"><Instagram size={16} strokeWidth={1.3} /></a><span>Made slowly, worn often.</span></div>
+          <div className="footer-legal"><span>© 2026 HELORA Malaysia</span><div className="payment-marks" aria-label="Accepted payment methods"><span>VISA</span><span>MC</span><span>FPX</span><span>GrabPay</span></div></div>
+          <div className="footer-social"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="HELORA on Instagram" data-testid="link-instagram"><Instagram size={16} strokeWidth={1.3} /></a><span>{copy.footer.madeSlowly}</span></div>
         </div>
       </footer>
 
@@ -610,93 +766,38 @@ function AppStorefront() {
             </div>
             <div className="about-content">
               <section className="about-hero" aria-labelledby="story-title">
-                <p className="about-hero-wordmark">HELORA</p>
-                <h2 id="story-title">Wear Your <em>Aura.</em></h2>
-                <p className="about-hero-copy">A little light for the person you already are.</p>
-                <button className="text-button" type="button" onClick={() => document.getElementById('about-philosophy')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} data-testid="button-discover-helora">
-                  Discover HELORA <ArrowRight size={15} />
-                </button>
-              </section>
-
-              <section className="about-section about-philosophy" id="about-philosophy" aria-labelledby="about-philosophy-title">
-                <div className="about-section-label"><span className="eyebrow">Our philosophy</span><span>02</span></div>
-                <h3 id="about-philosophy-title">There is something about you<br />that can’t be copied.</h3>
-                <div className="about-section-copy">
-                  <p className="about-lead">Not just how you look,<br />but how you carry yourself.<br />Your energy.<br />Your presence.<br />Your aura.</p>
-                  <p>HELORA is inspired by halo + aura — the light that is seen and the individuality that is felt.</p>
-                  <p>Jewellery does not create your shine. It simply gives you another way to wear it.</p>
-                  <p className="about-closing-line">Wear Your Aura.</p>
+                <div>
+                  <p className="about-hero-wordmark">HELORA</p>
+                  <h2 id="story-title">Wear Your <em>Aura.</em></h2>
+                  <p className="about-hero-copy">A little light for the person you already are.</p>
                 </div>
+                <img src={heroImage} alt="A HELORA piece resting in warm studio light" />
               </section>
 
-              <section className="about-section about-meaning" aria-labelledby="about-meaning-title">
-                <div className="about-section-label"><span className="eyebrow">The meaning</span><span>03</span></div>
-                <div className="about-meaning-grid">
-                  <h3 id="about-meaning-title">HALO + AURA<br /><em>= HELORA</em></h3>
-                  <p>Halo represents the light that surrounds you.<br /><br />Aura is the presence that makes you unmistakably you.<br /><br />Together, they inspired HELORA — a name that celebrates both what is seen and what is felt.</p>
-                </div>
-              </section>
-
-              <section className="about-section about-product" aria-labelledby="about-product-title">
-                <div className="about-section-label"><span className="eyebrow">Designed to be yours</span><span>04</span></div>
-                <h3 id="about-product-title">Made to be worn your way.</h3>
-                <div className="about-section-copy">
-                  <p>HELORA creates quiet, expressive pieces for the way you move through a day — a warm glint, a familiar weight, something that slowly feels like yours.</p>
-                  <p>They are not made to define you.<br /><strong>You make them yours.</strong></p>
-                </div>
-              </section>
-
-              <section className="about-section about-founder" aria-labelledby="about-founder-title">
-                <div className="about-section-label"><span className="eyebrow">A note from our founder</span><span>05</span></div>
+              <section className="about-section about-founder" id="about-founder" aria-labelledby="about-founder-title">
+                <div className="about-section-label"><span className="eyebrow">A note from our founder</span><span>01</span></div>
                 <div className="about-founder-grid">
-                  <h3 id="about-founder-title">A little more<br /><em>of yourself.</em></h3>
+                  <img src={necklaceImage} alt="A close view of a HELORA piece being held" />
                   <div className="about-section-copy">
-                    <p>When I first entered the corporate world, my love for dressing up and jewellery earned me the nickname “butterfly.”</p>
-                    <p>I was once told to tone it down — to look more professional and less expressive.</p>
-                    <p>It left me with one question:</p>
-                    <p className="about-question">Why should we become less of ourselves just to fit someone else’s idea of who we should be?</p>
-                    <p>That thought became HELORA.</p>
-                    <p>I wanted to create jewellery people choose for themselves — not for anyone else’s approval, but simply because it feels like them.</p>
-                    <p>And over time, I noticed something unexpected: the people around me began expressing themselves more too.</p>
-                    <p>Perhaps being yourself does more than make you feel good. Sometimes, it gives someone else permission to do the same.</p>
+                    <h3 id="about-founder-title">The moment it<br /><em>began.</em></h3>
+                    <p>One evening, before a first day at a new job, I stood by the kitchen sink turning a small ring in my fingers. I wanted something that felt like me — not a uniform, not an answer. That quiet decision became the beginning of HELORA. We make pieces for the moment you choose yourself.</p>
                     <p className="about-signoff">Founder of HELORA</p>
                   </div>
                 </div>
               </section>
 
-              <section className="about-belief" aria-label="HELORA belief statement">
-                <p>You never needed permission<br />to be yourself.</p>
-                <p>Wear what feels like you.</p>
-                <strong>HELORA</strong>
-                <span>Wear Your Aura.</span>
-              </section>
-
-              <section className="about-section about-trust" aria-labelledby="about-trust-title">
-                <div className="about-section-label"><span className="eyebrow">Quality / trust</span><span>07</span></div>
-                <div className="about-trust-heading">
-                  <h3 id="about-trust-title">Good things,<br /><em>made to stay.</em></h3>
-                  <p>What you wear should feel as considered as why you chose it.</p>
-                </div>
-                <div className="about-trust-grid">
-                  <div><span className="about-fact-number">01</span><h4>Quiet shine</h4><p>Light finds the small details first — a soft glimmer, a warm surface, a little brightness close to the skin.</p></div>
-                  <div><span className="about-fact-number">02</span><h4>Made with feeling</h4><p>Each piece is finished in our London studio, leaving a trace of the hand that made it.</p></div>
-                  <div><span className="about-fact-number">03</span><h4>Made for keeping</h4><p>Designed for ordinary days, familiar rituals and the moments you will want to remember.</p></div>
+              <section className="about-section about-meaning" aria-labelledby="about-meaning-title">
+                <div className="about-section-label"><span className="eyebrow">The meaning</span><span>02</span></div>
+                <div className="about-meaning-grid">
+                  <h3 id="about-meaning-title">HALO + AURA<br /><em>= HELORA</em></h3>
+                  <div>
+                    <p>HELORA brings together halo and aura: the light around you and the presence only you carry.</p>
+                    <p>It is a name for jewellery that catches what is seen, and leaves room for what is felt.</p>
+                    <p className="about-closing-line">Objects with a pulse, made to become part of yours.</p>
+                  </div>
                 </div>
               </section>
 
-              <section className="about-final-cta" aria-labelledby="about-final-title">
-                <p className="eyebrow">Find your piece</p>
-                <h3 id="about-final-title">Your style.<br />Your story.<br /><em>Your aura.</em></h3>
-                <p>Find the one that feels like yours.</p>
-                <div className="about-cta-actions">
-                  <button className="dark-button" type="button" onClick={() => { setStoryOpen(false); scrollToPieces(); }} data-testid="button-shop-jewellery">
-                    Find your piece <ArrowRight size={16} />
-                  </button>
-                  <button className="text-button" type="button" onClick={() => { setStoryOpen(false); setActiveCategory('All pieces'); scrollToPieces(); }} data-testid="button-explore-collections">
-                    See what stays <ArrowRight size={15} />
-                  </button>
-                </div>
-              </section>
             </div>
           </article>
         </div>
@@ -745,24 +846,24 @@ function AppStorefront() {
   );
 }
 
-function JournalHeader() {
+function JournalHeader({ locale = 'en' }: { locale?: Locale }) {
   const [, setLocation] = useLocation();
   return (
     <header className="journal-site-header">
-      <button type="button" onClick={() => setLocation('/')} data-testid="journal-home">HELORA</button>
-      <button className="text-button" type="button" onClick={() => setLocation('/')} data-testid="journal-back-home">Back to the house <ArrowRight size={14} /></button>
+      <button type="button" onClick={() => setLocation(localizedPath(locale, '/'))} data-testid="journal-home">HELORA</button>
+      <button className="text-button" type="button" onClick={() => setLocation(localizedPath(locale, '/'))} data-testid="journal-back-home">Back to the house <ArrowRight size={14} /></button>
     </header>
   );
 }
 
-function JournalListPage() {
+function JournalListPage({ locale = 'en' }: { locale?: Locale }) {
   const [, setLocation] = useLocation();
 
   useEffect(() => window.scrollTo(0, 0), []);
 
   return (
     <div className="journal-page">
-      <JournalHeader />
+      <JournalHeader locale={locale} />
       <main>
         <header className="journal-page-intro">
           <p className="eyebrow">HELORA / Journal</p>
@@ -776,7 +877,7 @@ function JournalListPage() {
               <div className="journal-list-meta"><span>{entry.category}</span><time>{entry.date}</time></div>
               <h2>{entry.title}</h2>
               <p>{entry.summary}</p>
-              <button type="button" onClick={() => setLocation(`/journal/${entry.slug}`)} data-testid={`journal-entry-${entry.slug}`}>Read the note <ArrowRight size={14} /></button>
+              <button type="button" onClick={() => setLocation(localizedPath(locale, `/journal/${entry.slug}`))} data-testid={`journal-entry-${entry.slug}`}>Read the note <ArrowRight size={14} /></button>
             </article>
           ))}
         </section>
@@ -786,13 +887,12 @@ function JournalListPage() {
   );
 }
 
-function JournalArticlePage() {
-  const [, params] = useRoute('/journal/:slug');
+function JournalArticlePage({ locale = 'en', slug }: { locale?: Locale; slug?: string }) {
   const [, setLocation] = useLocation();
-  const entryIndex = journalEntries.findIndex((item) => item.slug === params?.slug);
+  const entryIndex = journalEntries.findIndex((item) => item.slug === slug);
   const entry = journalEntries[entryIndex];
 
-  useEffect(() => window.scrollTo(0, 0), [params?.slug]);
+  useEffect(() => window.scrollTo(0, 0), [slug]);
 
   if (!entry) return <NotFound />;
 
@@ -801,7 +901,7 @@ function JournalArticlePage() {
 
   return (
     <div className="journal-page journal-article-page">
-      <JournalHeader />
+      <JournalHeader locale={locale} />
       <main>
         <article className="journal-article">
           <header>
@@ -814,22 +914,93 @@ function JournalArticlePage() {
           </div>
         </article>
         <nav className="journal-article-nav" aria-label="Journal article navigation">
-          <button type="button" onClick={() => setLocation(`/journal/${previous.slug}`)} data-testid="journal-previous"><span>← Previous note</span><strong>{previous.title}</strong></button>
-          <button type="button" onClick={() => setLocation(`/journal/${next.slug}`)} data-testid="journal-next"><span>Next note →</span><strong>{next.title}</strong></button>
+          <button type="button" onClick={() => setLocation(localizedPath(locale, `/journal/${previous.slug}`))} data-testid="journal-previous"><span>← Previous note</span><strong>{previous.title}</strong></button>
+          <button type="button" onClick={() => setLocation(localizedPath(locale, `/journal/${next.slug}`))} data-testid="journal-next"><span>Next note →</span><strong>{next.title}</strong></button>
         </nav>
       </main>
-      <footer className="journal-page-footer"><button type="button" onClick={() => setLocation('/journal')}>All notes</button><span>HELORA Journal</span></footer>
+      <footer className="journal-page-footer"><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal'))}>All notes</button><span>HELORA Journal</span></footer>
     </div>
   );
+}
+
+function LegalPageView({ locale = 'en', slug }: { locale?: Locale; slug?: string }) {
+  const page = legalPages.find((item) => item.slug === slug);
+  const [, setLocation] = useLocation();
+
+  useEffect(() => window.scrollTo(0, 0), [slug]);
+
+  if (!page) return <NotFound />;
+
+  return (
+    <div className="legal-page">
+      <JournalHeader locale={locale} />
+      <main className="legal-main">
+        <header className="legal-intro">
+          <p className="eyebrow">{page.eyebrow}</p>
+          <h1>{page.title}</h1>
+          <p>{page.intro}</p>
+          <div className="legal-draft-note">Draft for legal review — replace or approve this text before launch.</div>
+        </header>
+        <div className="legal-sections">
+          {page.sections.map((section, index) => (
+            <section key={section.heading}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <div><h2>{section.heading}</h2><p>{section.body}</p></div>
+            </section>
+          ))}
+        </div>
+      </main>
+      <footer className="journal-page-footer"><button type="button" onClick={() => setLocation(localizedPath(locale, '/'))}>Back to HELORA</button><span>Legal draft / Malaysia</span></footer>
+    </div>
+  );
+}
+
+function EnglishJournalArticleRoute() {
+  const [, params] = useRoute('/journal/:slug');
+  return <JournalArticlePage locale="en" slug={params?.slug} />;
+}
+
+function LocalizedJournalArticleRoute() {
+  const [, params] = useRoute('/:locale/journal/:slug');
+  if (!isLocale(params?.locale)) return <NotFound />;
+  return <JournalArticlePage locale={params.locale} slug={params?.slug} />;
+}
+
+function LocalizedJournalListRoute() {
+  const [, params] = useRoute('/:locale/journal');
+  if (!isLocale(params?.locale)) return <NotFound />;
+  return <JournalListPage locale={params.locale} />;
+}
+
+function EnglishLegalRoute() {
+  const [, params] = useRoute('/legal/:slug');
+  return <LegalPageView locale="en" slug={params?.slug} />;
+}
+
+function LocalizedLegalRoute() {
+  const [, params] = useRoute('/:locale/legal/:slug');
+  if (!isLocale(params?.locale)) return <NotFound />;
+  return <LegalPageView locale={params.locale} slug={params?.slug} />;
+}
+
+function LocalizedHomeRoute() {
+  const [, params] = useRoute('/:locale');
+  if (!isLocale(params?.locale)) return <NotFound />;
+  return <AppStorefront locale={params.locale} />;
 }
 
 function Router() {
   return (
     <RoutedErrorBoundary>
       <Switch>
-        <Route path="/journal/:slug" component={JournalArticlePage} />
-        <Route path="/journal" component={JournalListPage} />
-        <Route path="/" component={AppStorefront} />
+        <Route path="/:locale/journal/:slug" component={LocalizedJournalArticleRoute} />
+        <Route path="/:locale/journal" component={LocalizedJournalListRoute} />
+        <Route path="/:locale/legal/:slug" component={LocalizedLegalRoute} />
+        <Route path="/journal/:slug" component={EnglishJournalArticleRoute} />
+        <Route path="/journal"><JournalListPage locale="en" /></Route>
+        <Route path="/legal/:slug" component={EnglishLegalRoute} />
+        <Route path="/:locale" component={LocalizedHomeRoute} />
+        <Route path="/"><AppStorefront locale="en" /></Route>
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>
