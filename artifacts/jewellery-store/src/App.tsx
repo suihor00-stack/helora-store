@@ -24,6 +24,13 @@ import {
 import { type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
+import {
+  hasStoneVideoSource,
+  StoneCardMedia,
+  StoneMediaGallery,
+  type StoneMediaItem,
+  type StoneVideoSource,
+} from '@/components/stone-media';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
@@ -353,7 +360,7 @@ type LooseStone = {
   id: string; name: string; shape: LooseShape; colour: string; colourName: string;
   carat: number; dimensions: string; cut: string; priceFrom: number; priceTo: number;
   primary: string; secondary: string; side?: string; angle?: string; scale?: string;
-  video?: string;
+  video?: StoneVideoSource;
 };
 
 // Temporary finished-jewellery fallbacks. Replace each media field with a macro asset when available.
@@ -380,12 +387,14 @@ function LooseShapeIcon({ shape }: { shape: LooseShape }) {
 
 function LooseStoneCard({ stone, onOpen }: { stone: LooseStone; onOpen: () => void }) {
   return <article className="loose-card" data-testid={`card-loose-stone-${stone.id}`}>
-    <button className="loose-card-media" type="button" onClick={onOpen} data-testid={`button-view-stone-${stone.id}`}>
-      <img src={stone.primary} alt={`${stone.name} temporary media`} />
-      <img className="loose-card-secondary" src={stone.secondary} alt="" aria-hidden="true" />
-      {stone.video && <span className="video-affordance">Video</span>}
-      <span className="loose-view">View stone <ArrowRight size={14} /></span>
-    </button>
+    <StoneCardMedia
+      name={stone.name}
+      image={stone.primary}
+      secondaryImage={stone.secondary}
+      video={stone.video}
+      onOpen={onOpen}
+      testId={stone.id}
+    />
     <div className="loose-card-meta">
       <div><p className="loose-overline">{stone.shape} / {stone.colourName}</p><h3>{stone.name}</h3><p>{stone.carat.toFixed(2)} ct · {stone.dimensions} mm</p></div>
       <span>RM {stone.priceFrom}–{stone.priceTo}</span>
@@ -421,15 +430,13 @@ function LooseStoneDetailPage({ basePath = '/loose-stones', stoneId }: { basePat
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [enquiryClosing, setEnquiryClosing] = useState(false);
   const stone = looseStones.find(s => s.id === (stoneId ?? params?.id)) ?? looseStones[0];
-  const [activeMedia, setActiveMedia] = useState(0);
-  const mediaItems = [
+  const mediaItems: StoneMediaItem[] = [
     { label: 'Front', src: stone.primary, kind: 'image' as const },
+    ...(hasStoneVideoSource(stone.video) ? [{ label: 'Video', video: stone.video!, kind: 'video' as const }] : []),
     { label: 'Side', src: stone.side ?? stone.secondary, kind: 'image' as const },
     { label: '45°', src: stone.angle ?? stone.primary, kind: 'image' as const },
     { label: 'Scale', src: stone.scale ?? stone.secondary, kind: 'image' as const },
-    ...(stone.video ? [{ label: 'Video', src: stone.video, kind: 'video' as const }] : []),
   ];
-  const selectedMedia = mediaItems[activeMedia] ?? mediaItems[0];
   const openEnquiry = () => {
     setEnquiryClosing(false);
     setEnquiryOpen(true);
@@ -443,7 +450,15 @@ function LooseStoneDetailPage({ basePath = '/loose-stones', stoneId }: { basePat
     }, 180);
   };
   return <div className="stone-detail-page"><JournalHeader locale="en" /><button className="detail-back" type="button" onClick={() => setLocation(basePath)} data-testid="button-back-loose-stones"><ChevronLeft size={15} /> Stone library</button><main className="stone-detail">
-    <section className="stone-media-panel"><div className="stone-main-media">{selectedMedia.kind === 'video' ? <video src={selectedMedia.src} autoPlay loop muted controls playsInline aria-label={`${stone.name} rotating video`} /> : <img src={selectedMedia.src} alt={`${stone.name} ${selectedMedia.label.toLowerCase()} temporary media`} />}</div><div className="stone-thumbs">{mediaItems.map((item, index) => <button key={item.label} type="button" className={activeMedia === index ? 'selected' : ''} onClick={() => setActiveMedia(index)} data-testid={`button-media-${item.label.toLowerCase()}`}>{item.kind === 'video' ? <span className="stone-video-thumb">Video</span> : <img src={item.src} alt="" />}<span>{item.label}</span></button>)}</div><p className="media-note">Temporary finished-jewellery media — macro stone assets can be added to this product record.</p></section>
+    <section className="stone-media-panel">
+      <StoneMediaGallery
+        stoneId={stone.id}
+        name={stone.name}
+        items={mediaItems}
+        fallbackImage={stone.primary}
+      />
+      <p className="media-note">Temporary finished-jewellery media — macro stone assets can be added to this product record.</p>
+    </section>
     <section className="stone-info">
       <p className="eyebrow">Loose stone / {stone.id}</p>
       <h1>{stone.name}</h1>
