@@ -15,9 +15,9 @@ import {
   Plus,
   QrCode,
   Search,
+  Shield,
   ShoppingBag,
   Sparkles,
-  Truck,
   WalletCards,
   X,
 } from 'lucide-react';
@@ -63,7 +63,6 @@ function localizedPath(locale: Locale, path: string) {
 const localeCopy: Record<Locale, {
   nav: { necklaces: string; earrings: string; rings: string; looseStones: string; all: string };
   hero: { eyebrow: string; before: string; emphasis: string; intro: string; cta: string; note: string };
-  announcement: string;
   bag: string;
   brandLine: string;
   trust: string[];
@@ -72,24 +71,28 @@ const localeCopy: Record<Locale, {
   en: {
     nav: { necklaces: 'Necklaces', earrings: 'Earrings', rings: 'Rings', looseStones: 'Stone library', all: 'All pieces' },
     hero: { eyebrow: 'Designed & made in Malaysia', before: 'Keep what ', emphasis: 'matters.', intro: 'For the light you carry through ordinary days.', cta: 'Find your piece', note: 'Handmade in Malaysia since 2018' },
-   announcement: 'Complimentary shipping on orders RM300 and above',
     bag: 'Bag',
-    brandLine: 'HELORA is for the light you carry into ordinary days.',
-   trust: ['Hand-finished pieces', 'Precision-cut Moissanite', 'Complimentary shipping on orders RM300 and above'],
+    brandLine: 'For the light you carry into ordinary days.',
+    trust: ['Hand-finished pieces', 'Precision-cut Moissanite', 'Hypoallergenic & Tarnish-Free'],
     footer: { tagline: 'Jewellery for keeping.', explore: 'Explore', visit: 'Visit', studio: 'Studio', legal: 'Legal', contact: 'Contact us', ourStory: 'Our Story', journal: 'Journal', care: 'Care Guide', terms: 'Terms & Conditions', privacy: 'Privacy Policy', shipping: 'Shipping Policy', returns: 'Refund & Return Policy', cookies: 'Cookie Policy', madeSlowly: 'Made slowly, worn often.' },
   },
   ms: {
     nav: { necklaces: 'Kalung', earrings: 'Anting-anting', rings: 'Cincin', looseStones: 'Perpustakaan batu', all: 'Semua karya' },
     hero: { eyebrow: 'Direka & dibuat di Malaysia', before: 'Simpan yang ', emphasis: 'bermakna.', intro: 'Untuk cahaya yang menemani hari-hari biasa.', cta: 'Cari pilihan anda', note: 'Dibuat tangan di Malaysia sejak 2018' },
-   announcement: 'Complimentary shipping on orders RM300 and above',
     bag: 'Beg',
-    brandLine: 'HELORA untuk cahaya yang anda bawa dalam hari-hari biasa.',
-   trust: ['Dikemas tangan', 'Moissanite potongan tepat', 'Complimentary shipping on orders RM300 and above'],
+    brandLine: 'For the light you carry into ordinary days.',
+    trust: ['Dikemas tangan', 'Moissanite potongan tepat', 'Hypoallergenic & Tarnish-Free'],
     footer: { tagline: 'Barang kemas untuk disimpan.', explore: 'Teroka', visit: 'Kunjungi', studio: 'Studio', legal: 'Undang-undang', contact: 'Hubungi kami', ourStory: 'Kisah Kami', journal: 'Jurnal', care: 'Panduan Penjagaan', terms: 'Terma & Syarat', privacy: 'Dasar Privasi', shipping: 'Dasar Penghantaran', returns: 'Dasar Pulangan', cookies: 'Dasar Kuki', madeSlowly: 'Dibuat perlahan, dipakai selalu.' },
   },
 };
 
-const trustIcons = [Hammer, Gem, Truck];
+const announcementMessages = [
+  'Complimentary shipping on orders RM300 and above',
+  'Made slowly in Malaysia.',
+  'Hypoallergenic, tarnish-free, made to stay.',
+];
+
+const trustIcons = [Hammer, Gem, Shield];
 
 function PaymentMark({ kind, label }: { kind: 'card' | 'mastercard' | 'qr' | 'wallet'; label: string }) {
   if (kind === 'mastercard') {
@@ -375,11 +378,7 @@ function LooseShapeIcon({ shape }: { shape: LooseShape }) {
   </svg>;
 }
 
-function stoneAsProduct(stone: LooseStone): Product {
-  return { id: `stone-${stone.id}`, name: `Loose stone — ${stone.name}`, category: 'Loose Stones', price: stone.priceFrom, image: stone.primary, tone: `${stone.colourName} · ${stone.carat}ct`, note: 'Precision-cut moissanite.', detail: 'Selected from the HELORA loose stone counter.' };
-}
-
-function LooseStoneCard({ stone, onAdd, onOpen }: { stone: LooseStone; onAdd: () => void; onOpen: () => void }) {
+function LooseStoneCard({ stone, onOpen }: { stone: LooseStone; onOpen: () => void }) {
   return <article className="loose-card" data-testid={`card-loose-stone-${stone.id}`}>
     <button className="loose-card-media" type="button" onClick={onOpen} data-testid={`button-view-stone-${stone.id}`}>
       <img src={stone.primary} alt={`${stone.name} temporary media`} />
@@ -391,11 +390,11 @@ function LooseStoneCard({ stone, onAdd, onOpen }: { stone: LooseStone; onAdd: ()
       <div><p className="loose-overline">{stone.shape} / {stone.colourName}</p><h3>{stone.name}</h3><p>{stone.carat.toFixed(2)} ct · {stone.dimensions} mm</p></div>
       <span>RM {stone.priceFrom}–{stone.priceTo}</span>
     </div>
-    <button className="loose-add" type="button" onClick={onAdd} data-testid={`button-add-stone-${stone.id}`}>Add to bag <ArrowRight size={14} /></button>
+    <button className="light-stone-button loose-enquire" type="button" onClick={onOpen} data-testid={`button-enquire-stone-${stone.id}`}>Enquire <ArrowRight size={14} /></button>
   </article>;
 }
 
-function LooseStonesPage({ addToBag, basePath = '/loose-stones' }: { addToBag: (product: Product) => void; basePath?: string }) {
+function LooseStonesPage({ basePath = '/loose-stones' }: { basePath?: string }) {
   const [, setLocation] = useLocation();
   const [colour, setColour] = useState('All');
   const [shape, setShape] = useState<LooseShape | 'All'>('All');
@@ -412,11 +411,11 @@ function LooseStonesPage({ addToBag, basePath = '/loose-stones' }: { addToBag: (
       <fieldset><legend>Colour</legend><div className="colour-swatches">{colours.map(c => <button key={c.name} type="button" title={c.name} aria-label={`Colour ${c.name}`} className={`colour-swatch ${colour === c.name ? 'selected' : ''}`} style={c.name === 'All' ? undefined : { background: c.value }} onClick={() => setColour(c.name)} data-testid={`filter-colour-${c.name.toLowerCase()}`}><span>{c.name === 'All' ? 'All' : ''}</span></button>)}</div><small>{colour}</small></fieldset>
       <fieldset><legend>Shape</legend><div className="shape-filters">{shapes.map(s => <button key={s} type="button" className={shape === s ? 'selected' : ''} onClick={() => setShape(shape === s ? 'All' : s)} data-testid={`filter-shape-${s}`}><LooseShapeIcon shape={s} /><span>{s}</span></button>)}</div></fieldset>
       <fieldset><legend>Carat / size</legend><div className="range-label"><span>0.50 ct</span><strong>Up to {maxCarat.toFixed(2)} ct</strong></div><input type="range" min=".5" max="2" step=".25" value={maxCarat} onChange={e => setMaxCarat(Number(e.target.value))} data-testid="input-carat-range" /></fieldset>
-    </aside><div className="loose-results"><div className="loose-results-head"><span>{filtered.length} stones</span><span>Showing available selection</span></div>{filtered.length ? <div className="loose-grid">{filtered.map(stone => <LooseStoneCard key={stone.id} stone={stone} onAdd={() => addToBag(stoneAsProduct(stone))} onOpen={() => setLocation(`${basePath}/${stone.id}`)} />)}</div> : <div className="loose-empty"><p className="eyebrow">No matching stones</p><h2>Open the filter a little.</h2><button className="text-button" type="button" onClick={clear}>Clear selection <ArrowRight size={14} /></button></div>}</div></section>
+    </aside><div className="loose-results"><div className="loose-results-head"><span>{filtered.length} stones</span><span>Showing available selection</span></div>{filtered.length ? <div className="loose-grid">{filtered.map(stone => <LooseStoneCard key={stone.id} stone={stone} onOpen={() => setLocation(`${basePath}/${stone.id}`)} />)}</div> : <div className="loose-empty"><p className="eyebrow">No matching stones</p><h2>Open the filter a little.</h2><button className="text-button" type="button" onClick={clear}>Clear selection <ArrowRight size={14} /></button></div>}</div></section>
   </div>;
 }
 
-function LooseStoneDetailPage({ addToBag, basePath = '/loose-stones', stoneId }: { addToBag: (product: Product) => void; basePath?: string; stoneId?: string }) {
+function LooseStoneDetailPage({ basePath = '/loose-stones', stoneId }: { basePath?: string; stoneId?: string }) {
   const [, params] = useRoute('/loose-stones/:id');
   const [, setLocation] = useLocation();
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -451,7 +450,6 @@ function LooseStoneDetailPage({ addToBag, basePath = '/loose-stones', stoneId }:
       <p className="stone-lead">A single {stone.colourName.toLowerCase()} moissanite, cut for a clean, quiet flash.</p>
       <div className="stone-price">RM {stone.priceFrom}–{stone.priceTo}</div>
       <div className="stone-actions">
-        <button className="dark-button" type="button" onClick={() => addToBag(stoneAsProduct(stone))} data-testid="button-add-detail-stone">Add to bag <ShoppingBag size={15} /></button>
         <button className="light-stone-button" type="button" onClick={openEnquiry} data-testid="button-enquire-stone">Enquire about this stone <ArrowRight size={14} /></button>
       </div>
       <div className="stone-specs">
@@ -492,28 +490,20 @@ function LooseStoneDetailPage({ addToBag, basePath = '/loose-stones', stoneId }:
 }
 
 function LooseStonesRoute() {
-  const [added, setAdded] = useState(0);
-  const add = () => setAdded(count => count + 1);
-  return <><LooseStonesPage addToBag={add} />{added > 0 && <div className="stone-bag-toast" role="status">Added to bag · {added}</div>}</>;
+  return <LooseStonesPage />;
 }
 
 function LooseStoneDetailRoute() {
-  const [added, setAdded] = useState(0);
-  const add = () => setAdded(count => count + 1);
-  return <><LooseStoneDetailPage addToBag={add} />{added > 0 && <div className="stone-bag-toast" role="status">Added to bag · {added}</div>}</>;
+  return <LooseStoneDetailPage />;
 }
 
 function StoneLibraryRoute() {
-  const [added, setAdded] = useState(0);
-  const add = () => setAdded(count => count + 1);
-  return <><LooseStonesPage addToBag={add} basePath="/stone-library" />{added > 0 && <div className="stone-bag-toast" role="status">Added to bag · {added}</div>}</>;
+  return <LooseStonesPage basePath="/stone-library" />;
 }
 
 function StoneLibraryDetailRoute() {
   const [, params] = useRoute('/stone-library/:id');
-  const [added, setAdded] = useState(0);
-  const add = () => setAdded(count => count + 1);
-  return <><LooseStoneDetailPage addToBag={add} basePath="/stone-library" stoneId={params?.id} />{added > 0 && <div className="stone-bag-toast" role="status">Added to bag · {added}</div>}</>;
+  return <LooseStoneDetailPage basePath="/stone-library" stoneId={params?.id} />;
 }
 
 function money(value: number) {
@@ -663,6 +653,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterState, setNewsletterState] = useState<'idle' | 'error' | 'success'>('idle');
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [announcementIndex, setAnnouncementIndex] = useState(0);
   const [closingPanel, setClosingPanel] = useState<string | null>(null);
   const closeTimer = useRef<number | null>(null);
 
@@ -678,6 +669,13 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setAnnouncementIndex((current) => (current + 1) % announcementMessages.length);
+    }, 3600);
+    return () => window.clearInterval(interval);
   }, []);
 
   useEffect(() => {
@@ -793,7 +791,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
   return (
     <div className="helora-app">
       <div className="announcement-bar">
-        {copy.announcement} <span>·</span> Malaysia
+        <span className="announcement-message" key={announcementIndex}>{announcementMessages[announcementIndex]}</span>
       </div>
       <header className="site-header">
         <button
@@ -891,8 +889,8 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
             const TrustIcon = trustIcons[index];
             return (
               <div className="trust-item" key={label}>
-                <TrustIcon size={25} strokeWidth={1.25} aria-hidden="true" />
-                <span>{label}</span>
+                <span className="trust-icon-shell"><TrustIcon size={27} strokeWidth={1.25} aria-hidden="true" /></span>
+                <span className="trust-label">{label}</span>
               </div>
             );
           })}
