@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
+  ArrowUp,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
@@ -71,19 +72,19 @@ const localeCopy: Record<Locale, {
   en: {
     nav: { necklaces: 'Necklaces', earrings: 'Earrings', rings: 'Rings', looseStones: 'Stone library', all: 'All pieces' },
     hero: { eyebrow: 'Designed & made in Malaysia', before: 'Keep what ', emphasis: 'matters.', intro: 'For the light you carry through ordinary days.', cta: 'Find your piece', note: 'Handmade in Malaysia since 2018' },
-    announcement: 'Complimentary shipping on orders over RM 150',
+   announcement: 'Complimentary shipping on orders RM300 and above',
     bag: 'Bag',
     brandLine: 'HELORA is for the light you carry into ordinary days.',
-    trust: ['Hand-finished pieces', 'Precision-cut Moissanite', 'Ships across SEA'],
+   trust: ['Hand-finished pieces', 'Precision-cut Moissanite', 'Complimentary shipping on orders RM300 and above'],
     footer: { tagline: 'Jewellery for keeping.', explore: 'Explore', visit: 'Visit', studio: 'Studio', legal: 'Legal', contact: 'Contact us', ourStory: 'Our Story', journal: 'Journal', care: 'Care Guide', terms: 'Terms & Conditions', privacy: 'Privacy Policy', shipping: 'Shipping Policy', returns: 'Refund & Return Policy', cookies: 'Cookie Policy', madeSlowly: 'Made slowly, worn often.' },
   },
   ms: {
     nav: { necklaces: 'Kalung', earrings: 'Anting-anting', rings: 'Cincin', looseStones: 'Perpustakaan batu', all: 'Semua karya' },
     hero: { eyebrow: 'Direka & dibuat di Malaysia', before: 'Simpan yang ', emphasis: 'bermakna.', intro: 'Untuk cahaya yang menemani hari-hari biasa.', cta: 'Cari pilihan anda', note: 'Dibuat tangan di Malaysia sejak 2018' },
-    announcement: 'Penghantaran percuma untuk pesanan melebihi RM 150',
+   announcement: 'Complimentary shipping on orders RM300 and above',
     bag: 'Beg',
     brandLine: 'HELORA untuk cahaya yang anda bawa dalam hari-hari biasa.',
-    trust: ['Dikemas tangan', 'Moissanite potongan tepat', 'Dihantar seluruh SEA'],
+   trust: ['Dikemas tangan', 'Moissanite potongan tepat', 'Complimentary shipping on orders RM300 and above'],
     footer: { tagline: 'Barang kemas untuk disimpan.', explore: 'Teroka', visit: 'Kunjungi', studio: 'Studio', legal: 'Undang-undang', contact: 'Hubungi kami', ourStory: 'Kisah Kami', journal: 'Jurnal', care: 'Panduan Penjagaan', terms: 'Terma & Syarat', privacy: 'Dasar Privasi', shipping: 'Dasar Penghantaran', returns: 'Dasar Pulangan', cookies: 'Dasar Kuki', madeSlowly: 'Dibuat perlahan, dipakai selalu.' },
   },
 };
@@ -419,6 +420,7 @@ function LooseStoneDetailPage({ addToBag, basePath = '/loose-stones', stoneId }:
   const [, params] = useRoute('/loose-stones/:id');
   const [, setLocation] = useLocation();
   const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [enquiryClosing, setEnquiryClosing] = useState(false);
   const stone = looseStones.find(s => s.id === (stoneId ?? params?.id)) ?? looseStones[0];
   const [activeMedia, setActiveMedia] = useState(0);
   const mediaItems = [
@@ -429,6 +431,18 @@ function LooseStoneDetailPage({ addToBag, basePath = '/loose-stones', stoneId }:
     ...(stone.video ? [{ label: 'Video', src: stone.video, kind: 'video' as const }] : []),
   ];
   const selectedMedia = mediaItems[activeMedia] ?? mediaItems[0];
+  const openEnquiry = () => {
+    setEnquiryClosing(false);
+    setEnquiryOpen(true);
+  };
+  const closeEnquiry = () => {
+    if (!enquiryOpen || enquiryClosing) return;
+    setEnquiryClosing(true);
+    window.setTimeout(() => {
+      setEnquiryOpen(false);
+      setEnquiryClosing(false);
+    }, 180);
+  };
   return <div className="stone-detail-page"><JournalHeader locale="en" /><button className="detail-back" type="button" onClick={() => setLocation(basePath)} data-testid="button-back-loose-stones"><ChevronLeft size={15} /> Stone library</button><main className="stone-detail">
     <section className="stone-media-panel"><div className="stone-main-media">{selectedMedia.kind === 'video' ? <video src={selectedMedia.src} autoPlay loop muted controls playsInline aria-label={`${stone.name} rotating video`} /> : <img src={selectedMedia.src} alt={`${stone.name} ${selectedMedia.label.toLowerCase()} temporary media`} />}</div><div className="stone-thumbs">{mediaItems.map((item, index) => <button key={item.label} type="button" className={activeMedia === index ? 'selected' : ''} onClick={() => setActiveMedia(index)} data-testid={`button-media-${item.label.toLowerCase()}`}>{item.kind === 'video' ? <span className="stone-video-thumb">Video</span> : <img src={item.src} alt="" />}<span>{item.label}</span></button>)}</div><p className="media-note">Temporary finished-jewellery media — macro stone assets can be added to this product record.</p></section>
     <section className="stone-info">
@@ -438,7 +452,7 @@ function LooseStoneDetailPage({ addToBag, basePath = '/loose-stones', stoneId }:
       <div className="stone-price">RM {stone.priceFrom}–{stone.priceTo}</div>
       <div className="stone-actions">
         <button className="dark-button" type="button" onClick={() => addToBag(stoneAsProduct(stone))} data-testid="button-add-detail-stone">Add to bag <ShoppingBag size={15} /></button>
-        <button className="light-stone-button" type="button" onClick={() => setEnquiryOpen(true)} data-testid="button-enquire-stone">Enquire about this stone <ArrowRight size={14} /></button>
+        <button className="light-stone-button" type="button" onClick={openEnquiry} data-testid="button-enquire-stone">Enquire about this stone <ArrowRight size={14} /></button>
       </div>
       <div className="stone-specs">
         <h2>Specifications</h2>
@@ -460,10 +474,10 @@ function LooseStoneDetailPage({ addToBag, basePath = '/loose-stones', stoneId }:
     <div>{looseStones.filter(s => s.id !== stone.id).slice(0, 3).map(s => <button type="button" key={s.id} onClick={() => setLocation(`${basePath}/${s.id}`)}><img src={s.primary} alt="" /><span>{s.name}</span></button>)}</div>
   </section>
   {enquiryOpen && (
-    <div className="stone-enquiry-layer" role="dialog" aria-modal="true" aria-labelledby="stone-enquiry-title">
-      <button className="stone-enquiry-scrim" type="button" onClick={() => setEnquiryOpen(false)} aria-label="Close enquiry options" />
+    <div className={`stone-enquiry-layer ${enquiryClosing ? 'is-closing' : ''}`} role="dialog" aria-modal="true" aria-labelledby="stone-enquiry-title">
+      <button className="stone-enquiry-scrim" type="button" onClick={closeEnquiry} aria-label="Close enquiry options" />
       <div className="stone-enquiry-panel">
-        <button className="modal-close" type="button" onClick={() => setEnquiryOpen(false)} aria-label="Close enquiry options"><X size={17} /></button>
+        <button className="modal-close" type="button" onClick={closeEnquiry} aria-label="Close enquiry options"><X size={17} /></button>
         <p className="eyebrow">Enquire about {stone.name}</p>
         <h2 id="stone-enquiry-title">Tell us what you're building.</h2>
         <p>Share your vision with the studio and we will help you compare the right stone.</p>
@@ -649,6 +663,8 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterState, setNewsletterState] = useState<'idle' | 'error' | 'success'>('idle');
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [closingPanel, setClosingPanel] = useState<string | null>(null);
+  const closeTimer = useRef<number | null>(null);
 
   useEffect(() => {
     // 從 Supabase 讀真正的商品；讀不到就沿用上面寫死的那組
@@ -666,9 +682,49 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
 
   useEffect(() => {
     if (!miniCartOpen || miniCartPaused) return;
-    const timeout = window.setTimeout(() => setMiniCartOpen(false), 5000);
+    const timeout = window.setTimeout(() => dismissPanel('mini-cart', () => setMiniCartOpen(false)), 5000);
     return () => window.clearTimeout(timeout);
   }, [miniCartOpen, miniCartPaused, lastAddedProduct]);
+
+  useEffect(() => {
+    if (!mobileNav) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !target.closest('.site-header')) setMobileNav(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [mobileNav]);
+
+  useEffect(() => () => {
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+  }, []);
+
+  function dismissPanel(panel: string, close: () => void) {
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    setClosingPanel(panel);
+    closeTimer.current = window.setTimeout(() => {
+      close();
+      setClosingPanel(null);
+      closeTimer.current = null;
+    }, 180);
+  }
+
+  function revealPanel(open: () => void) {
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+    setClosingPanel(null);
+    open();
+  }
+
+  const closeSearch = () => dismissPanel('search', () => setSearchOpen(false));
+  const closeStory = () => dismissPanel('story', () => setStoryOpen(false));
+  const closeQuickView = () => dismissPanel('quick-view', () => setQuickProduct(null));
+  const closeMiniCart = () => {
+    setMiniCartPaused(false);
+    dismissPanel('mini-cart', () => setMiniCartOpen(false));
+  };
+  const closeBag = () => dismissPanel('bag', () => setBagOpen(false));
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
@@ -760,7 +816,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
           HELORA
         </button>
         <div className="header-actions">
-          <IconButton label="Search" onClick={() => setSearchOpen(true)} testId="button-open-search"><Search size={18} strokeWidth={1.5} /></IconButton>
+          <IconButton label="Search" onClick={() => revealPanel(() => setSearchOpen(true))} testId="button-open-search"><Search size={18} strokeWidth={1.5} /></IconButton>
           <IconButton label="Open wishlist" onClick={() => { setQuery(''); scrollToPieces(); }} testId="button-open-wishlist" active={favorites.length > 0} pulse={favoritePulse}><Heart size={18} strokeWidth={1.5} /><span className="wishlist-count">{favorites.length}</span></IconButton>
           <label className="header-locale">
             <span className="sr-only">Language</span>
@@ -775,7 +831,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
             </select>
             <ChevronDown size={11} />
           </label>
-          <button className={`bag-button ${bagPulse ? 'is-pulsing' : ''}`} type="button" onClick={() => { setMiniCartOpen(false); setBagOpen(true); }} data-testid="button-open-bag">
+          <button className={`bag-button ${bagPulse ? 'is-pulsing' : ''}`} type="button" onClick={() => { setMiniCartOpen(false); revealPanel(() => setBagOpen(true)); }} data-testid="button-open-bag">
             <ShoppingBag size={17} strokeWidth={1.5} /> <span>{copy.bag}</span> <span className="bag-count">{bagCount}</span>
           </button>
         </div>
@@ -847,7 +903,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
           <div className="manifesto-copy">
             <p className="large-serif">Some things stay with you.</p>
             <p className="manifesto-body">A glint at the coffee shop. A familiar weight at your collarbone. HELORA makes room for the small, lasting moments that become part of your everyday.</p>
-            <button className="text-button" type="button" onClick={() => setStoryOpen(true)} data-testid="button-read-story">
+            <button className="text-button" type="button" onClick={() => revealPanel(() => setStoryOpen(true))} data-testid="button-read-story">
               Read our story <ArrowRight size={15} />
             </button>
           </div>
@@ -878,7 +934,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
                 </button>
               ))}
             </div>
-            <button className="filter-button" type="button" onClick={() => setSearchOpen(true)} data-testid="button-filter-pieces">
+            <button className="filter-button" type="button" onClick={() => revealPanel(() => setSearchOpen(true))} data-testid="button-filter-pieces">
               <Search size={14} /> Search pieces
             </button>
           </div>
@@ -891,7 +947,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
                     favorite={favorites.includes(product.id)}
                     onFavorite={() => toggleFavorite(product.id)}
                     onAdd={() => addToBag(product)}
-                    onQuickView={() => setQuickProduct(product)}
+                    onQuickView={() => revealPanel(() => setQuickProduct(product))}
                   />
                 </div>
               ))}
@@ -976,8 +1032,8 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
         <div className="footer-brand"><span className="wordmark-small">HELORA</span><p>{copy.footer.tagline}</p></div>
         <div className="footer-links">
           <div><p className="eyebrow">{copy.footer.explore}</p><button type="button" onClick={scrollToPieces} data-testid="footer-shop">{copy.nav.all}</button><button type="button" onClick={() => setActiveCategory('Rings')} data-testid="footer-rings">{copy.nav.rings}</button><button type="button" onClick={() => setActiveCategory('Necklaces')} data-testid="footer-necklaces">{copy.nav.necklaces}</button></div>
-          <div><p className="eyebrow">{copy.footer.visit}</p><button type="button" onClick={() => setSearchOpen(true)} data-testid="footer-contact">{copy.footer.contact}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/shipping'))} data-testid="footer-shipping">{copy.footer.shipping}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/care-for-what-you-keep'))} data-testid="footer-care">{copy.footer.care}</button></div>
-          <div><p className="eyebrow">{copy.footer.studio}</p><button type="button" onClick={() => setStoryOpen(true)} data-testid="footer-story">{copy.footer.ourStory}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal'))} data-testid="footer-journal">{copy.footer.journal}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/care-for-what-you-keep'))} data-testid="footer-care-guide">{copy.footer.care}</button></div>
+          <div><p className="eyebrow">{copy.footer.visit}</p><button type="button" onClick={() => revealPanel(() => setSearchOpen(true))} data-testid="footer-contact">{copy.footer.contact}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/shipping'))} data-testid="footer-shipping">{copy.footer.shipping}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/care-for-what-you-keep'))} data-testid="footer-care">{copy.footer.care}</button></div>
+           <div><p className="eyebrow">{copy.footer.studio}</p><button type="button" onClick={() => revealPanel(() => setStoryOpen(true))} data-testid="footer-story">{copy.footer.ourStory}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal'))} data-testid="footer-journal">{copy.footer.journal}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/care-for-what-you-keep'))} data-testid="footer-care-guide">{copy.footer.care}</button></div>
           <div><p className="eyebrow">{copy.footer.legal}</p><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/terms'))} data-testid="footer-terms">{copy.footer.terms}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/privacy'))} data-testid="footer-privacy">{copy.footer.privacy}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/refunds-returns'))} data-testid="footer-returns">{copy.footer.returns}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/cookies'))} data-testid="footer-cookies">{copy.footer.cookies}</button></div>
         </div>
         <div className="footer-end">
@@ -994,22 +1050,22 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
         </div>
       </footer>
 
-      {showBackToTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} data-testid="button-back-to-top">↑ Back to top</button>}
+      {showBackToTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" data-testid="button-back-to-top"><ArrowUp size={18} strokeWidth={1.25} /></button>}
 
       {searchOpen && (
-        <div className="search-overlay" role="dialog" aria-modal="true" data-testid="dialog-search">
+        <div className={`search-overlay ${closingPanel === 'search' ? 'is-closing' : ''}`} role="dialog" aria-modal="true" onMouseDown={(event) => { if (event.target === event.currentTarget) closeSearch(); }} data-testid="dialog-search">
           <div className="search-panel">
-            <div className="search-top"><span className="eyebrow">Find a piece</span><IconButton label="Close search" onClick={() => setSearchOpen(false)} testId="button-close-search"><X size={20} /></IconButton></div>
-            <div className="search-input-wrap"><Search size={22} strokeWidth={1.3} /><input autoFocus type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search necklaces, rings, hoops..." data-testid="input-search-products" /><button type="button" onClick={() => setSearchOpen(false)} data-testid="button-search-done">Done</button></div>
+            <div className="search-top"><span className="eyebrow">Find a piece</span><IconButton label="Close search" onClick={closeSearch} testId="button-close-search"><X size={20} /></IconButton></div>
+            <div className="search-input-wrap"><Search size={22} strokeWidth={1.3} /><input autoFocus type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search necklaces, rings, hoops..." data-testid="input-search-products" /><button type="button" onClick={closeSearch} data-testid="button-search-done">Done</button></div>
             <div className="search-suggestions"><span>Popular searches</span><button type="button" onClick={() => setQuery('gold')} data-testid="button-search-gold">gold</button><button type="button" onClick={() => setQuery('pearl')} data-testid="button-search-pearl">pearl</button><button type="button" onClick={() => setQuery('everyday')} data-testid="button-search-everyday">everyday</button></div>
           </div>
         </div>
       )}
 
       {storyOpen && (
-        <div className="modal-backdrop about-backdrop" role="dialog" aria-modal="true" aria-labelledby="about-founder-title" data-testid="dialog-our-story">
+        <div className={`modal-backdrop about-backdrop ${closingPanel === 'story' ? 'is-closing' : ''}`} role="dialog" aria-modal="true" aria-labelledby="about-founder-title" onMouseDown={(event) => { if (event.target === event.currentTarget) closeStory(); }} data-testid="dialog-our-story">
           <article className="story-view about-view">
-            <button className="modal-close" type="button" onClick={() => setStoryOpen(false)} data-testid="button-close-story" aria-label="Close about page"><X size={19} /></button>
+            <button className="modal-close" type="button" onClick={closeStory} data-testid="button-close-story" aria-label="Close about page"><X size={19} /></button>
             <div className="story-kicker">
               <span className="eyebrow">HELORA / About</span>
               <span className="story-mark">✦</span>
@@ -1058,18 +1114,20 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
       )}
 
       {quickProduct && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" data-testid="dialog-quick-view">
+        <div className={`modal-backdrop ${closingPanel === 'quick-view' ? 'is-closing' : ''}`} role="dialog" aria-modal="true" onMouseDown={(event) => { if (event.target === event.currentTarget) closeQuickView(); }} data-testid="dialog-quick-view">
           <div className="quick-view">
-            <button className="modal-close" type="button" onClick={() => setQuickProduct(null)} data-testid="button-close-quick-view" aria-label="Close quick view"><X size={19} /></button>
+            <button className="modal-close" type="button" onClick={closeQuickView} data-testid="button-close-quick-view" aria-label="Close quick view"><X size={19} /></button>
             <div className="quick-image"><img src={quickProduct.image} alt={quickProduct.name} /></div>
-            <div className="quick-copy"><p className="eyebrow">{quickProduct.category} / HELORA</p><h2>{quickProduct.name}</h2><p className="quick-detail">{quickProduct.detail}</p><p className="quick-tone">{quickProduct.tone}</p><div className="quick-buy"><span>{money(quickProduct.price)}</span><button className="dark-button" type="button" onClick={() => { addToBag(quickProduct); setQuickProduct(null); }} data-testid={`button-quick-add-${quickProduct.id}`}>Add to bag <ArrowRight size={16} /></button></div></div>
+            <div className="quick-copy"><p className="eyebrow">{quickProduct.category} / HELORA</p><h2>{quickProduct.name}</h2><p className="quick-detail">{quickProduct.detail}</p><p className="quick-tone">{quickProduct.tone}</p><div className="quick-buy"><span>{money(quickProduct.price)}</span><button className="dark-button" type="button" onClick={() => { addToBag(quickProduct); closeQuickView(); }} data-testid={`button-quick-add-${quickProduct.id}`}>Add to bag <ArrowRight size={16} /></button></div></div>
           </div>
         </div>
       )}
 
       {miniCartOpen && lastAddedProduct && (
+        <>
+          <button className={`mini-cart-scrim ${closingPanel === 'mini-cart' ? 'is-closing' : ''}`} type="button" onClick={closeMiniCart} aria-label="Close added-to-bag panel" />
         <aside
-          className="mini-cart"
+          className={`mini-cart ${closingPanel === 'mini-cart' ? 'is-closing' : ''}`}
           aria-live="polite"
           data-testid="mini-cart"
           onMouseEnter={() => setMiniCartPaused(true)}
@@ -1077,21 +1135,22 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
           onFocusCapture={() => setMiniCartPaused(true)}
           onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setMiniCartPaused(false); }}
         >
-          <div className="mini-cart-top"><p className="eyebrow">Added to your bag</p><button type="button" onClick={() => { setMiniCartPaused(false); setMiniCartOpen(false); }} aria-label="Close mini cart" data-testid="button-close-mini-cart"><X size={17} /></button></div>
+          <div className="mini-cart-top"><p className="eyebrow">Added to your bag</p><button type="button" onClick={closeMiniCart} aria-label="Close mini cart" data-testid="button-close-mini-cart"><X size={17} /></button></div>
           <div className="mini-cart-product"><img src={lastAddedProduct.image} alt="" /><div><h3>{lastAddedProduct.name}</h3><p>{lastAddedProduct.note}</p><span>{money(lastAddedProduct.price)}</span></div></div>
-          <button className="text-button" type="button" onClick={() => { setMiniCartPaused(false); setMiniCartOpen(false); setBagOpen(true); }} data-testid="button-view-bag-mini">View your bag <ArrowRight size={14} /></button>
+          <button className="text-button" type="button" onClick={() => { setMiniCartPaused(false); setMiniCartOpen(false); revealPanel(() => setBagOpen(true)); }} data-testid="button-view-bag-mini">View your bag <ArrowRight size={14} /></button>
         </aside>
+        </>
       )}
 
       {bagOpen && (
-        <div className="bag-layer" role="dialog" aria-modal="true" data-testid="dialog-shopping-bag">
-          <button className="bag-scrim" type="button" aria-label="Close shopping bag" onClick={() => setBagOpen(false)} data-testid="button-close-bag-scrim" />
+        <div className={`bag-layer ${closingPanel === 'bag' ? 'is-closing' : ''}`} role="dialog" aria-modal="true" data-testid="dialog-shopping-bag">
+          <button className="bag-scrim" type="button" aria-label="Close shopping bag" onClick={closeBag} data-testid="button-close-bag-scrim" />
           <aside className="bag-drawer">
-            <div className="bag-header"><div><p className="eyebrow">Your selection</p><h2>Shopping bag <span>({bagCount})</span></h2></div><IconButton label="Close shopping bag" onClick={() => setBagOpen(false)} testId="button-close-bag"><X size={20} /></IconButton></div>
+            <div className="bag-header"><div><p className="eyebrow">Your selection</p><h2>Shopping bag <span>({bagCount})</span></h2></div><IconButton label="Close shopping bag" onClick={closeBag} testId="button-close-bag"><X size={20} /></IconButton></div>
             {bag.length === 0 ? (
-              <div className="empty-bag" data-testid="status-empty-bag"><div className="empty-bag-mark"><ShoppingBag size={24} strokeWidth={1} /></div><h3>Your bag is waiting.</h3><p>Pieces you love will live here.</p><button className="text-button" type="button" onClick={() => { setBagOpen(false); scrollToPieces(); }} data-testid="button-browse-bag">Browse the collection <ArrowRight size={15} /></button></div>
+              <div className="empty-bag" data-testid="status-empty-bag"><div className="empty-bag-mark"><ShoppingBag size={24} strokeWidth={1} /></div><h3>Your bag is waiting.</h3><p>Pieces you love will live here.</p><button className="text-button" type="button" onClick={() => { closeBag(); scrollToPieces(); }} data-testid="button-browse-bag">Browse the collection <ArrowRight size={15} /></button></div>
             ) : (
-              <><div className="bag-lines">{bag.map((item) => <div className="bag-line" key={item.id} data-testid={`row-bag-item-${item.id}`}><img src={item.image} alt="" /><div className="bag-line-copy"><h3>{item.name}</h3><p>{money(item.price)}</p><div className="quantity-control"><button type="button" onClick={() => updateQuantity(item.id, -1)} aria-label={`Decrease ${item.name} quantity`} data-testid={`button-decrease-${item.id}`}><Minus size={13} /></button><span data-testid={`text-quantity-${item.id}`}>{item.quantity}</span><button type="button" onClick={() => updateQuantity(item.id, 1)} aria-label={`Increase ${item.name} quantity`} data-testid={`button-increase-${item.id}`}><Plus size={13} /></button></div></div><span className="bag-line-total">{money(item.price * item.quantity)}</span></div>)}</div><div className="bag-summary"><div><span>Subtotal</span><strong>{money(bagTotal)}</strong></div><p>Shipping calculated at checkout. Complimentary over $150.</p><button className="dark-button checkout-button" type="button" onClick={() => setBagOpen(false)} data-testid="button-checkout">Continue to checkout <ArrowRight size={16} /></button></div></>
+              <><div className="bag-lines">{bag.map((item) => <div className="bag-line" key={item.id} data-testid={`row-bag-item-${item.id}`}><img src={item.image} alt="" /><div className="bag-line-copy"><h3>{item.name}</h3><p>{money(item.price)}</p><div className="quantity-control"><button type="button" onClick={() => updateQuantity(item.id, -1)} aria-label={`Decrease ${item.name} quantity`} data-testid={`button-decrease-${item.id}`}><Minus size={13} /></button><span data-testid={`text-quantity-${item.id}`}>{item.quantity}</span><button type="button" onClick={() => updateQuantity(item.id, 1)} aria-label={`Increase ${item.name} quantity`} data-testid={`button-increase-${item.id}`}><Plus size={13} /></button></div></div><span className="bag-line-total">{money(item.price * item.quantity)}</span></div>)}</div><div className="bag-summary"><div><span>Subtotal</span><strong>{money(bagTotal)}</strong></div><p>Complimentary shipping on orders RM300 and above</p><button className="dark-button checkout-button" type="button" onClick={closeBag} data-testid="button-checkout">Continue to checkout <ArrowRight size={16} /></button></div></>
             )}
           </aside>
         </div>
