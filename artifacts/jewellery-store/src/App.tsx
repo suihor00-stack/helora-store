@@ -417,7 +417,7 @@ function LooseStonesPage({ basePath = '/loose-stones' }: { basePath?: string }) 
     <section className="loose-intro"><div><p className="eyebrow">The stone library / 01</p><h1>Stone Library</h1></div><p className="loose-subtitle">Precision-cut moissanite, in every colour and shape.</p></section>
     <section className="loose-counter"><aside className="loose-filters">
       <div className="filter-heading"><span>Refine selection</span><button type="button" onClick={clear} data-testid="button-clear-stone-filters">Clear</button></div>
-      <fieldset><legend>Colour</legend><div className="colour-swatches">{colours.map(c => <button key={c.name} type="button" title={c.name} aria-label={`Colour ${c.name}`} className={`colour-swatch ${colour === c.name ? 'selected' : ''}`} style={c.name === 'All' ? undefined : { background: c.value }} onClick={() => setColour(c.name)} data-testid={`filter-colour-${c.name.toLowerCase()}`}><span>{c.name === 'All' ? 'All' : ''}</span></button>)}</div><small>{colour}</small></fieldset>
+      <fieldset><legend>Colour</legend><div className="colour-swatches">{colours.map(c => <button key={c.name} type="button" title={c.name} aria-label={`Colour ${c.name}`} className={`colour-swatch ${colour === c.name ? 'selected' : ''}`} onClick={() => setColour(c.name)} data-testid={`filter-colour-${c.name.toLowerCase()}`}><span>{c.name}</span></button>)}</div><small>{colour}</small></fieldset>
       <fieldset><legend>Shape</legend><div className="shape-filters">{shapes.map(s => <button key={s} type="button" className={shape === s ? 'selected' : ''} onClick={() => setShape(shape === s ? 'All' : s)} data-testid={`filter-shape-${s}`}><LooseShapeIcon shape={s} /><span>{s}</span></button>)}</div></fieldset>
       <fieldset><legend>Carat / size</legend><div className="range-label"><span>0.50 ct</span><strong>Up to {maxCarat.toFixed(2)} ct</strong></div><input type="range" min=".5" max="2" step=".25" value={maxCarat} onChange={e => setMaxCarat(Number(e.target.value))} data-testid="input-carat-range" /></fieldset>
     </aside><div className="loose-results"><div className="loose-results-head"><span>{filtered.length} stones</span><span>Showing available selection</span></div>{filtered.length ? <div className="loose-grid">{filtered.map(stone => <LooseStoneCard key={stone.id} stone={stone} onOpen={() => setLocation(`${basePath}/${stone.id}`)} />)}</div> : <div className="loose-empty"><p className="eyebrow">No matching stones</p><h2>Open the filter a little.</h2><button className="text-button" type="button" onClick={clear}>Clear selection <ArrowRight size={14} /></button></div>}</div></section>
@@ -658,7 +658,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
   const [lastAddedProduct, setLastAddedProduct] = useState<Product | null>(null);
   const [mobileNav, setMobileNav] = useState(false);
   const [quickProduct, setQuickProduct] = useState<Product | null>(null);
-  const [storyOpen, setStoryOpen] = useState(false);
+  const [storyOpen, setStoryOpen] = useState(() => new URLSearchParams(window.location.search).get('about') === '1');
   const [heroSlide, setHeroSlide] = useState(0);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [bag, setBag] = useState<BagLine[]>([]);
@@ -1232,7 +1232,7 @@ function CollectionDetailPage({ locale = 'en' }: { locale?: Locale }) {
                   onClick={() => setActiveColour(activeColour === colour.id ? null : colour.id)}
                   data-testid={`filter-colour-${colour.id}`}
                 >
-                  <span style={{ backgroundColor: colour.value }} />
+                  <span>{colour.label}</span>
                 </button>
               ))}
             </div>

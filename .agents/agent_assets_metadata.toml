@@ -1,0 +1,44 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "mDLqBvnUbebT4ilxpZ4oz"
+uri = "file://screenshots/aesop-comparison-home.jpg"
+type = "image"
+title = "Homepage — Before / After"
+description = "HELORA 首页从原有珠宝视觉调整为燕麦白、Fraunces 与克制留白的前后对比。"
+logical_id = "3aa7c0c1-f192-4710-affa-88f386de765f"
+content_hash = "sha256:599c1bf02184f2cdb2700d32e7ad47353d1ecbbe7de38f4643271b21076e97f2"
+size = 212060
+mtime_ms = 1788702121011
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/3aa7c0c1-f192-4710-affa-88f386de765f/85d9583f-7396-4730-acb9-09a3fb3963f6"
+storage_version_token = "1788702151384170"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "eZySwXRnxJdsOLcJOp9A9"
+uri = "file://screenshots/aesop-comparison-about.jpg"
+type = "image"
+title = "About — Before / After"
+description = "About 弹窗去除彩色斜体、大面积强调色与装饰性动效后的前后对比。"
+logical_id = "d5eefa98-9508-49cb-bf69-5477009413a9"
+content_hash = "sha256:a930c903e64c08006f8afbc4c556408ed9dcda7caca6ceb431cdded84ef1d34d"
+size = 203561
+mtime_ms = 1788702121607
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/d5eefa98-9508-49cb-bf69-5477009413a9/4217fbfb-a2b2-4b64-81fe-1d9ed0dd711e"
+storage_version_token = "1788702152723336"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "sIMwGQ8fyS2bErt5mpssd"
+uri = "file://screenshots/aesop-comparison-stone-library.jpg"
+type = "image"
+title = "Stone Library — Before / After"
+description = "Stone Library 列表改为文字筛选、细边框与单一中性色系统后的前后对比。"
+logical_id = "d88e0050-9fdf-4a5f-965e-c66c4d6fb062"
+content_hash = "sha256:3987d886d6c16597f8b542d8fcd18924e716a1f4bfef694d3d844891ea1ea872"
+size = 238065
+mtime_ms = 1788702122339
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/d88e0050-9fdf-4a5f-965e-c66c4d6fb062/592b3dc3-f84a-4dc1-9792-2e1af58d099e"
+storage_version_token = "1788702153990534"
+content_type = "image/jpeg"
