@@ -1,0 +1,44 @@
+# Supabase 的免費方案，專案超過 7 天沒有活動就會被自動暫停。
+# 網站還在建置、還沒有客人的這段期間，沒有人會去查資料庫，
+# 所以這個排程每天固定查詢一次，讓它維持活躍。
+#
+# 等網站正式開賣、有訪客之後，每次有人逛商品都會查詢資料庫，
+# 這個排程就可以刪掉了。
+#
+# 用到的金鑰是 publishable key —— 本來就是設計成公開的，
+# 網站的原始碼裡也有同一把，所以放在這裡不會多暴露什麼。
+
+name: Keep Supabase awake
+
+on:
+  schedule:
+    # 每天 03:00 UTC（馬來西亞時間早上 11 點）
+    - cron: '0 3 * * *'
+  workflow_dispatch:        # 也可以在 Actions 頁面手動按一下執行
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 查詢一次資料庫
+        run: |
+          URL="https://ezhcfpuhxwncukzktaeh.supabase.co"
+          KEY="sb_publishable_Bfqp2LmEcHTq38MG-fCfBw_Wc76IiHw"
+
+          CODE=$(curl -s -o /tmp/out.json -w '%{http_code}' --max-time 30 \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" \
+            "$URL/rest/v1/products?select=id&limit=1")
+
+          echo "HTTP $CODE"
+          cat /tmp/out.json
+          echo
+
+          if [ "$CODE" = "200" ]; then
+            echo "✅ Supabase 正常，活躍度已更新"
+          else
+            # 專案被暫停時這裡會失敗，GitHub 會寄信通知 ——
+            # 這樣你不會在毫無察覺的情況下讓它睡著。
+            echo "❌ 查詢失敗（HTTP $CODE）—— 專案可能已被暫停，"
+            echo "   去 https://supabase.com/dashboard/project/ezhcfpuhxwncukzktaeh 按 Restore"
+            exit 1
+          fi
