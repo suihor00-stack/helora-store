@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ArrowUp,
   ChevronLeft,
-  ChevronRight,
   ChevronDown,
   CreditCard,
   Gem,
@@ -39,6 +38,7 @@ import heroImage from '../attached_assets/generated_images/aurelia-hero.jpg';
 import necklaceImage from '../attached_assets/generated_images/aurelia-necklace.jpg';
 import hoopsImage from '../attached_assets/generated_images/aurelia-hoops.jpg';
 import { fetchProducts } from '@/lib/store-data';
+import campaignPreview from '../attached_assets/generated_images/helora-campaign-preview.jpg';
 
 const queryClient = new QueryClient();
 
@@ -211,15 +211,6 @@ const collectionProducts: CollectionProduct[] = [
 ];
 
 const categories = ['All pieces', 'Necklaces', 'Earrings', 'Rings'];
-
-const heroSlides = [
-  { image: heroImage, label: 'Objects with a pulse' },
-  { image: necklaceImage, label: 'A small, luminous anchor' },
-  { image: hoopsImage, label: 'Everyday, with a little edge' },
-  { image: heroImage, label: 'Made to gather stories' },
-  { image: necklaceImage, label: 'A quiet thing to keep' },
-  { image: hoopsImage, label: 'Considered in every curve' },
-];
 
 type JournalEntry = {
   slug: string;
@@ -659,7 +650,6 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
   const [mobileNav, setMobileNav] = useState(false);
   const [quickProduct, setQuickProduct] = useState<Product | null>(null);
   const [storyOpen, setStoryOpen] = useState(() => new URLSearchParams(window.location.search).get('about') === '1');
-  const [heroSlide, setHeroSlide] = useState(0);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [bag, setBag] = useState<BagLine[]>([]);
   const [products, setProducts] = useState<Product[]>(seedProducts);
@@ -789,10 +779,6 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
     window.scrollTo({ top, behavior: 'smooth' });
   }
 
-  function changeHeroSlide(direction: number) {
-    setHeroSlide((current) => (current + direction + heroSlides.length) % heroSlides.length);
-  }
-
   function submitNewsletter(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const email = newsletterEmail.trim();
@@ -856,80 +842,32 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
 
       <main>
         <section className="hero-section">
-          <div className="hero-copy reveal-up">
-            <p className="eyebrow hero-eyebrow">{copy.hero.eyebrow}</p>
-            <h1>{copy.hero.before}<em>{copy.hero.emphasis}</em></h1>
-            <p className="hero-intro">{copy.hero.intro}</p>
-            <div className="hero-actions">
-              <a className="dark-button hero-cta" href="#pieces" data-testid="button-shop-new">
-                {copy.hero.cta} <ArrowRight size={17} />
-              </a>
-            </div>
-          </div>
-          <div className="hero-media reveal-in">
+          <div className="hero-media">
             <div className="hero-visual">
-              <img src={heroSlides[heroSlide].image} alt={`HELORA jewellery — ${heroSlides[heroSlide].label}`} />
-              <div className="image-caption"><span>{heroSlides[heroSlide].label}</span></div>
-            </div>
-            <div className="hero-carousel-footer">
-              <div className="hero-carousel-controls" aria-label="Hero image carousel controls">
-                <button type="button" className="carousel-arrow" onClick={() => changeHeroSlide(-1)} aria-label="Previous hero image" data-testid="button-hero-previous">
-                  <ChevronLeft size={17} strokeWidth={1.4} />
-                </button>
-                <div className="carousel-dots" role="tablist" aria-label="Choose hero image">
-                  {heroSlides.map((slide, index) => (
-                    <button
-                      key={`${slide.label}-${index}`}
-                      type="button"
-                      className={`carousel-dot ${heroSlide === index ? 'is-active' : ''}`}
-                      onClick={() => setHeroSlide(index)}
-                      aria-label={`Show hero image ${index + 1}`}
-                      aria-selected={heroSlide === index}
-                      role="tab"
-                      data-testid={`button-hero-slide-${index + 1}`}
-                    />
-                  ))}
-                </div>
-                <button type="button" className="carousel-arrow" onClick={() => changeHeroSlide(1)} aria-label="Next hero image" data-testid="button-hero-next">
-                  <ChevronRight size={17} strokeWidth={1.4} />
-                </button>
+              <img src={campaignPreview} alt="HELORA campaign preview: a model wearing sculptural gold jewellery in warm light" />
+              <div className="campaign-overlay">
+                <p className="campaign-kicker">{copy.hero.eyebrow}</p>
+                <h1 className="campaign-wordmark" aria-label="HELORA">HELORA</h1>
+                <a className="campaign-link" href="#pieces" data-testid="button-shop-new">
+                  {locale === 'ms' ? 'Beli Koleksi' : 'Shop the Collection'} <span aria-hidden="true">↗</span>
+                </a>
               </div>
-              <div className="hero-note">{copy.hero.note}</div>
             </div>
           </div>
-        </section>
-
-        <section className="trust-bar" aria-label="HELORA service promises">
-          {copy.trust.map((label, index) => {
-            const TrustIcon = trustIcons[index];
-            return (
-              <div className="trust-item" key={label}>
-                <span className="trust-icon-shell"><TrustIcon size={27} strokeWidth={1.25} aria-hidden="true" /></span>
-                <span className="trust-label">{label}</span>
-              </div>
-            );
-          })}
-        </section>
-
-        <section className="manifesto-section">
-          <div className="section-kicker">Our point of view <span>02</span></div>
-          <div className="manifesto-copy">
-            <p className="large-serif">Some things stay with you.</p>
-            <p className="manifesto-body">A glint at the coffee shop. A familiar weight at your collarbone. HELORA makes room for the small, lasting moments that become part of your everyday.</p>
-            <button className="text-button" type="button" onClick={() => revealPanel(() => setStoryOpen(true))} data-testid="button-read-story">
-              Read our story <ArrowRight size={15} />
-            </button>
-          </div>
-          <div className="manifesto-mark"><Sparkles size={21} strokeWidth={1} /><span>Considered<br />objects</span></div>
+          <aside className="aura-panel" aria-label="HELORA campaign statement">
+            <span className="aura-panel-index">HELORA / 01</span>
+            <p>{locale === 'ms' ? 'Pakai Aura Anda.' : 'Wear Your Aura.'}</p>
+            <span className="aura-panel-foot">A piece of your own making.</span>
+          </aside>
         </section>
 
         <section className="pieces-section" id="pieces">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">The edit / 2024</p>
-              <h2>New forms</h2>
+              <p className="eyebrow">{locale === 'ms' ? 'Pilihan HELORA / 01' : 'The HELORA edit / 01'}</p>
+              <h2>{locale === 'ms' ? <>Temui<br />Koleksi</> : <>Discover the<br />Collection</>}</h2>
             </div>
-            <p className="section-aside">Small gestures,<br />lasting impressions.</p>
+            <p className="section-aside">{locale === 'ms' ? <>Dipilih dengan teliti,<br />dibuat untuk diri sendiri.</> : <>Chosen with feeling,<br />made to become your own.</>}</p>
           </div>
           <div className="collection-toolbar">
             <div className="category-tabs" role="tablist" aria-label="Product categories">
@@ -973,6 +911,30 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
               <button className="text-button" type="button" onClick={() => { setQuery(''); setActiveCategory('All pieces'); }} data-testid="button-clear-search">Clear search <ArrowRight size={15} /></button>
             </div>
           )}
+        </section>
+
+        <section className="trust-bar" aria-label="HELORA service promises">
+          {copy.trust.map((label, index) => {
+            const TrustIcon = trustIcons[index];
+            return (
+              <div className="trust-item" key={label}>
+                <span className="trust-icon-shell"><TrustIcon size={27} strokeWidth={1.25} aria-hidden="true" /></span>
+                <span className="trust-label">{label}</span>
+              </div>
+            );
+          })}
+        </section>
+
+        <section className="manifesto-section">
+          <div className="section-kicker">Our point of view <span>02</span></div>
+          <div className="manifesto-copy">
+            <p className="large-serif">Some things stay with you.</p>
+            <p className="manifesto-body">A glint at the coffee shop. A familiar weight at your collarbone. HELORA makes room for the small, lasting moments that become part of your everyday.</p>
+            <button className="text-button" type="button" onClick={() => revealPanel(() => setStoryOpen(true))} data-testid="button-read-story">
+              Read our story <ArrowRight size={15} />
+            </button>
+          </div>
+          <div className="manifesto-mark"><Sparkles size={21} strokeWidth={1} /><span>Considered<br />objects</span></div>
         </section>
 
         <section className="collection-banner">

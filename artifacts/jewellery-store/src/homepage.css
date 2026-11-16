@@ -1,0 +1,689 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+/* Homepage-only editorial treatment. The campaign JPEG is a replaceable preview asset. */
+.helora-app {
+  --home-ivory: #f7f4ee;
+  --home-espresso: #2b1b17;
+  --home-stone: #f1eee8;
+  --home-line: rgba(43, 27, 23, .2);
+  background: var(--home-ivory);
+  color: var(--home-espresso);
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+.helora-app .announcement-bar,
+.helora-app .brand-line {
+  display: none;
+}
+
+.helora-app .site-header {
+  height: 74px;
+  padding: 0 4.2vw;
+  border: 0;
+  background: var(--home-ivory);
+  backdrop-filter: none;
+}
+
+.helora-app .main-nav,
+.helora-app .header-actions {
+  width: 42%;
+}
+
+.helora-app .main-nav {
+  gap: clamp(13px, 2.05vw, 32px);
+}
+
+.helora-app .main-nav button,
+.helora-app .bag-button,
+.helora-app .header-locale select {
+  color: var(--home-espresso);
+  font: 500 11px/1 'Instrument Sans', sans-serif;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+}
+
+.helora-app .main-nav button::after {
+  background: var(--home-espresso);
+}
+
+.helora-app .wordmark {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--home-espresso);
+  font: 800 33px/.86 'Barlow Condensed', sans-serif;
+  letter-spacing: -.025em;
+}
+
+.helora-app .header-actions {
+  margin-left: auto;
+  gap: clamp(8px, 1.4vw, 20px);
+}
+
+.helora-app .icon-button {
+  color: var(--home-espresso);
+}
+
+.helora-app .wishlist-count,
+.helora-app .bag-count {
+  background: var(--home-espresso);
+  color: var(--home-ivory);
+}
+
+.helora-app .hero-section {
+  position: relative;
+  display: block;
+  height: min(75vh, 820px);
+  min-height: 550px;
+  padding: 0;
+  margin: 0;
+}
+
+.helora-app .hero-media {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  margin: 0;
+  max-height: none;
+}
+
+.helora-app .hero-visual {
+  height: 100%;
+  max-height: none;
+  background: #51362a;
+}
+
+.helora-app .hero-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(28, 16, 13, .28) 0%, rgba(28, 16, 13, .04) 60%, rgba(28, 16, 13, .15) 100%),
+    linear-gradient(0deg, rgba(28, 16, 13, .32), transparent 38%);
+}
+
+.helora-app .hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  transform: none;
+  filter: saturate(.88);
+}
+
+.helora-app .hero-visual:hover img {
+  transform: scale(1.015);
+}
+
+.helora-app main > section h2,
+.helora-app .manifesto-section .large-serif {
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.helora-app .campaign-overlay {
+  position: absolute;
+  z-index: 1;
+  left: 58%;
+  top: 50%;
+  transform: translateY(-37%);
+  color: var(--home-ivory);
+}
+
+.helora-app .campaign-kicker,
+.helora-app .aura-panel-index,
+.helora-app .aura-panel-foot {
+  margin: 0;
+  font: 500 10px/1.4 'Instrument Sans', sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.helora-app .campaign-kicker {
+  margin: 0 0 13px 5px;
+  opacity: .88;
+}
+
+.helora-app .campaign-wordmark {
+  margin: 0;
+  color: var(--home-ivory);
+  font: 800 clamp(96px, 11vw, 180px)/.85 'Barlow Condensed', sans-serif;
+  letter-spacing: -.03em;
+}
+
+.helora-app .campaign-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 0 6px;
+  padding-bottom: 6px;
+  color: var(--home-ivory);
+  border-bottom: 1px solid rgba(247, 244, 238, .78);
+  font: 500 13px/1 'Instrument Sans', sans-serif;
+  text-decoration: none;
+  transition: gap .22s ease, opacity .22s ease;
+}
+
+.helora-app .campaign-link:hover {
+  gap: 18px;
+  opacity: .8;
+}
+
+.helora-app .image-caption {
+  z-index: 2;
+  left: auto;
+  right: 4.2%;
+  bottom: 27px;
+  color: rgba(247, 244, 238, .84);
+  font: 10px 'Instrument Sans', sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.helora-app .hero-carousel-footer {
+  position: absolute;
+  left: 4.2%;
+  right: 4.2%;
+  bottom: 7px;
+  z-index: 2;
+  height: 38px;
+  pointer-events: none;
+}
+
+.helora-app .hero-carousel-controls,
+.helora-app .hero-note {
+  pointer-events: auto;
+}
+
+.helora-app .hero-note {
+  color: rgba(247, 244, 238, .76);
+  font: 10px 'Instrument Sans', sans-serif;
+}
+
+.helora-app .carousel-arrow {
+  opacity: .72;
+  color: var(--home-ivory);
+}
+
+.helora-app .carousel-dot {
+  border-color: rgba(247, 244, 238, .8);
+}
+
+.helora-app .carousel-dot.is-active {
+  background: var(--home-ivory);
+  border-color: var(--home-ivory);
+}
+
+.helora-app .aura-panel {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% - 116px);
+  right: 4.2%;
+  width: min(37vw, 465px);
+  min-height: 300px;
+  padding: 31px 34px 27px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--home-espresso);
+  color: var(--home-ivory);
+}
+
+.helora-app .aura-panel-index,
+.helora-app .aura-panel-foot {
+  color: rgba(247, 244, 238, .65);
+  font-size: 9px;
+}
+
+.helora-app .aura-panel p {
+  margin: 22px 0;
+  max-width: 390px;
+  font: 600 clamp(42px, 5.3vw, 76px)/.92 'Instrument Sans', sans-serif;
+  letter-spacing: -.07em;
+}
+
+.helora-app .pieces-section {
+  position: relative;
+  padding: 190px 6.2vw 112px;
+  background: var(--home-ivory);
+}
+
+.helora-app .section-heading {
+  min-height: 228px;
+  align-items: flex-start;
+  padding: 0;
+  margin: 0 0 28px;
+}
+
+.helora-app .section-heading .eyebrow {
+  margin: 0 0 22px;
+  color: #79665d;
+  font: 500 10px 'Instrument Sans', sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.helora-app .section-heading h2 {
+  color: var(--home-espresso);
+  font: 600 clamp(58px, 7.2vw, 104px)/.88 'Instrument Sans', sans-serif;
+  letter-spacing: -.075em;
+}
+
+.helora-app .section-aside {
+  align-self: flex-end;
+  margin: 0 0 20px 35px;
+  color: #76675f;
+  font: 400 14px/1.5 'Instrument Sans', sans-serif;
+  font-style: normal;
+  text-align: left;
+}
+
+.helora-app .collection-toolbar {
+  min-height: 52px;
+  padding: 12px 0;
+  margin: 0 0 23px;
+  border-top: 1px solid var(--home-line);
+  border-bottom: 1px solid var(--home-line);
+}
+
+.helora-app .category-tabs {
+  gap: clamp(16px, 2.2vw, 34px);
+}
+
+.helora-app .category-tabs button,
+.helora-app .filter-button {
+  color: #76675f;
+  font: 500 11px 'Instrument Sans', sans-serif;
+  letter-spacing: .015em;
+  text-transform: none;
+}
+
+.helora-app .category-tabs button.active {
+  color: var(--home-espresso);
+}
+
+.helora-app .category-tabs button::after {
+  background: var(--home-espresso);
+}
+
+.helora-app .filter-button {
+  color: var(--home-espresso);
+}
+
+.helora-app .product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 20px;
+  align-items: start;
+}
+
+.helora-app .grid-item,
+.helora-app .grid-item:nth-child(even),
+.helora-app .grid-item-2,
+.helora-app .grid-item-3,
+.helora-app .grid-item-4,
+.helora-app .grid-item-5,
+.helora-app .grid-item-6 {
+  grid-column: auto;
+  margin: 0;
+}
+
+.helora-app .product-image-wrap {
+  aspect-ratio: 1;
+  background: var(--home-stone);
+}
+
+.helora-app .product-image {
+  filter: saturate(.84);
+}
+
+.helora-app .favorite-button {
+  border-radius: 0;
+  background: rgba(247, 244, 238, .9);
+}
+
+.helora-app .product-meta {
+  padding: 14px 0 2px;
+  color: var(--home-espresso);
+}
+
+.helora-app .product-meta h3 {
+  margin: 0 0 5px;
+  font: 600 16px/1.2 'Instrument Sans', sans-serif;
+  letter-spacing: -.025em;
+}
+
+.helora-app .product-meta p {
+  color: #88776e;
+  font: 10px 'Instrument Sans', sans-serif;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+
+.helora-app .product-price {
+  color: var(--home-espresso);
+  font: 500 12px 'Instrument Sans', sans-serif;
+}
+
+.helora-app .add-link {
+  color: var(--home-espresso);
+  border-color: var(--home-line);
+  font: 500 10px 'Instrument Sans', sans-serif;
+}
+
+.helora-app .trust-bar {
+  background: var(--home-stone);
+}
+
+.helora-app .manifesto-section {
+  background: var(--home-espresso);
+  color: var(--home-ivory);
+}
+
+.helora-app .manifesto-section .large-serif,
+.helora-app .manifesto-section .manifesto-body,
+.helora-app .manifesto-section .section-kicker,
+.helora-app .manifesto-section .manifesto-mark,
+.helora-app .manifesto-section .text-button {
+  color: var(--home-ivory);
+}
+
+.helora-app .collection-banner {
+  background: var(--home-stone);
+  color: var(--home-espresso);
+}
+
+.helora-app .newsletter-section {
+  background: var(--home-stone);
+  color: var(--home-espresso);
+}
+
+.helora-app .site-footer {
+  background: var(--home-espresso);
+  color: var(--home-ivory);
+}
+
+.helora-app .footer-links button,
+.helora-app .footer-links .eyebrow,
+.helora-app .footer-copyright,
+.helora-app .footer-social a,
+.helora-app .footer-social span {
+  color: var(--home-ivory);
+}
+
+.helora-app .wordmark-small {
+  font: 800 60px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: -.025em;
+}
+
+@media (max-width: 900px) {
+  .helora-app .site-header {
+    padding: 0 24px;
+  }
+
+  .helora-app .main-nav,
+  .helora-app .header-actions {
+    width: 43%;
+  }
+
+  .helora-app .main-nav {
+    gap: 13px;
+  }
+
+  .helora-app .main-nav button {
+    font-size: 10px;
+  }
+
+  .helora-app .aura-panel {
+    right: 3vw;
+    width: 39vw;
+  }
+
+  .helora-app .section-aside {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .helora-app .site-header {
+    height: 64px;
+    padding: 0 18px;
+  }
+
+  .helora-app .mobile-menu {
+    display: block;
+    width: 32px;
+    padding: 5px 0;
+  }
+
+  .helora-app .main-nav {
+    display: none;
+    position: absolute;
+    z-index: 20;
+    top: 64px;
+    left: 0;
+    right: 0;
+    width: auto;
+    padding: 18px 22px 22px;
+    background: var(--home-ivory);
+    border-top: 1px solid var(--home-line);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .helora-app .main-nav.mobile-open {
+    display: flex;
+  }
+
+  .helora-app .main-nav button {
+    font-size: 12px;
+  }
+
+  .helora-app .wordmark {
+    font-size: 31px;
+  }
+
+  .helora-app .header-actions {
+    width: auto;
+    gap: 8px;
+  }
+
+  .helora-app .header-actions .icon-button:first-child,
+  .helora-app .header-actions .icon-button:nth-child(2) {
+    display: none;
+  }
+
+  .helora-app .header-locale select {
+    padding-inline: 3px 15px;
+    font-size: 10px;
+  }
+
+  .helora-app .bag-button {
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .helora-app .hero-section {
+    display: flex;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    flex-direction: column;
+  }
+
+  .helora-app .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 67svh;
+    min-height: 460px;
+    max-height: 650px;
+  }
+
+  .helora-app .hero-visual img {
+    object-position: 39% center;
+  }
+
+  .helora-app .campaign-overlay {
+    left: 51%;
+    right: 3%;
+    top: 31%;
+    transform: translateY(-30%);
+  }
+
+  .helora-app .campaign-kicker {
+    max-width: 150px;
+    margin-left: 2px;
+    font-size: 8px;
+  }
+
+  .helora-app .campaign-wordmark {
+    font-size: clamp(48px, 15vw, 100px);
+  }
+
+  .helora-app .campaign-link {
+    margin: 19px 0 0 3px;
+    font-size: 11px;
+  }
+
+  .helora-app .image-caption {
+    display: none;
+  }
+
+  .helora-app .hero-carousel-footer {
+    left: 17px;
+    right: 17px;
+    bottom: 7px;
+  }
+
+  .helora-app .hero-note {
+    display: none;
+  }
+
+  .helora-app .aura-panel {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    min-height: 190px;
+    margin: 0 0 0 auto;
+    padding: 20px 22px 17px;
+  }
+
+  .helora-app .aura-panel p {
+    margin: 19px 0;
+    font-size: clamp(42px, 11vw, 64px);
+  }
+
+  .helora-app .pieces-section {
+    padding: 62px 18px 76px;
+  }
+
+  .helora-app .section-heading {
+    min-height: 0;
+    display: block;
+    margin-bottom: 31px;
+  }
+
+  .helora-app .section-heading .eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .helora-app .section-heading h2 {
+    font-size: clamp(57px, 15vw, 79px);
+    line-height: .89;
+  }
+
+  .helora-app .section-aside {
+    margin: 18px 0 0;
+    font-size: 13px;
+  }
+
+  .helora-app .collection-toolbar {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 17px;
+    flex-direction: column;
+  }
+
+  .helora-app .category-tabs {
+    width: 100%;
+    overflow-x: auto;
+    gap: 20px;
+    padding-bottom: 3px;
+  }
+
+  .helora-app .category-tabs button {
+    white-space: nowrap;
+  }
+
+  .helora-app .filter-button {
+    padding: 3px 0;
+  }
+
+  .helora-app .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 12px;
+  }
+
+  .helora-app .product-meta {
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 10px;
+  }
+
+  .helora-app .product-meta h3 {
+    font-size: 14px;
+  }
+
+  .helora-app .product-meta p {
+    font-size: 9px;
+  }
+
+  .helora-app .product-price {
+    font-size: 11px;
+  }
+
+  .helora-app .favorite-button {
+    top: 8px;
+    right: 8px;
+    width: 29px;
+    height: 29px;
+  }
+
+  .helora-app .trust-bar {
+    grid-template-columns: 1fr;
+    padding: 20px 18px;
+  }
+
+  .helora-app .trust-item {
+    min-height: 74px;
+    padding: 12px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--home-line);
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .helora-app .trust-item:last-child {
+    border-bottom: 0;
+  }
+
+  .helora-app .trust-icon-shell {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helora-app *,
+  .helora-app *::before,
+  .helora-app *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
