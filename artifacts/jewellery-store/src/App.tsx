@@ -812,7 +812,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
           <button type="button" onClick={() => { setActiveCategory('All pieces'); scrollToPieces(); setMobileNav(false); }} data-testid="link-all-pieces">{copy.nav.all}</button>
         </nav>
         <button className="wordmark" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} data-testid="link-home">
-          HELORA
+          <img className="brand-wordmark-image brand-wordmark-header" src="/brand/helora-wordmark.png" alt="HELORA" />
         </button>
         <div className="header-actions">
           <IconButton label="Search" onClick={() => revealPanel(() => setSearchOpen(true))} testId="button-open-search"><Search size={18} strokeWidth={1.5} /></IconButton>
@@ -847,7 +847,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
               <img src={campaignPreview} alt="HELORA campaign preview: a model wearing sculptural gold jewellery in warm light" />
               <div className="campaign-overlay">
                 <p className="campaign-kicker">{copy.hero.eyebrow}</p>
-                <h1 className="campaign-wordmark" aria-label="HELORA">HELORA</h1>
+                <h1 className="campaign-wordmark" aria-label="HELORA"><img className="brand-wordmark-image brand-wordmark-campaign" src="/brand/helora-wordmark.png" alt="" /></h1>
                 <a className="campaign-link" href="#pieces" data-testid="button-shop-new">
                   {locale === 'ms' ? 'Beli Koleksi' : 'Shop the Collection'} <span aria-hidden="true">↗</span>
                 </a>
@@ -1004,7 +1004,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
       </main>
 
       <footer className="site-footer">
-        <div className="footer-brand"><span className="wordmark-small">HELORA</span><p>{copy.footer.tagline}</p></div>
+        <div className="footer-brand"><img className="wordmark-small brand-wordmark-image brand-wordmark-footer" src="/brand/helora-wordmark.png" alt="HELORA" /><p>{copy.footer.tagline}</p></div>
         <div className="footer-links">
           <div><p className="eyebrow">{copy.footer.explore}</p><button type="button" onClick={scrollToPieces} data-testid="footer-shop">{copy.nav.all}</button><button type="button" onClick={() => setActiveCategory('Rings')} data-testid="footer-rings">{copy.nav.rings}</button><button type="button" onClick={() => setActiveCategory('Necklaces')} data-testid="footer-necklaces">{copy.nav.necklaces}</button></div>
           <div><p className="eyebrow">{copy.footer.visit}</p><button type="button" onClick={() => revealPanel(() => setSearchOpen(true))} data-testid="footer-contact">{copy.footer.contact}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/shipping'))} data-testid="footer-shipping">{copy.footer.shipping}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/care-for-what-you-keep'))} data-testid="footer-care">{copy.footer.care}</button></div>
@@ -1159,7 +1159,7 @@ function CollectionDetailPage({ locale = 'en' }: { locale?: Locale }) {
     <div className="collection-detail-page">
       <header className="collection-detail-hero">
         <nav className="collection-detail-nav" aria-label="Collection navigation">
-          <button type="button" onClick={() => setLocation(localizedPath(locale, '/'))}>HELORA</button>
+          <button type="button" onClick={() => setLocation(localizedPath(locale, '/'))} aria-label="HELORA"><img className="brand-wordmark-image brand-wordmark-collection" src="/brand/helora-wordmark.png" alt="" /></button>
           <button className="collection-back" type="button" onClick={() => setLocation(localizedPath(locale, '/'))}>
             Back to the house <ArrowRight size={14} />
           </button>
@@ -1253,7 +1253,7 @@ function JournalHeader({ locale = 'en' }: { locale?: Locale }) {
   const [, setLocation] = useLocation();
   return (
     <header className="journal-site-header">
-      <button type="button" onClick={() => setLocation(localizedPath(locale, '/'))} data-testid="journal-home">HELORA</button>
+      <button type="button" onClick={() => setLocation(localizedPath(locale, '/'))} data-testid="journal-home" aria-label="HELORA"><img className="brand-wordmark-image brand-wordmark-journal" src="/brand/helora-wordmark.png" alt="" /></button>
       <button className="text-button" type="button" onClick={() => setLocation(localizedPath(locale, '/'))} data-testid="journal-back-home">Back to the house <ArrowRight size={14} /></button>
     </header>
   );
