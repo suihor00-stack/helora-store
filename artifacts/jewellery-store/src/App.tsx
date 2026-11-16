@@ -38,7 +38,7 @@ import heroImage from '../attached_assets/generated_images/aurelia-hero.jpg';
 import necklaceImage from '../attached_assets/generated_images/aurelia-necklace.jpg';
 import hoopsImage from '../attached_assets/generated_images/aurelia-hoops.jpg';
 import { fetchProducts } from '@/lib/store-data';
-import campaignPreview from '../attached_assets/generated_images/helora-campaign-preview.jpg';
+import campaignPreview from '@assets/generated_images/helora-reclining-campaign-hd.jpg';
 
 const queryClient = new QueryClient();
 
@@ -844,9 +844,9 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
         <section className="hero-section">
           <div className="hero-media">
             <div className="hero-visual">
-              <img src={campaignPreview} alt="HELORA campaign preview: a model wearing sculptural gold jewellery in warm light" />
+              <img src={campaignPreview} alt="HELORA campaign preview: reclining model with sculptural gold rings in warm amber light" fetchPriority="high" decoding="async" />
+              <p className="campaign-kicker">{copy.hero.eyebrow}</p>
               <div className="campaign-overlay">
-                <p className="campaign-kicker">{copy.hero.eyebrow}</p>
                 <h1 className="campaign-wordmark" aria-label="HELORA"><img className="brand-wordmark-image brand-wordmark-campaign" src="/brand/helora-wordmark-white.png" alt="" /></h1>
                 <a className="campaign-link" href="#pieces" data-testid="button-shop-new">
                   {locale === 'ms' ? 'Beli Koleksi' : 'Shop the Collection'} <span aria-hidden="true">↗</span>
@@ -865,7 +865,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
           <div className="section-heading">
             <div>
               <p className="eyebrow">{locale === 'ms' ? 'Pilihan HELORA / 01' : 'The HELORA edit / 01'}</p>
-              <h2>{locale === 'ms' ? <>Temui<br />Koleksi</> : <>Discover the<br />Collection</>}</h2>
+              <h2>{locale === 'ms' ? <>Mencipta, Mengukir<br />dan Memakai.</> : <>Creating, Crafting<br />and Wearing.</>}</h2>
             </div>
             <p className="section-aside">{locale === 'ms' ? <>Dipilih dengan teliti,<br />dibuat untuk diri sendiri.</> : <>Chosen with feeling,<br />made to become your own.</>}</p>
           </div>

@@ -79,7 +79,7 @@
 }
 
 .helora-app .hero-visual img.brand-wordmark-campaign {
-  width: clamp(170px, 31vw, 420px);
+  width: clamp(220px, 25vw, 360px);
   max-width: 100%;
   height: auto;
   object-fit: contain;
@@ -155,9 +155,15 @@
 .helora-app .campaign-overlay {
   position: absolute;
   z-index: 1;
-  left: 58%;
-  top: 50%;
-  transform: translateY(-37%);
+  left: 50%;
+  top: 52%;
+  width: max-content;
+  max-width: 82%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   color: var(--home-ivory);
 }
 
@@ -171,7 +177,14 @@
 }
 
 .helora-app .campaign-kicker {
-  margin: 0 0 13px 5px;
+  position: absolute;
+  z-index: 1;
+  top: 32px;
+  left: 50%;
+  width: min(80%, 460px);
+  transform: translateX(-50%);
+  color: var(--home-ivory);
+  text-align: center;
   opacity: .88;
 }
 
@@ -186,7 +199,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin: 26px 0 0 6px;
+  margin: 23px 0 0;
   padding-bottom: 6px;
   color: var(--home-ivory);
   border-bottom: 1px solid rgba(247, 244, 238, .78);
@@ -296,8 +309,8 @@
 
 .helora-app .section-heading h2 {
   color: var(--home-espresso);
-  font: 600 clamp(58px, 7.2vw, 104px)/.88 'Instrument Sans', sans-serif;
-  letter-spacing: -.075em;
+  font: 600 clamp(44px, 5.2vw, 76px)/.98 'Instrument Sans', sans-serif;
+  letter-spacing: -.055em;
 }
 
 .helora-app .section-aside {
@@ -566,19 +579,20 @@
   }
 
   .helora-app .hero-visual img {
-    object-position: 39% center;
+    object-position: 48% center;
   }
 
   .helora-app .campaign-overlay {
-    left: 51%;
-    right: 3%;
-    top: 31%;
-    transform: translateY(-30%);
+    left: 50%;
+    right: auto;
+    top: 52%;
+    transform: translate(-50%, -50%);
   }
 
   .helora-app .campaign-kicker {
-    max-width: 150px;
-    margin-left: 2px;
+    top: 24px;
+    max-width: 80%;
+    margin-left: 0;
     font-size: 8px;
   }
 
@@ -588,11 +602,11 @@
   }
 
   .helora-app .hero-visual img.brand-wordmark-campaign {
-    width: clamp(165px, 45vw, 220px);
+    width: clamp(200px, 60vw, 260px);
   }
 
   .helora-app .campaign-link {
-    margin: 19px 0 0 3px;
+    margin: 19px 0 0;
     font-size: 11px;
   }
 
@@ -640,8 +654,8 @@
   }
 
   .helora-app .section-heading h2 {
-    font-size: clamp(57px, 15vw, 79px);
-    line-height: .89;
+    font-size: clamp(30px, 8.5vw, 54px);
+    line-height: 1.02;
   }
 
   .helora-app .section-aside {
