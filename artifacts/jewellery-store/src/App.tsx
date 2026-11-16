@@ -3,7 +3,6 @@ import {
   ArrowRight,
   ArrowUp,
   ChevronLeft,
-  ChevronDown,
   CreditCard,
   Gem,
   Heart,
@@ -805,33 +804,19 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
           <Menu size={20} />
         </button>
         <nav className={`main-nav ${mobileNav ? 'mobile-open' : ''}`} aria-label="Main navigation">
+          <button type="button" onClick={() => { setActiveCategory('All pieces'); setQuery(''); scrollToPieces(); setMobileNav(false); }} data-testid="link-shop">{locale === 'ms' ? 'Kedai' : 'Shop'}</button>
           <button type="button" onClick={() => { setActiveCategory('Necklaces'); scrollToPieces(); setMobileNav(false); }} data-testid="link-necklaces">{copy.nav.necklaces}</button>
           <button type="button" onClick={() => { setActiveCategory('Earrings'); scrollToPieces(); setMobileNav(false); }} data-testid="link-earrings">{copy.nav.earrings}</button>
           <button type="button" onClick={() => { setActiveCategory('Rings'); scrollToPieces(); setMobileNav(false); }} data-testid="link-rings">{copy.nav.rings}</button>
           <button type="button" onClick={() => { setLocation('/stone-library'); setMobileNav(false); }} data-testid="link-loose-stones">{copy.nav.looseStones}</button>
-          <button type="button" onClick={() => { setActiveCategory('All pieces'); scrollToPieces(); setMobileNav(false); }} data-testid="link-all-pieces">{copy.nav.all}</button>
         </nav>
         <button className="wordmark" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} data-testid="link-home">
           <img className="brand-wordmark-image brand-wordmark-header" src="/brand/helora-wordmark.png" alt="HELORA" />
         </button>
         <div className="header-actions">
-          <IconButton label="Search" onClick={() => revealPanel(() => setSearchOpen(true))} testId="button-open-search"><Search size={18} strokeWidth={1.5} /></IconButton>
-          <IconButton label="Open wishlist" onClick={() => { setQuery(''); scrollToPieces(); }} testId="button-open-wishlist" active={favorites.length > 0} pulse={favoritePulse}><Heart size={18} strokeWidth={1.5} /><span className="wishlist-count">{favorites.length}</span></IconButton>
-          <label className="header-locale">
-            <span className="sr-only">Language</span>
-            <select
-              aria-label="Choose language"
-              value={locale}
-              onChange={(event) => setLocation(localizedPath(event.target.value as Locale, '/'))}
-              data-testid="select-language"
-            >
-              <option value="en">EN</option>
-              <option value="ms">MS</option>
-            </select>
-            <ChevronDown size={11} />
-          </label>
+          <button className={`header-text-link ${favoritePulse ? 'is-pulsing' : ''}`} type="button" onClick={() => { setQuery(''); scrollToPieces(); }} data-testid="button-open-wishlist" aria-label={`Wishlist, ${favorites.length} saved pieces`}>{locale === 'ms' ? 'Kegemaran' : 'Wishlist'}</button>
           <button className={`bag-button ${bagPulse ? 'is-pulsing' : ''}`} type="button" onClick={() => { setMiniCartOpen(false); revealPanel(() => setBagOpen(true)); }} data-testid="button-open-bag">
-            <ShoppingBag size={17} strokeWidth={1.5} /> <span>{copy.bag}</span> <span className="bag-count">{bagCount}</span>
+            {locale === 'ms' ? 'Beg' : 'Cart'} ({bagCount})
           </button>
         </div>
       </header>
@@ -1006,7 +991,9 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
       <footer className="site-footer">
         <div className="footer-brand"><img className="wordmark-small brand-wordmark-image brand-wordmark-footer" src="/brand/helora-wordmark-white.png" alt="HELORA" /><p>{copy.footer.tagline}</p></div>
         <div className="footer-links">
-          <div><p className="eyebrow">{copy.footer.explore}</p><button type="button" onClick={scrollToPieces} data-testid="footer-shop">{copy.nav.all}</button><button type="button" onClick={() => setActiveCategory('Rings')} data-testid="footer-rings">{copy.nav.rings}</button><button type="button" onClick={() => setActiveCategory('Necklaces')} data-testid="footer-necklaces">{copy.nav.necklaces}</button></div>
+          <div><p className="eyebrow">{copy.footer.explore}</p><button type="button" onClick={scrollToPieces} data-testid="footer-shop">{copy.nav.all}</button><button type="button" onClick={() => setActiveCategory('Rings')} data-testid="footer-rings">{copy.nav.rings}</button><button type="button" onClick={() => setActiveCategory('Necklaces')} data-testid="footer-necklaces">{copy.nav.necklaces}</button>
+            <label className="footer-locale"><span>{locale === 'ms' ? 'Bahasa' : 'Language'}</span><select aria-label="Choose language" value={locale} onChange={(event) => setLocation(localizedPath(event.target.value as Locale, '/'))} data-testid="select-language"><option value="en">English</option><option value="ms">Bahasa Melayu</option></select></label>
+          </div>
           <div><p className="eyebrow">{copy.footer.visit}</p><button type="button" onClick={() => revealPanel(() => setSearchOpen(true))} data-testid="footer-contact">{copy.footer.contact}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/shipping'))} data-testid="footer-shipping">{copy.footer.shipping}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/care-for-what-you-keep'))} data-testid="footer-care">{copy.footer.care}</button></div>
            <div><p className="eyebrow">{copy.footer.studio}</p><button type="button" onClick={() => revealPanel(() => setStoryOpen(true))} data-testid="footer-story">{copy.footer.ourStory}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal'))} data-testid="footer-journal">{copy.footer.journal}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/care-for-what-you-keep'))} data-testid="footer-care-guide">{copy.footer.care}</button></div>
           <div><p className="eyebrow">{copy.footer.legal}</p><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/terms'))} data-testid="footer-terms">{copy.footer.terms}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/privacy'))} data-testid="footer-privacy">{copy.footer.privacy}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/refunds-returns'))} data-testid="footer-returns">{copy.footer.returns}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/cookies'))} data-testid="footer-cookies">{copy.footer.cookies}</button></div>

@@ -3,7 +3,7 @@ name: Homepage visual direction
 description: User-specified homepage identity and scope of the editorial redesign.
 ---
 
-The homepage should feel like an independent fashion editorial that can be shopped, using HELORA branding, warm photography, and asymmetric composition. The user specified Instrument Sans for navigation/product information/editorial headlines, warm ivory, espresso, and pale stone surfaces. Their supplied custom HELORA wordmark supersedes the earlier Barlow Condensed text wordmark.
+The homepage should feel like an independent fashion editorial that can be shopped, using HELORA branding, warm photography, and asymmetric composition. Match typography size and weight visually to the supplied reference rather than preserving the earlier Instrument Sans treatment. Keep warm ivory, espresso, and pale stone surfaces. Their supplied custom HELORA wordmark supersedes the earlier Barlow Condensed text wordmark.
 
 **Why:** The user's new attached brief replaces the earlier Aesop-style direction for the homepage.
 
@@ -14,6 +14,12 @@ Place the homepage hero wordmark and shopping link in the center of the photogra
 **Why:** The user explicitly requested the centered reference position and replacement headline.
 
 **How to apply:** Keep desktop and mobile hero overlays centered while protecting the visible face and jewellery through photo cropping.
+
+The left homepage navigation begins with “Shop” before “Necklaces”; remove “All Pieces” from that navigation. Match the reference's text-only right-hand navigation.
+
+**Why:** The user explicitly requested this navigation order and reference styling.
+
+**How to apply:** Preserve category navigation and cart behavior while changing labels and presentation.
 
 The separate H monogram logo should appear only as the browser-tab icon, not in page content.
 

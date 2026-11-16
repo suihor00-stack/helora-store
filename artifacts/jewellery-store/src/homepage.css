@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap');
-
 /* Homepage-only editorial treatment. The campaign JPEG is a replaceable preview asset. */
 .helora-app {
   --home-ivory: #f7f4ee;
@@ -8,7 +6,7 @@
   --home-line: rgba(43, 27, 23, .2);
   background: var(--home-ivory);
   color: var(--home-espresso);
-  font-family: 'Instrument Sans', sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .helora-app .announcement-bar,
@@ -17,8 +15,8 @@
 }
 
 .helora-app .site-header {
-  height: 74px;
-  padding: 0 4.2vw;
+  height: 68px;
+  padding: 0 2.2vw;
   border: 0;
   background: var(--home-ivory);
   backdrop-filter: none;
@@ -30,16 +28,17 @@
 }
 
 .helora-app .main-nav {
-  gap: clamp(13px, 2.05vw, 32px);
+  gap: clamp(16px, 2.5vw, 38px);
 }
 
 .helora-app .main-nav button,
+.helora-app .header-text-link,
 .helora-app .bag-button,
 .helora-app .header-locale select {
   color: var(--home-espresso);
-  font: 500 11px/1 'Instrument Sans', sans-serif;
-  letter-spacing: .015em;
-  text-transform: uppercase;
+  font: 600 12px/1.2 Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .helora-app .main-nav button::after {
@@ -87,7 +86,41 @@
 
 .helora-app .header-actions {
   margin-left: auto;
-  gap: clamp(8px, 1.4vw, 20px);
+  gap: clamp(22px, 2.2vw, 34px);
+}
+
+.helora-app .header-text-link,
+.helora-app .header-actions .bag-button {
+  background: transparent;
+  border: 0;
+  padding: 8px 0;
+  min-height: 32px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.helora-app .header-text-link:hover,
+.helora-app .header-actions .bag-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.helora-app .footer-locale {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--home-ivory);
+  font: 12px/1.3 Arial, Helvetica, sans-serif;
+}
+
+.helora-app .footer-locale select {
+  max-width: 150px;
+  padding: 6px 4px;
+  border: 1px solid currentColor;
+  background: var(--home-espresso);
+  color: var(--home-ivory);
 }
 
 .helora-app .icon-button {
@@ -147,8 +180,8 @@
 
 .helora-app main > section h2,
 .helora-app .manifesto-section .large-serif {
-  font-family: 'Instrument Sans', sans-serif;
-  font-weight: 600;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
   font-style: normal;
 }
 
@@ -171,7 +204,7 @@
 .helora-app .aura-panel-index,
 .helora-app .aura-panel-foot {
   margin: 0;
-  font: 500 10px/1.4 'Instrument Sans', sans-serif;
+  font: 500 10px/1.4 Arial, Helvetica, sans-serif;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
@@ -203,7 +236,7 @@
   padding-bottom: 6px;
   color: var(--home-ivory);
   border-bottom: 1px solid rgba(247, 244, 238, .78);
-  font: 500 13px/1 'Instrument Sans', sans-serif;
+  font: 500 13px/1 Arial, Helvetica, sans-serif;
   text-decoration: none;
   transition: gap .22s ease, opacity .22s ease;
 }
@@ -219,7 +252,7 @@
   right: 4.2%;
   bottom: 27px;
   color: rgba(247, 244, 238, .84);
-  font: 10px 'Instrument Sans', sans-serif;
+  font: 10px Arial, Helvetica, sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -241,7 +274,7 @@
 
 .helora-app .hero-note {
   color: rgba(247, 244, 238, .76);
-  font: 10px 'Instrument Sans', sans-serif;
+  font: 10px Arial, Helvetica, sans-serif;
 }
 
 .helora-app .carousel-arrow {
@@ -282,8 +315,8 @@
 .helora-app .aura-panel p {
   margin: 22px 0;
   max-width: 390px;
-  font: 600 clamp(42px, 5.3vw, 76px)/.92 'Instrument Sans', sans-serif;
-  letter-spacing: -.07em;
+  font: 700 clamp(40px, 4.6vw, 66px)/.94 Arial, Helvetica, sans-serif;
+  letter-spacing: -.06em;
 }
 
 .helora-app .pieces-section {
@@ -302,14 +335,14 @@
 .helora-app .section-heading .eyebrow {
   margin: 0 0 22px;
   color: #79665d;
-  font: 500 10px 'Instrument Sans', sans-serif;
-  letter-spacing: .13em;
-  text-transform: uppercase;
+  font: 600 12px Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .helora-app .section-heading h2 {
   color: var(--home-espresso);
-  font: 600 clamp(44px, 5.2vw, 76px)/.98 'Instrument Sans', sans-serif;
+  font: 700 clamp(42px, 4.6vw, 66px)/.96 Arial, Helvetica, sans-serif;
   letter-spacing: -.055em;
 }
 
@@ -317,7 +350,7 @@
   align-self: flex-end;
   margin: 0 0 20px 35px;
   color: #76675f;
-  font: 400 14px/1.5 'Instrument Sans', sans-serif;
+  font: 500 13px/1.25 Arial, Helvetica, sans-serif;
   font-style: normal;
   text-align: left;
 }
@@ -337,7 +370,7 @@
 .helora-app .category-tabs button,
 .helora-app .filter-button {
   color: #76675f;
-  font: 500 11px 'Instrument Sans', sans-serif;
+  font: 500 11px Arial, Helvetica, sans-serif;
   letter-spacing: .015em;
   text-transform: none;
 }
@@ -393,26 +426,26 @@
 
 .helora-app .product-meta h3 {
   margin: 0 0 5px;
-  font: 600 16px/1.2 'Instrument Sans', sans-serif;
-  letter-spacing: -.025em;
+  font: 700 15px/1.15 Arial, Helvetica, sans-serif;
+  letter-spacing: -.02em;
 }
 
 .helora-app .product-meta p {
   color: #88776e;
-  font: 10px 'Instrument Sans', sans-serif;
+  font: 10px Arial, Helvetica, sans-serif;
   letter-spacing: .04em;
   text-transform: none;
 }
 
 .helora-app .product-price {
   color: var(--home-espresso);
-  font: 500 12px 'Instrument Sans', sans-serif;
+  font: 400 13px Arial, Helvetica, sans-serif;
 }
 
 .helora-app .add-link {
   color: var(--home-espresso);
   border-color: var(--home-line);
-  font: 500 10px 'Instrument Sans', sans-serif;
+  font: 500 10px Arial, Helvetica, sans-serif;
 }
 
 .helora-app .trust-bar {
@@ -543,7 +576,12 @@
 
   .helora-app .header-actions {
     width: auto;
-    gap: 8px;
+    gap: 14px;
+  }
+
+  .helora-app .header-text-link,
+  .helora-app .header-actions .bag-button {
+    font-size: 10px;
   }
 
   .helora-app .header-actions .icon-button:first-child,
