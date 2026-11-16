@@ -847,7 +847,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
               <img src={campaignPreview} alt="HELORA campaign preview: a model wearing sculptural gold jewellery in warm light" />
               <div className="campaign-overlay">
                 <p className="campaign-kicker">{copy.hero.eyebrow}</p>
-                <h1 className="campaign-wordmark" aria-label="HELORA"><img className="brand-wordmark-image brand-wordmark-campaign" src="/brand/helora-wordmark.png" alt="" /></h1>
+                <h1 className="campaign-wordmark" aria-label="HELORA"><img className="brand-wordmark-image brand-wordmark-campaign" src="/brand/helora-wordmark-white.png" alt="" /></h1>
                 <a className="campaign-link" href="#pieces" data-testid="button-shop-new">
                   {locale === 'ms' ? 'Beli Koleksi' : 'Shop the Collection'} <span aria-hidden="true">↗</span>
                 </a>
@@ -1004,7 +1004,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
       </main>
 
       <footer className="site-footer">
-        <div className="footer-brand"><img className="wordmark-small brand-wordmark-image brand-wordmark-footer" src="/brand/helora-wordmark.png" alt="HELORA" /><p>{copy.footer.tagline}</p></div>
+        <div className="footer-brand"><img className="wordmark-small brand-wordmark-image brand-wordmark-footer" src="/brand/helora-wordmark-white.png" alt="HELORA" /><p>{copy.footer.tagline}</p></div>
         <div className="footer-links">
           <div><p className="eyebrow">{copy.footer.explore}</p><button type="button" onClick={scrollToPieces} data-testid="footer-shop">{copy.nav.all}</button><button type="button" onClick={() => setActiveCategory('Rings')} data-testid="footer-rings">{copy.nav.rings}</button><button type="button" onClick={() => setActiveCategory('Necklaces')} data-testid="footer-necklaces">{copy.nav.necklaces}</button></div>
           <div><p className="eyebrow">{copy.footer.visit}</p><button type="button" onClick={() => revealPanel(() => setSearchOpen(true))} data-testid="footer-contact">{copy.footer.contact}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/legal/shipping'))} data-testid="footer-shipping">{copy.footer.shipping}</button><button type="button" onClick={() => setLocation(localizedPath(locale, '/journal/care-for-what-you-keep'))} data-testid="footer-care">{copy.footer.care}</button></div>
