@@ -37,7 +37,7 @@ import heroImage from '../attached_assets/generated_images/aurelia-hero.jpg';
 import necklaceImage from '../attached_assets/generated_images/aurelia-necklace.jpg';
 import hoopsImage from '../attached_assets/generated_images/aurelia-hoops.jpg';
 import { fetchProducts } from '@/lib/store-data';
-import campaignPreview from '@assets/generated_images/helora-reclining-campaign-hd.jpg';
+import { CampaignPicture } from '@/components/campaign-picture';
 
 const queryClient = new QueryClient();
 
@@ -829,7 +829,7 @@ function AppStorefront({ locale = 'en' }: { locale?: Locale }) {
         <section className="hero-section">
           <div className="hero-media">
             <div className="hero-visual">
-              <img src={campaignPreview} alt="HELORA campaign preview: reclining model with sculptural gold rings in warm amber light" fetchPriority="high" decoding="async" />
+              <CampaignPicture />
               <p className="campaign-kicker">{copy.hero.eyebrow}</p>
               <div className="campaign-overlay">
                 <h1 className="campaign-wordmark" aria-label="HELORA"><img className="brand-wordmark-image brand-wordmark-campaign" src="/brand/helora-wordmark-white.png" alt="" /></h1>
