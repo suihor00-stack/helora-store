@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, X } from 'lucide-react';
-import { BASE, Frame, Notice, items, money, photo } from './_shared';
+import { ArrowRight, Heart, ShoppingCart, UserRound, X } from 'lucide-react';
+import { BASE, Footer, getDemoBag, items, money, photo } from './_shared';
 import './_group.css';
+import './Home.css';
 
 export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
   const [modal,setModal]=useState(loginPreview);
@@ -24,15 +25,26 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
     document.addEventListener('keydown',onKeyDown);
     return ()=>document.removeEventListener('keydown',onKeyDown);
   },[modal]);
-  return <div className="hg">
-    <Frame count={2}>
+  const count=getDemoBag().reduce((sum,line)=>sum+line.qty,0);
+  return <div className="hg hg-home">
+      <header className="hg-header hg-home-header">
+        <nav className="hg-nav hg-home-nav" aria-label="Main navigation">
+          <a href={`${BASE}Home#pieces`}>Shop</a><a href={`${BASE}Home#necklaces`}>Necklaces</a><a href={`${BASE}Home#earrings`}>Earrings</a><a href={`${BASE}Home#rings`}>Rings</a><a href="/stone-library">Stone library</a>
+        </nav>
+        <a className="hg-home-brand" href={`${BASE}Home`} aria-label="HELORA home"><img className="hg-logo" src={photo('helora-wordmark.png')} alt="HELORA"/></a>
+        <div className="hg-actions hg-home-actions">
+          <a className="hg-home-heart" href="/wishlist" aria-label="Wishlist"><Heart size={19} strokeWidth={1.6}/></a>
+          <a className="hg-home-action-icon" href={`${BASE}Login`} aria-label="Account" title="Account"><UserRound size={19} strokeWidth={1.6} aria-hidden="true" /></a>
+          <a className="hg-home-action-icon" href={`${BASE}Bag`} aria-label={`Cart, ${count} items`} title="Cart"><ShoppingCart size={19} strokeWidth={1.6} aria-hidden="true" /><span className="hg-home-cart-count">{count}</span></a>
+        </div>
+      </header>
       <main className="hg-page">
         <section className="hg-hero">
           <img src={photo('helora-campaign-current.jpg')} alt="A HELORA campaign portrait in warm amber light wearing sculptural jewellery"/>
-          <div className="hg-hero-copy"><img src={photo('helora-wordmark-white.png')} alt="HELORA"/><p>Designed and made in Malaysia</p><a className="hg-btn" href={`${BASE}Home#pieces`}>SHOP THE COLLECTION <ArrowRight size={15}/></a></div>
+          <div className="hg-hero-copy"><img src={photo('helora-wordmark-white.png')} alt="HELORA"/><p>Designed and made in Malaysia</p><a className="hg-btn hg-home-cta" href={`${BASE}Home#pieces`}>Shop the collection <ArrowRight size={15}/></a></div>
         </section>
         <section id="story" className="hg-storyband">
-          <div className="hg-story-copy"><div><p className="hg-eyebrow">The HELORA atelier · Malaysia</p><h2>Creating, Crafting and Wearing.</h2><p>Good jewellery begins with a feeling. Our pieces are shaped slowly by hand, then made to become part of your everyday.</p></div><span className="hg-eyebrow">Made with care, made to be yours</span></div>
+          <div className="hg-story-copy"><div><p className="hg-eyebrow">The HELORA atelier · Malaysia</p><h2>Wear Your Aura.</h2><p>Good jewellery begins with a feeling. Our pieces are shaped slowly by hand, then made to become part of your everyday.</p></div><span className="hg-eyebrow">Made with care, made to be yours</span></div>
           <div className="hg-photo-rail" aria-hidden="true">{[0,1,2,3].map(i=><img key={i} style={{objectPosition:`center ${34+i*10}%`}} src={photo('helora-wearing-editorial.jpg')} alt=""/>)}</div>
           <img className="hg-story-mainimg" src={photo('helora-wearing-editorial.jpg')} alt="An adult model wearing layered gold jewellery, her hands softly covering part of her face in warm light."/>
         </section>
@@ -41,7 +53,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
           <div className="hg-bestgrid">{items.map(item=><article className="hg-bestcard" key={item.id} id={item.category.toLowerCase()}><img src={photo(item.image)} alt={item.name}/><h3>{item.name}</h3><p>{money(item.price)} · {item.category}</p><button type="button" onClick={()=>location.href=`${BASE}Bag`}>DISCOVER PIECE ↗</button></article>)}</div>
         </section>
       </main>
-    </Frame>
+      <Footer/>
     {modal&&<div className="hg-overlay" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setModal(false)}}>
       <section className="hg-modal" role="dialog" aria-modal="true" aria-labelledby="login-title" aria-describedby="login-preview-note"><button ref={closeRef} className="hg-modal-close" onClick={()=>setModal(false)} type="button" aria-label="Close login preview"><X size={21}/></button>
         <p className="hg-eyebrow" style={{textAlign:'center'}}>A little more HELORA</p><h2 id="login-title">{mode==='login'?'Login':mode==='create'?'Create account':'Reset password'}</h2>

@@ -1,0 +1,57 @@
+.hg-home .hg-home-header {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+}
+.hg-home .hg-home-nav { width: auto; }
+.hg-home-brand { justify-self: center; }
+.hg-home .hg-home-actions { width: auto; justify-self: end; gap: clamp(15px,2vw,28px); }
+.hg-home .hg-home-actions .hg-home-heart { display:inline-flex; align-items:center; justify-content:center; min-width:24px; }
+.hg-home .hg-home-actions .hg-home-heart:hover { color:var(--leaf); }
+.hg-home .hg-home-actions .hg-home-action-icon { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-width:24px; min-height:36px; }
+.hg-home .hg-home-actions .hg-home-action-icon:hover { color:var(--leaf); text-decoration:none; }
+.hg-home-cart-count { font-size:11px; font-variant-numeric:tabular-nums; }
+.hg-home .hg-hero-copy .hg-home-cta {
+  min-height:0;
+  margin-top:23px;
+  padding:0 0 6px;
+  border:0;
+  border-bottom:1px solid rgba(247,244,238,.78);
+  background:transparent;
+  color:var(--paper);
+  font-size:13px;
+  font-weight:500;
+  text-transform:none;
+}
+.hg-home .hg-hero-copy .hg-home-cta:hover {
+  gap:16px;
+  background:transparent;
+  color:var(--paper);
+  transform:none;
+}
+.hg-home .hg-storyband {
+  grid-template-columns:minmax(300px,.88fr) minmax(150px,.42fr) minmax(0,1.42fr);
+  min-height:560px;
+}
+.hg-home .hg-photo-rail { gap:6px; }
+.hg-home .hg-photo-rail img { min-height:0; }
+.hg-home .hg-story-mainimg { min-height:560px; }
+@media (max-width:760px) {
+  .hg-home .hg-home-header { display:flex; flex-wrap:wrap; row-gap:5px; padding:7px 16px; }
+  .hg-home .hg-home-nav { order:3; width:100%; gap:18px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+  .hg-home .hg-home-nav::-webkit-scrollbar { display:none; }
+  .hg-home-brand { position:absolute; top:7px; left:50%; transform:translateX(-50%); }
+  .hg-home .hg-home-actions { margin-left:auto; gap:12px; }
+  .hg-home .hg-home-actions a { font-size:10px; }
+  .hg-home .hg-home-actions .hg-home-heart { min-width:18px; }
+  .hg-home .hg-storyband { grid-template-columns:minmax(0,1fr) 84px; }
+  .hg-home .hg-photo-rail { grid-column:2; grid-row:1/3; }
+  .hg-home .hg-story-mainimg { grid-column:1; grid-row:2; min-height:0; }
+}
+@media(max-width:390px) {
+  .hg-home .hg-home-header { padding:7px 12px; }
+  .hg-home .hg-home-actions { gap:9px; }
+  .hg-home .hg-home-actions a { font-size:9px; }
+  .hg-home .hg-home-actions .hg-home-heart svg { width:17px; height:17px; }
+  .hg-home .hg-storyband { grid-template-columns:minmax(0,1fr) 76px; }
+}
