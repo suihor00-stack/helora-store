@@ -3,7 +3,7 @@ name: Homepage visual direction
 description: User-specified homepage identity and scope of the editorial redesign.
 ---
 
-The homepage should feel like an independent fashion editorial that can be shopped, using HELORA branding, warm photography, and asymmetric composition. Match typography size and weight visually to the supplied reference rather than preserving the earlier Instrument Sans treatment. Keep warm ivory, espresso, and pale stone surfaces. Their supplied custom HELORA wordmark supersedes the earlier Barlow Condensed text wordmark.
+The homepage should feel like an independent fashion editorial that can be shopped, using HELORA branding, warm photography, and asymmetric composition. Match typography size and weight visually to the supplied reference rather than preserving the earlier Instrument Sans treatment. Forest green must remain a visible unifying brand color alongside warm ivory and pale stone, rather than letting espresso brown dominate. Their supplied custom HELORA wordmark supersedes the earlier Barlow Condensed text wordmark.
 
 **Why:** The user's new attached brief replaces the earlier Aesop-style direction for the homepage.
 
@@ -26,3 +26,9 @@ The separate H monogram logo should appear only as the browser-tab icon, not in 
 **Why:** The user supplied their wordmark and logo and explicitly restricted the logo to the browser tab.
 
 **How to apply:** Use the custom wordmark for on-page brand marks; reserve the monogram for the favicon.
+
+The second homepage section should follow the user's supplied reference concept: a statement text area, a narrow vertical strip of photo stills and a large jewellery-wearing photograph, followed by staggered horizontal product presentation.
+
+**Why:** The user explicitly requested this layout and said the loss of forest green made the overall site feel inconsistent.
+
+**How to apply:** Carry forest green through this section and supporting shopping-page designs. Treat the supplied shopping bag, login, delivery, payment and orders screenshots as layout references, not as permission to copy their brand or to activate real transactions.
