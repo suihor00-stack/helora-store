@@ -42,3 +42,17 @@ mtime_ms = 1788702122339
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/d88e0050-9fdf-4a5f-965e-c66c4d6fb062/592b3dc3-f84a-4dc1-9792-2e1af58d099e"
 storage_version_token = "1788702153990534"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "GIsMoTi_YRAEadlL_-89h"
+uri = "file://generated-artifacts/helora-targeted-edits-review.html"
+type = "html"
+title = "HELORA 完整改动审核清单"
+description = "列出全部11个改动文件、文案原文与替换后内容、商品价格配置及完整逐文件差异。"
+logical_id = "b8430b0d-6259-44ae-8e5b-2f9ef30464b9"
+content_hash = "sha256:6b9f9ebf2852ac5ba01288e22f76fb665d52e875aac9d9880b7555e7dedeb665"
+size = 78167
+mtime_ms = 1795691802928
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/b8430b0d-6259-44ae-8e5b-2f9ef30464b9/b7fd42d8-80f1-458a-ba84-10acbd1e7cea"
+storage_version_token = "1795691831863214"
+content_type = "text/html"

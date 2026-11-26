@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { BASE, Frame, Notice, items, money, photo } from './_shared';
 
-const records: {id:string;date:string;status:string;total:number;lines:[string,number][];delivery:string;payment:string}[]=[
-  {id:'H-2408',date:'18 Aug 2025',status:'Delivered',total:495,lines:[['solace',1],['arc',1]],delivery:'Kuala Lumpur · Sample address omitted',payment:'Sample method · not charged'},
-  {id:'H-2416',date:'02 Sep 2025',status:'In transit',total:340,lines:[['rill',1]],delivery:'Selangor · Sample address omitted',payment:'Sample method · not charged'},
+const sampleRecords: {id:string;date:string;status:string;lines:[string,number][];delivery:string;payment:string}[]=[
+  {id:'H-2408',date:'18 Aug 2025',status:'Delivered',lines:[['solace',1],['arc',1]],delivery:'Kuala Lumpur · Sample address omitted',payment:'Sample method · not charged'},
+  {id:'H-2416',date:'02 Sep 2025',status:'In transit',lines:[['rill',1]],delivery:'Selangor · Sample address omitted',payment:'Sample method · not charged'},
 ];
+const records = sampleRecords.map(record => ({...record, total:record.lines.reduce((sum,[id,qty])=>sum+items.find(item=>item.id===id)!.price*qty,0)}));
 export default function Orders() {
   const [filter,setFilter]=useState('All orders');
   const [expanded,setExpanded]=useState<string|null>('H-2408');

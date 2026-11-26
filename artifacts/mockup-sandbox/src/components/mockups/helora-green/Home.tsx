@@ -29,7 +29,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
   return <div className="hg hg-home">
       <header className="hg-header hg-home-header">
         <nav className="hg-nav hg-home-nav" aria-label="Main navigation">
-          <a href={`${BASE}Home#pieces`}>Shop</a><a href={`${BASE}Home#necklaces`}>Necklaces</a><a href={`${BASE}Home#earrings`}>Earrings</a><a href={`${BASE}Home#rings`}>Rings</a><a href="/stone-library">Stone library</a>
+          <a href={`${BASE}Home#pieces`}>Shop</a><a href={`${BASE}Home#necklaces`}>Necklaces</a><a href={`${BASE}Home#earrings`}>Earrings</a><a href={`${BASE}Home#rings`}>Rings</a>
         </nav>
         <a className="hg-home-brand" href={`${BASE}Home`} aria-label="HELORA home"><img className="hg-logo" src={photo('helora-wordmark.png')} alt="HELORA"/></a>
         <div className="hg-actions hg-home-actions">
@@ -41,16 +41,19 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
       <main className="hg-page">
         <section className="hg-hero">
           <img src={photo('helora-campaign-current.jpg')} alt="A HELORA campaign portrait in warm amber light wearing sculptural jewellery"/>
-          <div className="hg-hero-copy"><img src={photo('helora-wordmark-white.png')} alt="HELORA"/><p>Designed and made in Malaysia</p><a className="hg-btn hg-home-cta" href={`${BASE}Home#pieces`}>Shop the collection <ArrowRight size={15}/></a></div>
+          <div className="hg-hero-copy"><img src={photo('helora-wordmark-white.png')} alt="HELORA"/><p>WEAR YOUR AURA.</p><a className="hg-btn hg-home-cta" href={`${BASE}Home#pieces`}>Shop the collection <ArrowRight size={15}/></a></div>
         </section>
         <section id="story" className="hg-storyband">
-          <div className="hg-story-copy"><div><p className="hg-eyebrow">The HELORA atelier · Malaysia</p><h2>Wear Your Aura.</h2><p>Good jewellery begins with a feeling. Our pieces are shaped slowly by hand, then made to become part of your everyday.</p></div><span className="hg-eyebrow">Made with care, made to be yours</span></div>
+          <div className="hg-story-copy"><div><p className="hg-eyebrow">HELORA · Based in Malaysia</p><h2>Wear Your Aura.</h2><p>Good jewellery begins with a feeling. Our pieces are chosen and finished with care, then made to become part of your everyday.</p></div><span className="hg-eyebrow">Made with care, made to be yours</span></div>
           <div className="hg-photo-rail" aria-hidden="true">{[0,1,2,3].map(i=><img key={i} style={{objectPosition:`center ${34+i*10}%`}} src={photo('helora-wearing-editorial.jpg')} alt=""/>)}</div>
           <img className="hg-story-mainimg" src={photo('helora-wearing-editorial.jpg')} alt="An adult model wearing layered gold jewellery, her hands softly covering part of her face in warm light."/>
         </section>
-        <section id="pieces" className="hg-bestsellers">
-          <div className="hg-best-head"><div><p className="hg-eyebrow">The pieces we return to</p><h2>Bestsellers</h2></div><p>Small expressions of self, made by hand and meant to be worn often. Find the one that feels like you.</p></div>
-          <div className="hg-bestgrid">{items.map(item=><article className="hg-bestcard" key={item.id} id={item.category.toLowerCase()}><img src={photo(item.image)} alt={item.name}/><h3>{item.name}</h3><p>{money(item.price)} · {item.category}</p><button type="button" onClick={()=>location.href=`${BASE}Bag`}>DISCOVER PIECE ↗</button></article>)}</div>
+        <section id="pieces" className="hg-start">
+          <div className="hg-best-head"><div><p className="hg-eyebrow">THE PIECES WE RETURN TO</p><h2>Start here.</h2></div><p>Small expressions of self, meant to be worn often. Find the one that feels like you.</p></div>
+          <div className="hg-bestgrid">{items.map(item=><article className="hg-bestcard" key={item.id} id={item.category.toLowerCase()}>
+            {/* REPLACE with HELORA's own 925 silver product photography before launch. */}
+            <template dangerouslySetInnerHTML={{__html: "<!-- REPLACE with HELORA's own 925 silver product photography before launch. -->"}} />
+            <img src={photo(item.image)} alt={item.name}/><h3>{item.name}</h3><p>{money(item.price)} / S${item.priceSG} · {item.category}</p><p className={`hg-collection hg-collection-${item.collection}`}><i aria-hidden="true"/>{item.collection==='essentials'?'Essentials':'Signature'}</p><p>{item.material}</p><button type="button" onClick={()=>location.href=`${BASE}Bag`}>DISCOVER PIECE ↗</button></article>)}</div>
         </section>
       </main>
       <Footer/>

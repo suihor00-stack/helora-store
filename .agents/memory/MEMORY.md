@@ -2,3 +2,4 @@
 - [Same-page navigation](same-page-navigation.md) — use native anchors for static section CTAs; reserve scripted scrolling for actions that also change state.
 - [Homepage visual direction](homepage-direction.md) — homepage follows the user's warm fashion-editorial reference, not the earlier Aesop direction.
 - [Native image resolution](native-image-resolution.md) — generation quality labels do not guarantee pixel dimensions; verify native output before using it as a large banner.
+- [Brand-copy accuracy](brand-copy-accuracy.md) — no Malaysian-origin or manual-manufacture claims; HELORA design claims are restricted to Signature products.

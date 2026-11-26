@@ -487,8 +487,8 @@
 }
 
 .helora-app .site-footer {
-  background: var(--home-espresso);
-  color: var(--home-ivory);
+  background: #213A32;
+  color: #F4F1EA;
 }
 
 .helora-app .footer-links button,
@@ -496,8 +496,21 @@
 .helora-app .footer-copyright,
 .helora-app .footer-social a,
 .helora-app .footer-social span {
-  color: var(--home-ivory);
+  color: #F4F1EA;
 }
+
+.helora-app .site-footer .footer-brand p,
+.helora-app .site-footer .footer-end,
+.helora-app .site-footer .payment-icon,
+.helora-app .site-footer .footer-locale,
+.helora-app .site-footer .footer-locale select,
+.helora-app .site-footer .footer-locale option { color:#F4F1EA; }
+.helora-app .site-footer .footer-locale option { background:#213A32; }
+.helora-app .site-footer .footer-locale select { background:#213A32; }
+.helora-app .product-collection { display:flex; align-items:center; gap:5px; font-size:10px; }
+.helora-app .product-collection i { width:5px; height:5px; border-radius:50%; background:#213A32; flex:none; }
+.helora-app .collection-signature i { background:#5A1F2A; }
+.helora-app .product-price small { display:block; font-size:10px; font-weight:400; margin-top:4px; }
 
 .helora-app .wordmark-small {
   width: clamp(135px, 15vw, 190px);
