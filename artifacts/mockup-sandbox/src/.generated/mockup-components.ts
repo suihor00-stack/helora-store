@@ -9,5 +9,6 @@ export const modules: ModuleMap = {
   "./components/mockups/helora-green/Login.tsx": () => import("../components/mockups/helora-green/Login.tsx"),
   "./components/mockups/helora-green/Orders.tsx": () => import("../components/mockups/helora-green/Orders.tsx"),
   "./components/mockups/helora-green/Payment.tsx": () => import("../components/mockups/helora-green/Payment.tsx"),
-  "./components/mockups/helora-green/PaymentPreview.tsx": () => import("../components/mockups/helora-green/PaymentPreview.tsx")
+  "./components/mockups/helora-green/PaymentPreview.tsx": () => import("../components/mockups/helora-green/PaymentPreview.tsx"),
+  "./components/mockups/helora-green/Product.tsx": () => import("../components/mockups/helora-green/Product.tsx")
 };

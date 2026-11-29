@@ -84,3 +84,17 @@ mtime_ms = 1795962868914
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/f08c4989-dacc-4349-9405-6c5437c1e7d9/3c55a76c-8354-41a1-b13a-27a3f4314d51"
 storage_version_token = "1795962886730443"
 content_type = "text/html"
+
+[[outputs]]
+id = "1Iittiv27in5xt457hi_V"
+uri = "file://generated-artifacts/helora-type-and-product-review.html"
+type = "html"
+title = "HELORA 字体与商品卡片修改清单"
+description = "全部修改文件、样式参数与完整差异，附验证结果和预览范围说明。"
+logical_id = "f6c79d47-02d4-4245-b7dd-3e768cc99045"
+content_hash = "sha256:e00777d8b1d2464200e0667946642c5a54913e1ee274f548adc1cc624893ea1c"
+size = 29892
+mtime_ms = 1795964798970
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/f6c79d47-02d4-4245-b7dd-3e768cc99045/b831e383-6b15-4cb2-882f-2349d3626e46"
+storage_version_token = "1795964816768195"
+content_type = "text/html"

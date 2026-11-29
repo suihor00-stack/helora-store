@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Heart, ShoppingCart, UserRound, X } from 'lucide-react';
-import { BASE, Footer, getDemoBag, items, money, photo } from './_shared';
+import { BASE, Footer, getDemoBag, items, photo } from './_shared';
+import { getMarket, marketPrice } from './_market';
 import './_group.css';
 import './Home.css';
 
@@ -27,6 +28,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
     return ()=>document.removeEventListener('keydown',onKeyDown);
   },[modal]);
   const count=getDemoBag().reduce((sum,line)=>sum+line.qty,0);
+  const market=getMarket();
   return <div className="hg hg-home">
       <header className="hg-header hg-home-header">
         <nav className="hg-nav hg-home-nav" aria-label="Main navigation">
@@ -50,17 +52,19 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
           <img className="hg-story-mainimg" src={photo('helora-wearing-editorial.jpg')} alt="An adult model wearing layered gold jewellery, her hands softly covering part of her face in warm light."/>
         </section>
         <section id="pieces" className="hg-start">
-          <div className="hg-best-head"><div><p className="hg-eyebrow">THE PIECES WE RETURN TO</p><h2>The ones you reach for.</h2></div><p>Small expressions of self, meant to be worn often. Find the one that feels like you.</p></div>
-          <div className="hg-bestgrid">{items.map(item=><article className="hg-bestcard" key={item.id} id={item.category.toLowerCase()}>
+          <div className="hg-pieces-container">
+          <div className="hg-best-head"><p className="hg-eyebrow">THE PIECES WE RETURN TO</p><h2>The ones you reach for.</h2><p className="hg-pieces-description">Small expressions of self, meant to be worn often. Find the one that feels like you.</p></div>
+          <div className="hg-bestgrid">{items.map(item=><a className={`hg-bestcard hg-bestcard-${item.collection}`} href={`${BASE}Product?piece=${encodeURIComponent(item.id)}&market=${market}`} key={item.id} id={item.category.toLowerCase()}>
             {/* REPLACE with HELORA's own 925 silver product photography before launch. */}
             <template dangerouslySetInnerHTML={{__html: "<!-- REPLACE with HELORA's own 925 silver product photography before launch. -->"}} />
-            <img src={photo(item.image)} alt={item.name}/><h3>{item.name}</h3><p>{money(item.price)} / S${item.priceSG} · {item.category}</p><p className={`hg-collection hg-collection-${item.collection}`}><i aria-hidden="true"/>{item.collection==='essentials'?'Essentials':'Signature'}{item.collection==='signature'&&<span className="hg-original-tag">· HELORA Original</span>}</p><p>{item.material}</p><button type="button" onClick={()=>location.href=`${BASE}Bag`}>DISCOVER PIECE ↗</button></article>)}</div>
-          <a className="hg-view-all" href="/en#pieces">View all pieces</a>
+            <div className="hg-product-image"><img src={photo(item.image)} alt={item.name}/></div><h3>{item.name}</h3><p className="hg-product-price">{marketPrice(item,market)}</p><p className={`hg-collection hg-collection-${item.collection}`}><i aria-hidden="true"/>{item.collection==='essentials'?'Essentials':'Signature'}{item.collection==='signature'&&<span className="hg-original-tag">· HELORA Original</span>}</p></a>)}</div>
+          <div className="hg-view-all-wrap"><a className="hg-view-all" href="/en#pieces">View all pieces →</a></div>
+          </div>
         </section>
         <section className="hg-meaning" aria-labelledby="hg-meaning-title">
           <div className="hg-meaning-label"><span>THE MEANING</span><span>02</span></div>
           <div className="hg-meaning-grid">
-            <h2 id="hg-meaning-title"><span>HALO +</span><span>AURA</span><span>= <em>HELORA</em></span></h2>
+            <h2 id="hg-meaning-title"><span className="hg-halo-line"><em>halo</em> <small>+</small></span><span><em>aura</em></span><span className="hg-helora-line"><small>=</small> <strong>HELORA</strong></span></h2>
             <div className="hg-meaning-copy">
               <h3>What makes you, you?</h3>
               <p>The way you dress. The way you carry yourself. The little details you choose — even when no one else notices.</p>

@@ -27,20 +27,26 @@ The separate H monogram logo should appear only as the browser-tab icon, not in 
 
 **How to apply:** Use the custom wordmark for on-page brand marks; reserve the monogram for the favicon.
 
-The second homepage section should follow the user's supplied reference concept: a statement text area, a narrow vertical strip of photo stills and a large jewellery-wearing photograph, followed by staggered horizontal product presentation.
+The second homepage section should follow the user's supplied reference concept: a statement text area, a narrow vertical strip of photo stills and a large jewellery-wearing photograph.
 
 **Why:** The user explicitly requested this layout and said the loss of forest green made the overall site feel inconsistent.
 
 **How to apply:** Carry forest green through this section and supporting shopping-page designs. Treat the supplied shopping bag, login, delivery, payment and orders screenshots as layout references, not as permission to copy their brand or to activate real transactions.
 
-The homepage's required sequence is dark-photo hero → emerald “Wear Your Aura.” editorial → ivory products → deep brownish burgundy “Halo + Aura” meaning section → stone newsletter → emerald footer. The ivory products separate emerald and burgundy; remove the earlier ivory transition strip rather than keeping it elsewhere. Keep the “A note from HELORA / Be more of yourself” homepage section removed. The product introduction is the large emerald serif “The ones you reach for.” with eyebrow “THE PIECES WE RETURN TO” and an outlined “View all pieces” button below the staggered three-product layout.
+The homepage's required sequence is dark-photo hero → emerald “Wear Your Aura.” editorial → ivory products → deep brownish burgundy “Halo + Aura” meaning section → stone newsletter → emerald footer. The ivory products separate emerald and burgundy; remove the earlier ivory transition strip rather than keeping it elsewhere. Keep the “A note from HELORA / Be more of yourself” homepage section removed. The product introduction is the large emerald serif “The ones you reach for.” with eyebrow “THE PIECES WE RETURN TO” and left-aligned description underneath. Products must be three equal aligned columns on desktop/tablet, not staggered; phones use one horizontal swipe row. Use a centered underlined “View all pieces →” text link, not an outlined button. Only show the active MY or SG market price, never both.
 
 **Why:** The user explicitly specified this final order, copy and color separation in their targeted homepage brief.
 
-**How to apply:** Preserve the hero, header and existing product grid while making these changes. Use burgundy #5A1F2A, hover #7A2E3B, emerald #213A32, ivory #F4F1EA, stone #E4E0D6, gold #B79A63, taupe #8A7A72 and ink #2B1D1A. Do not use burgundy in the newsletter or footer. The burgundy section must meet WCAG AA contrast on mobile.
+**How to apply:** Preserve the hero, header and footer content and layouts. Use burgundy #5A1F2A, hover #7A2E3B, emerald #213A32, ivory #F4F1EA, stone #E4E0D6, gold #B79A63, taupe #8A7A72 and ink #2B1D1A. Do not use burgundy in the newsletter or footer. The burgundy section must meet WCAG AA contrast on mobile.
+
+Use Cormorant Garamond for section headings and product names, and Inter for UI/body. Headings are light 300/400; product names 500, never bold. The meaning title uses lowercase italic “halo” and “aura”, with upright uppercase “HELORA”.
+
+**Why:** The user explicitly replaced the earlier heavy heading typography and staggered cards in their latest targeted brief.
+
+**How to apply:** Apply these fonts throughout the selected homepage preview without changing protected sections' content or layout. Product cards show only photo, name, one market price and collection tag; material belongs on the detail page.
 
 Keep antique-gold small labels over flat burgundy, rather than over the optional gold halo.
 
 **Why:** This exact gold/burgundy pairing has only 4.70:1 contrast; a gold-tinted background behind the small labels can push it below WCAG AA.
 
-**How to apply:** Omit the optional halo, or isolate it behind decorative typography without affecting the labels' background.
+**How to apply:** Isolate the requested soft halo behind the large “halo” typography without affecting the labels' or right column's background. Keep it static on phones and with reduced-motion.
