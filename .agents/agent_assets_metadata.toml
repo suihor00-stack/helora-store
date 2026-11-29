@@ -70,3 +70,17 @@ mtime_ms = 1795954499364
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/70dadea2-f030-45af-ba32-502c00f13028/b73846c5-c97d-40e0-9147-96633e81943b"
 storage_version_token = "1795954525485857"
 content_type = "text/html"
+
+[[outputs]]
+id = "MXTks8X3xAf0q9X2OG2ox"
+uri = "file://generated-artifacts/helora-products-order-review.html"
+type = "html"
+title = "HELORA 商品区顺序与文字改动清单"
+description = "全部3个改动文件、每项新增与移除字符串、完整差异与桌面／手机检查结果。"
+logical_id = "f08c4989-dacc-4349-9405-6c5437c1e7d9"
+content_hash = "sha256:2acd4011395797fac244f0a47bd391caa21bd1764edb86d29e0a88c72d3272fc"
+size = 11074
+mtime_ms = 1795962868914
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/f08c4989-dacc-4349-9405-6c5437c1e7d9/3c55a76c-8354-41a1-b13a-27a3f4314d51"
+storage_version_token = "1795962886730443"
+content_type = "text/html"

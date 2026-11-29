@@ -56,17 +56,30 @@
 .hg-home .hg-bestcard button:hover { color:var(--burgundy); }
 .hg-home .hg-bestcard button:hover { border-bottom-color:var(--burgundy); }
 .hg-home .hg-start { background:var(--ivory); }
+.hg-home .hg-best-head h2 {
+  color:var(--emerald);
+  font-family:var(--display-serif);
+  font-weight:400;
+  letter-spacing:-.04em;
+}
+.hg-home .hg-view-all {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  margin-top:40px;
+  padding:12px 28px;
+  border:1px solid var(--emerald);
+  background:transparent;
+  color:var(--emerald);
+  font-size:12px;
+  text-decoration:none;
+}
+.hg-home .hg-view-all:hover { border-color:var(--burgundy); color:var(--burgundy); }
 .hg-home .hg-collection { flex-wrap:wrap; }
 .hg-home .hg-collection i { background:var(--emerald); }
 .hg-home .hg-collection-signature i { background:var(--burgundy); }
 .hg-home .hg-original-tag { color:var(--burgundy); font-size:9px; font-weight:700; }
-.hg-home .hg-transition {
-  padding:clamp(40px,5.6vw,72px) 24px;
-  background:var(--ivory);
-  color:var(--taupe);
-  text-align:center;
-}
-.hg-home .hg-transition p { margin:0; font:400 clamp(24px,1.9vw,26px)/1.5 var(--display-serif); }
 .hg-home .hg-meaning {
   padding:52px clamp(24px,4.7vw,72px) 80px;
   background:var(--burgundy);

@@ -49,8 +49,13 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
           <div className="hg-photo-rail" aria-hidden="true">{[0,1,2,3].map(i=><img key={i} style={{objectPosition:`center ${34+i*10}%`}} src={photo('helora-wearing-editorial.jpg')} alt=""/>)}</div>
           <img className="hg-story-mainimg" src={photo('helora-wearing-editorial.jpg')} alt="An adult model wearing layered gold jewellery, her hands softly covering part of her face in warm light."/>
         </section>
-        <section className="hg-transition" aria-label="A thought from HELORA">
-          <p>Chosen with feeling, made to become your own.</p>
+        <section id="pieces" className="hg-start">
+          <div className="hg-best-head"><div><p className="hg-eyebrow">THE PIECES WE RETURN TO</p><h2>The ones you reach for.</h2></div><p>Small expressions of self, meant to be worn often. Find the one that feels like you.</p></div>
+          <div className="hg-bestgrid">{items.map(item=><article className="hg-bestcard" key={item.id} id={item.category.toLowerCase()}>
+            {/* REPLACE with HELORA's own 925 silver product photography before launch. */}
+            <template dangerouslySetInnerHTML={{__html: "<!-- REPLACE with HELORA's own 925 silver product photography before launch. -->"}} />
+            <img src={photo(item.image)} alt={item.name}/><h3>{item.name}</h3><p>{money(item.price)} / S${item.priceSG} · {item.category}</p><p className={`hg-collection hg-collection-${item.collection}`}><i aria-hidden="true"/>{item.collection==='essentials'?'Essentials':'Signature'}{item.collection==='signature'&&<span className="hg-original-tag">· HELORA Original</span>}</p><p>{item.material}</p><button type="button" onClick={()=>location.href=`${BASE}Bag`}>DISCOVER PIECE ↗</button></article>)}</div>
+          <a className="hg-view-all" href="/en#pieces">View all pieces</a>
         </section>
         <section className="hg-meaning" aria-labelledby="hg-meaning-title">
           <div className="hg-meaning-label"><span>THE MEANING</span><span>02</span></div>
@@ -63,13 +68,6 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
               <a href="#rings">Discover Signature →</a>
             </div>
           </div>
-        </section>
-        <section id="pieces" className="hg-start">
-          <div className="hg-best-head"><div><p className="hg-eyebrow">THE PIECES WE RETURN TO</p><h2>The ones you reach for.</h2></div><p>Small expressions of self, meant to be worn often. Find the one that feels like you.</p></div>
-          <div className="hg-bestgrid">{items.map(item=><article className="hg-bestcard" key={item.id} id={item.category.toLowerCase()}>
-            {/* REPLACE with HELORA's own 925 silver product photography before launch. */}
-            <template dangerouslySetInnerHTML={{__html: "<!-- REPLACE with HELORA's own 925 silver product photography before launch. -->"}} />
-            <img src={photo(item.image)} alt={item.name}/><h3>{item.name}</h3><p>{money(item.price)} / S${item.priceSG} · {item.category}</p><p className={`hg-collection hg-collection-${item.collection}`}><i aria-hidden="true"/>{item.collection==='essentials'?'Essentials':'Signature'}{item.collection==='signature'&&<span className="hg-original-tag">HELORA Original</span>}</p><p>{item.material}</p><button type="button" onClick={()=>location.href=`${BASE}Bag`}>DISCOVER PIECE ↗</button></article>)}</div>
         </section>
         <section className="hg-home-newsletter" aria-labelledby="hg-newsletter-title">
           <div><p className="hg-eyebrow">HELORA, in your inbox</p><h2 id="hg-newsletter-title">Keep in touch.</h2></div>

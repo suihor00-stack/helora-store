@@ -33,7 +33,7 @@ The second homepage section should follow the user's supplied reference concept:
 
 **How to apply:** Carry forest green through this section and supporting shopping-page designs. Treat the supplied shopping bag, login, delivery, payment and orders screenshots as layout references, not as permission to copy their brand or to activate real transactions.
 
-The homepage's required sequence is dark-photo hero → emerald “Wear Your Aura.” editorial → ivory transition → deep brownish burgundy “Halo + Aura” meaning section → ivory products → stone newsletter → emerald footer. Never put emerald and burgundy sections directly together. Remove the “A note from HELORA / Be more of yourself” homepage section, without relocating it. The product introduction is “The ones you reach for.” with eyebrow “THE PIECES WE RETURN TO”.
+The homepage's required sequence is dark-photo hero → emerald “Wear Your Aura.” editorial → ivory products → deep brownish burgundy “Halo + Aura” meaning section → stone newsletter → emerald footer. The ivory products separate emerald and burgundy; remove the earlier ivory transition strip rather than keeping it elsewhere. Keep the “A note from HELORA / Be more of yourself” homepage section removed. The product introduction is the large emerald serif “The ones you reach for.” with eyebrow “THE PIECES WE RETURN TO” and an outlined “View all pieces” button below the staggered three-product layout.
 
 **Why:** The user explicitly specified this final order, copy and color separation in their targeted homepage brief.
 
