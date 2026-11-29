@@ -56,3 +56,17 @@ mtime_ms = 1795691802928
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/b8430b0d-6259-44ae-8e5b-2f9ef30464b9/b7fd42d8-80f1-458a-ba84-10acbd1e7cea"
 storage_version_token = "1795691831863214"
 content_type = "text/html"
+
+[[outputs]]
+id = "2DmTKYrzNQlz20zqR7pwi"
+uri = "file://generated-artifacts/helora-burgundy-home-review.html"
+type = "html"
+title = "HELORA 首页配色与文案改动清单"
+description = "全部3个修改文件、每条文字及技术字符串变化、完整差异与手机 WCAG AA 对比度结果。"
+logical_id = "70dadea2-f030-45af-ba32-502c00f13028"
+content_hash = "sha256:fc1e0b30f6c83a540ff8bbb2f55248b8f788300b5f7ffd1cc971f15d1fc89e74"
+size = 20821
+mtime_ms = 1795954499364
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/70dadea2-f030-45af-ba32-502c00f13028/b73846c5-c97d-40e0-9147-96633e81943b"
+storage_version_token = "1795954525485857"
+content_type = "text/html"

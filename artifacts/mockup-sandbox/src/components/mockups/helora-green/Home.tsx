@@ -8,6 +8,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
   const [modal,setModal]=useState(loginPreview);
   const [mode,setMode]=useState<'login'|'create'|'forgot'>('login');
   const [submitted,setSubmitted]=useState(false);
+  const [newsletterPreview,setNewsletterPreview]=useState(false);
   const closeRef=useRef<HTMLButtonElement>(null);
   useEffect(()=>{
     if (!modal) return;
@@ -48,12 +49,38 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
           <div className="hg-photo-rail" aria-hidden="true">{[0,1,2,3].map(i=><img key={i} style={{objectPosition:`center ${34+i*10}%`}} src={photo('helora-wearing-editorial.jpg')} alt=""/>)}</div>
           <img className="hg-story-mainimg" src={photo('helora-wearing-editorial.jpg')} alt="An adult model wearing layered gold jewellery, her hands softly covering part of her face in warm light."/>
         </section>
+        <section className="hg-transition" aria-label="A thought from HELORA">
+          <p>Chosen with feeling, made to become your own.</p>
+        </section>
+        <section className="hg-meaning" aria-labelledby="hg-meaning-title">
+          <div className="hg-meaning-label"><span>THE MEANING</span><span>02</span></div>
+          <div className="hg-meaning-grid">
+            <h2 id="hg-meaning-title"><span>HALO +</span><span>AURA</span><span>= <em>HELORA</em></span></h2>
+            <div className="hg-meaning-copy">
+              <h3>What makes you, you?</h3>
+              <p>The way you dress. The way you carry yourself. The little details you choose — even when no one else notices.</p>
+              <p>We call that your aura. HELORA is inspired by halo + aura — the light you show and the presence you carry.</p>
+              <a href="#rings">Discover Signature →</a>
+            </div>
+          </div>
+        </section>
         <section id="pieces" className="hg-start">
-          <div className="hg-best-head"><div><p className="hg-eyebrow">THE PIECES WE RETURN TO</p><h2>Start here.</h2></div><p>Small expressions of self, meant to be worn often. Find the one that feels like you.</p></div>
+          <div className="hg-best-head"><div><p className="hg-eyebrow">THE PIECES WE RETURN TO</p><h2>The ones you reach for.</h2></div><p>Small expressions of self, meant to be worn often. Find the one that feels like you.</p></div>
           <div className="hg-bestgrid">{items.map(item=><article className="hg-bestcard" key={item.id} id={item.category.toLowerCase()}>
             {/* REPLACE with HELORA's own 925 silver product photography before launch. */}
             <template dangerouslySetInnerHTML={{__html: "<!-- REPLACE with HELORA's own 925 silver product photography before launch. -->"}} />
-            <img src={photo(item.image)} alt={item.name}/><h3>{item.name}</h3><p>{money(item.price)} / S${item.priceSG} · {item.category}</p><p className={`hg-collection hg-collection-${item.collection}`}><i aria-hidden="true"/>{item.collection==='essentials'?'Essentials':'Signature'}</p><p>{item.material}</p><button type="button" onClick={()=>location.href=`${BASE}Bag`}>DISCOVER PIECE ↗</button></article>)}</div>
+            <img src={photo(item.image)} alt={item.name}/><h3>{item.name}</h3><p>{money(item.price)} / S${item.priceSG} · {item.category}</p><p className={`hg-collection hg-collection-${item.collection}`}><i aria-hidden="true"/>{item.collection==='essentials'?'Essentials':'Signature'}{item.collection==='signature'&&<span className="hg-original-tag">HELORA Original</span>}</p><p>{item.material}</p><button type="button" onClick={()=>location.href=`${BASE}Bag`}>DISCOVER PIECE ↗</button></article>)}</div>
+        </section>
+        <section className="hg-home-newsletter" aria-labelledby="hg-newsletter-title">
+          <div><p className="hg-eyebrow">HELORA, in your inbox</p><h2 id="hg-newsletter-title">Keep in touch.</h2></div>
+          <div>
+            <form className="hg-home-newsletter-form" onSubmit={event=>{event.preventDefault();setNewsletterPreview(true)}}>
+              <input name="email" type="email" required placeholder="Your email address" aria-label="Email address"/>
+              <button type="submit" aria-label="Preview newsletter subscription"><ArrowRight size={18}/></button>
+            </form>
+            {newsletterPreview&&<p className="hg-home-newsletter-status" role="status">Design preview — no subscription was created.</p>}
+          </div>
+          <p className="hg-home-newsletter-fineprint">Studio notes, new pieces, occasional thoughts. Unsubscribe anytime.</p>
         </section>
       </main>
       <Footer/>
