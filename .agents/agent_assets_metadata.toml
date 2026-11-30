@@ -98,3 +98,17 @@ mtime_ms = 1795964798970
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/f6c79d47-02d4-4245-b7dd-3e768cc99045/b831e383-6b15-4cb2-882f-2349d3626e46"
 storage_version_token = "1795964816768195"
 content_type = "text/html"
+
+[[outputs]]
+id = "FbWk-BEvvK2n4c6dK4SHX"
+uri = "file://generated-artifacts/helora-shop-restyle-review.html"
+type = "html"
+title = "HELORA 首页与 Shop All 完整修改清单"
+description = "列出全部17个修改文件、所有样式参数、完整差异和验证结果。"
+logical_id = "069ca794-6866-47be-8214-d85ecfa23ada"
+content_hash = "sha256:9ad4ec5d45a6313b03e2e8c46e20fd625c102a5e82c38ce7db86f766c1abed43"
+size = 84509
+mtime_ms = 1796023776984
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/069ca794-6866-47be-8214-d85ecfa23ada/7ce8772c-6bbe-40e1-9fac-a0628b6f4b89"
+storage_version_token = "1796023834880675"
+content_type = "text/html"

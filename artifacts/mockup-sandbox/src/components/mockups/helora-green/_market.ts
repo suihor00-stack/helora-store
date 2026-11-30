@@ -7,7 +7,10 @@ const MARKET_KEY = 'helora-green-demo:market';
 // URLs take priority; the detail-page switch persists the choice for the home.
 export function getMarket(): Market {
   const requested = new URLSearchParams(window.location.search).get('market');
-  if (requested === 'MY' || requested === 'SG') return requested;
+  if (requested === 'MY' || requested === 'SG') {
+    setMarket(requested);
+    return requested;
+  }
   try {
     return localStorage.getItem(MARKET_KEY) === 'SG' ? 'SG' : 'MY';
   } catch { return 'MY'; }

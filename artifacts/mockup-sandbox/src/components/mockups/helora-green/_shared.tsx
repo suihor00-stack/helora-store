@@ -3,6 +3,7 @@ import { heloraProducts } from '../../../../../../lib/helora-catalog';
 import './_group.css';
 
 export const BASE = '/__mockup/preview/helora-green/';
+export const SHOP_PATH = '/__mockup/shop';
 export const photo = (name: string) => `/__mockup/images/${name}`;
 export type CartLine = { id: string; qty: number };
 const BAG_KEY = 'helora-green-demo:bag';
@@ -40,11 +41,12 @@ export function Header({count}:{count?:number}) {
     <div className="hg-actions"><a href="/wishlist">Wishlist</a><a href={`${BASE}Login`}>Account</a><a href={`${BASE}Bag`}>Cart ({cartCount})</a></div>
   </header>;
 }
-export function Footer() {
+export function Footer({shopHref = `${BASE}Home#pieces`, market}: {shopHref?: string; market?: 'MY'|'SG'}) {
+  const categoryHref = (category: string) => market ? `${BASE}Home?market=${market}#${category}` : `${BASE}Home#${category}`;
   return <footer className="hg-footer" id="site-footer">
     <div><img src={photo('helora-wordmark-white.png')} alt="HELORA" /><p>Wear Your Aura.</p></div>
     <nav className="hg-footer-links" aria-label="Footer">
-      <div><h3>EXPLORE</h3><a href={`${BASE}Home#pieces`}>All pieces</a><a href={`${BASE}Home#rings`}>Rings</a><a href={`${BASE}Home#necklaces`}>Necklaces</a><a href={`${BASE}Home#earrings`}>Earrings</a>
+       <div><h3>EXPLORE</h3><a data-testid="footer-all-pieces" href={shopHref}>All pieces</a><a href={categoryHref('rings')}>Rings</a><a href={categoryHref('necklaces')}>Necklaces</a><a href={categoryHref('earrings')}>Earrings</a>
         <label className="hg-footer-language">Language<select aria-label="Choose language" defaultValue="en" onChange={event=>{location.href=`/${event.target.value}`}}><option value="en">English</option><option value="ms">Bahasa Melayu</option></select></label>
       </div>
       <div><h3>HELP</h3><a href="mailto:hello@helora.my">Contact us</a><a href="/en/legal/shipping">Shipping Policy</a><a href="/en/journal/a-little-polish-a-longer-life">Care Guide</a></div>

@@ -124,6 +124,9 @@ function getPreviewPath(): string | null {
     basePath && pathname.startsWith(basePath)
       ? pathname.slice(basePath.length) || "/"
       : pathname;
+  // Product-preview route, relative to this artifact's /__mockup base.
+  // Keep the canvas's canonical /preview/ component URLs working as well.
+  if (local === "/shop" || local === "/shop/") return "helora-green/Shop";
   const match = local.match(/^\/preview\/(.+)$/);
   return match ? match[1] : null;
 }
