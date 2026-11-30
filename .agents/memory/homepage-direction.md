@@ -3,7 +3,7 @@ name: Homepage visual direction
 description: User-specified homepage identity and scope of the editorial redesign.
 ---
 
-The homepage should feel like a clean, confident, minimal editorial store using HELORA branding and warm campaign photography. Forest green must remain a visible unifying brand color alongside warm ivory and pale stone, rather than letting espresso brown dominate. Their supplied custom HELORA wordmark must be used as an image wherever the brand appears as a wordmark, including header, hero, footer and the meaning equation; never retype it in a font.
+The homepage should feel like a clean, confident, minimal editorial store using HELORA branding and warm campaign photography. Forest green must remain a visible unifying brand color alongside warm ivory and pale stone, rather than letting espresso brown dominate. Use the supplied custom HELORA wordmark artwork wherever the brand appears, never retype it in a font. Header, hero and footer retain their image assets; the meaning equation uses the user's requested inline SVG rendition.
 
 **Why:** The user replaced the earlier delicate-serif direction with a bold store direction, while explicitly protecting their existing wordmark assets.
 
@@ -39,7 +39,7 @@ The homepage's required sequence is dark-photo hero → emerald “Wear Your Aur
 
 **How to apply:** Preserve the hero, header and footer content and layouts. Use burgundy #5A1F2A, hover #7A2E3B, emerald #213A32, ivory #F4F1EA, stone #E4E0D6, gold #B79A63, taupe #8A7A72 and ink #2B1D1A. Do not use burgundy in the newsletter or footer. The burgundy section must meet WCAG AA contrast on mobile.
 
-Use Inter Tight bold for headings, uppercase Barlow Condensed for product names, and Inter for UI/body. Remove the previous Cormorant Garamond and thin-serif direction. The meaning title uses lowercase upright “halo” and “aura”, a gold plus centered to their right, then a gold equals sign and the supplied HELORA wordmark image.
+Use Inter Tight bold for headings, uppercase Barlow Condensed for product names, and Inter for UI/body. Remove the previous Cormorant Garamond and thin-serif direction. The meaning title uses lowercase upright “halo” and “aura”, a gold plus centered to their right, then a gold equals sign and the supplied HELORA wordmark artwork.
 
 **Why:** The user's latest restyle brief explicitly supersedes the earlier thin-serif brief.
 
@@ -56,3 +56,9 @@ The meaning section's aura should resemble the user's soft, luminous reference: 
 **Why:** The user explicitly replaced the faint glow with a richer layered aura and supplied a visual reference while restricting the edit to this effect.
 
 **How to apply:** Use edge-transparent closest-side gradients spanning the full section, not filter:blur layers, screen blending or a measured/clipped square. The user rejected the previous clipped, hard-edged, muddy result. Expose --aura-intensity on the section: desktop 0.9, mobile 0.7. Keep the ring and grain, with the mobile core behind the headline block.
+
+The meaning-equation wordmark must be inline SVG in ivory #F4F1EA with aria-label "HELORA", not PNG or text. Remove its gold underline; make it about 15% smaller than the earlier image, with at least one H-height of clear space. Centre the gold equals to the letters, ignoring the star.
+
+**Why:** The user explicitly requested these two targeted refinements while keeping halo and aura dominant.
+
+**How to apply:** Restrict this treatment to the meaning equation; do not replace wordmarks elsewhere or restore the underline.
