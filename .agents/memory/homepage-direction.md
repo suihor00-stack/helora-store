@@ -49,4 +49,10 @@ Keep antique-gold small labels over flat burgundy, rather than over the optional
 
 **Why:** This exact gold/burgundy pairing has only 4.70:1 contrast; a gold-tinted background behind the small labels can push it below WCAG AA.
 
-**How to apply:** Isolate the requested soft halo behind the large “halo” typography without affecting the labels' or right column's background. Keep it static on phones and with reduced-motion.
+**How to apply:** Isolate the aura behind the left-hand typography without affecting the labels' or right column's background. Keep it static below 768px and with reduced-motion.
+
+The meaning section's aura should resemble the user's soft, luminous reference: cream-gold through amber, coral and rose with a touch of emerald, not neon or hot pink. The reference is for light only, not a person silhouette. Preserve all text, wordmarks, symbols and their positions.
+
+**Why:** The user explicitly replaced the faint glow with a richer layered aura and supplied a visual reference while restricting the edit to this effect.
+
+**How to apply:** Start at intensity 0.7 with adjustable size and offsets. Retain the thin gold halo ring and subtle film grain; fade fully before the right copy column.

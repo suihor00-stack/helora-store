@@ -5,6 +5,7 @@ import { BASE, Footer, photo, SHOP_PATH } from './_shared';
 import { getMarket } from './_market';
 import { HomeHeader } from './_HomeHeader';
 import { ProductTile } from './_ProductTile';
+import { Aura } from './_Aura';
 import './_group.css';
 import './Home.css';
 
@@ -51,6 +52,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
           </div>
         </section>
         <section className="hg-meaning" aria-labelledby="hg-meaning-title">
+          <Aura/>
           <div className="hg-meaning-label"><span>THE MEANING</span><span>02</span></div>
           <div className="hg-meaning-grid">
              <h2 id="hg-meaning-title"><span className="hg-meaning-words"><span className="hg-halo-line"><em>halo</em></span><span className="hg-aura-line"><em>aura</em></span><small className="hg-meaning-plus">+</small></span><span className="hg-helora-line"><small>=</small> <img src={photo('helora-wordmark-white.png')} alt="HELORA"/></span></h2>

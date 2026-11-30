@@ -157,11 +157,16 @@
 .hg-home .hg-collection-signature i { background:var(--burgundy); }
 .hg-home .hg-original-tag { color:var(--burgundy); font:inherit; white-space:nowrap; }
 .hg-home .hg-meaning {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
   padding:63px clamp(24px,4.7vw,72px) 96px;
   background:var(--burgundy);
   color:var(--ivory);
 }
 .hg-meaning-label {
+  position:relative;
+  z-index:1;
   display:flex;
   justify-content:space-between;
   color:var(--gold);
@@ -169,6 +174,8 @@
   letter-spacing:.18em;
 }
 .hg-meaning-grid {
+  position:relative;
+  z-index:1;
   display:grid;
   grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
   align-items:center;
@@ -184,21 +191,6 @@
 .hg-meaning-grid .hg-meaning-plus { position:absolute; top:50%; right:0; transform:translate(120%,-50%); }
 .hg-meaning-grid .hg-helora-line img { width:clamp(160px,28vw,340px); height:auto; padding-bottom:8px; border-bottom:1px solid var(--gold); vertical-align:middle; }
 .hg-halo-line { position:relative; width:fit-content; }
-.hg-meaning-words::before {
-  content:'';
-  position:absolute;
-  z-index:-1;
-  pointer-events:none;
-  width:360px;
-  height:360px;
-  max-width:65vw;
-  max-height:65vw;
-  top:0;
-  left:0;
-  background:radial-gradient(circle,rgba(183,154,99,.16),rgba(183,154,99,.08) 35%,transparent 70%);
-  animation:hg-halo-breathe 10s ease-in-out infinite alternate;
-}
-@keyframes hg-halo-breathe { from { transform:scale(1); } to { transform:scale(1.05); } }
 .hg-meaning-grid h2 small { color:var(--gold); font:500 max(24px,.36em)/1 var(--font-ui); font-style:normal; vertical-align:middle; }
 .hg-meaning-grid h2 > .hg-helora-line { display:flex; align-items:center; gap:18px; margin-top:24px; font-size:.55em; }
 .hg-meaning-grid .hg-helora-line img { max-width:calc(100% - 50px); }
@@ -232,13 +224,11 @@
 @media (max-width:767px) {
   .hg-meaning-grid { grid-template-columns:minmax(0,1fr); gap:44px; margin-top:38px; }
   .hg-home .hg-meaning { padding-top:44px; padding-bottom:63px; }
-  .hg-meaning-words::before { width:145px; height:145px; animation:none; }
   .hg-home .hg-home-newsletter { grid-template-columns:minmax(0,1fr); gap:30px; }
   .hg-home-newsletter-fineprint { max-width:290px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .hg-home .hg-meaning-copy a,.hg-home .hg-bestcard img { transition:none; }
-  .hg-meaning-words::before { animation:none; }
 }
 @media (max-width:719px) {
   .hg-home .hg-bestgrid {
