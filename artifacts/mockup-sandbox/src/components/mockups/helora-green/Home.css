@@ -164,6 +164,7 @@
   background:var(--burgundy);
   color:var(--ivory);
 }
+.hg-meaning > :not(.hg-aura) { position:relative; z-index:1; }
 .hg-meaning-label {
   position:relative;
   z-index:1;

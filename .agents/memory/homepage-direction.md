@@ -45,14 +45,14 @@ Use Inter Tight bold for headings, uppercase Barlow Condensed for product names,
 
 **How to apply:** Preserve the hero exactly. Product cards show only photo, name, one market price and collection tag; material belongs on the detail page. Home and Shop All share neutral studio tiles, with a lifestyle crossfade when supplied. Shop All uses three columns on desktop and two on tablet/phone, unlike the homepage phone carousel. Placeholder catalogue products are for design review, not real inventory.
 
-Keep antique-gold small labels over flat burgundy, rather than over the optional gold halo.
+Keep the right-hand meaning-section body copy over almost plain burgundy and check its WCAG AA contrast.
 
-**Why:** This exact gold/burgundy pairing has only 4.70:1 contrast; a gold-tinted background behind the small labels can push it below WCAG AA.
+**Why:** The user requires readable body copy while preserving the supplied text colours and full-section aura.
 
-**How to apply:** Isolate the aura behind the left-hand typography without affecting the labels' or right column's background. Keep it static below 768px and with reduced-motion.
+**How to apply:** Fade the full-section aura toward the right with the requested mask; do not restore a left-column clipping container. Keep it static below 768px and with reduced-motion.
 
 The meaning section's aura should resemble the user's soft, luminous reference: cream-gold through amber, coral and rose with a touch of emerald, not neon or hot pink. The reference is for light only, not a person silhouette. Preserve all text, wordmarks, symbols and their positions.
 
 **Why:** The user explicitly replaced the faint glow with a richer layered aura and supplied a visual reference while restricting the edit to this effect.
 
-**How to apply:** Start at intensity 0.7 with adjustable size and offsets. Retain the thin gold halo ring and subtle film grain; fade fully before the right copy column.
+**How to apply:** Use edge-transparent closest-side gradients spanning the full section, not filter:blur layers, screen blending or a measured/clipped square. The user rejected the previous clipped, hard-edged, muddy result. Expose --aura-intensity on the section: desktop 0.9, mobile 0.7. Keep the ring and grain, with the mobile core behind the headline block.
