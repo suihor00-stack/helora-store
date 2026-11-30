@@ -57,8 +57,8 @@ The meaning section's aura should resemble the user's soft, luminous reference: 
 
 **How to apply:** Use edge-transparent closest-side gradients spanning the full section, not filter:blur layers, screen blending or a measured/clipped square. The user rejected the previous clipped, hard-edged, muddy result. Expose --aura-intensity on the section: desktop 0.9, mobile 0.7. Keep the ring and grain, with the mobile core behind the headline block.
 
-The meaning-equation wordmark must be inline SVG in ivory #F4F1EA with aria-label "HELORA", not PNG or text. Remove its gold underline; make it about 15% smaller than the earlier image, with at least one H-height of clear space. Centre the gold equals to the letters, ignoring the star.
+The meaning-equation wordmark must be inline SVG in ivory #F4F1EA with aria-label "HELORA", not PNG or text. Keep its gold underline removed.
 
-**Why:** The user explicitly requested these two targeted refinements while keeping halo and aura dominant.
+**Why:** The user explicitly requested these targeted refinements while keeping halo and aura dominant.
 
-**How to apply:** Restrict this treatment to the meaning equation; do not replace wordmarks elsewhere or restore the underline.
+**How to apply:** Restrict this treatment to the meaning equation; do not replace wordmarks elsewhere or restore the underline. Their latest formula brief supersedes the earlier 15%-smaller/H-height-clear-space layout: use a compact equal-width rectangle, words and equals optically left-aligned, logo and plus right-aligned, with similar small gaps between rows. Vertically centre the formula and right copy to one midline. Below 820px keep the formula intact and left-aligned.
