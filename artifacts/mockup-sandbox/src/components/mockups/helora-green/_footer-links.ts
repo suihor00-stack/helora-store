@@ -12,12 +12,6 @@ export function footerColumns(shopHref: string) {
       {label:'Shop All',href:shopHref,enabled:true,testId:'footer-all-pieces'},
       ...['Rings','Earrings','Necklaces','Bracelets'].map(name=>({label:name,href:category(name),enabled:true})),
     ]},
-    // Dedicated collection and size-guide pages do not exist yet.
-    {title:'Collections',links:[
-      {label:'Essentials',href:'/en/collections/essentials',enabled:false},
-      {label:'Signature',href:'/en/collections/signature',enabled:false},
-      {label:'Editions',href:'/en/collections/editions',enabled:false},
-    ]},
     {title:'Help',links:[
       {label:'Shipping',href:'/en/legal/shipping',enabled:true},
       {label:'Returns & Exchanges',href:'/en/legal/refunds-returns',enabled:true},
@@ -25,7 +19,7 @@ export function footerColumns(shopHref: string) {
       {label:'Care Guide',href:'/en/journal/a-little-polish-a-longer-life',enabled:true},
       {label:'Contact Us',href:'mailto:hello@helora.my',enabled:true},
     ]},
-    {title:'Helora',links:[
+    {title:'HELORA',links:[
       {label:'Our Story',href:'/en?about=1',enabled:true},
       {label:'Journal',href:'/en/journal',enabled:true},
     ]},
