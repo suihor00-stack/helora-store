@@ -3,7 +3,7 @@ import { ArrowRight, X } from 'lucide-react';
 import meaningLogoAsset from '../../../../../../attached_assets/image_1796103614776.svg?url';
 import { heloraCatalog } from '../../../../../../lib/helora-catalog';
 import { BASE, Footer, photo, SHOP_PATH } from './_shared';
-import { useMarket } from './_market';
+import { marketPrice, useMarket } from './_market';
 import { HomeHeader } from './_HomeHeader';
 import { ProductTile } from './_ProductTile';
 import { Aura } from './_Aura';
@@ -33,6 +33,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
     return ()=>document.removeEventListener('keydown',onKeyDown);
   },[modal]);
   const market=useMarket();
+  const storyProduct=heloraCatalog.find(product=>product.slug==='solace-pendant' && product.collection==='essentials');
   return <div className="hg hg-home">
       <HomeHeader/>
       <main className="hg-page">
@@ -41,9 +42,23 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
           <div className="hg-hero-copy"><img src={photo('helora-wordmark-white.png')} alt="HELORA"/><p>WEAR YOUR AURA.</p><a className="hg-btn hg-home-cta" href={`${BASE}Home#pieces`}>Shop the collection <ArrowRight size={15}/></a></div>
         </section>
         <section id="story" className="hg-storyband">
-          <div className="hg-story-copy"><div><p className="hg-eyebrow">HELORA · Based in Malaysia</p><h2>Wear Your Aura.</h2><p>Good jewellery begins with a feeling. Our pieces are chosen and finished with care, then made to become part of your everyday.</p></div><span className="hg-eyebrow">Chosen to be yours</span></div>
-          <div className="hg-photo-rail" aria-hidden="true">{[0,1,2,3].map(i=><img key={i} style={{objectPosition:`center ${34+i*10}%`}} src={photo('helora-wearing-editorial.jpg')} alt=""/>)}</div>
-          <img className="hg-story-mainimg" src={photo('helora-wearing-editorial.jpg')} alt="An adult model wearing layered gold jewellery, her hands softly covering part of her face in warm light."/>
+          <img className="hg-story-mainimg" src={photo('helora-wearing-editorial.jpg')} alt="Hands with layered rings in window light"/>
+          <div className="hg-story-copy">
+            <div className="hg-story-top">
+              <p className="hg-eyebrow">HELORA · BASED IN MALAYSIA</p>
+              <h2>We believe<br/>in choosing well.</h2>
+            </div>
+            {storyProduct ? <a className="hg-story-product" href={`/__mockup/product/${storyProduct.slug}`} data-testid="story-product-link">
+              {storyProduct.cutout
+                ? <img src={photo(storyProduct.cutout)} alt={storyProduct.name} loading="lazy"/>
+                : <span className="hg-story-product-placeholder">Product cut-out, transparent PNG</span>}
+              <span className="hg-story-product-caption">{storyProduct.name} · {marketPrice(storyProduct,market)} ↗</span>
+            </a> : <p role="alert">Product unavailable: solace-pendant</p>}
+            <div className="hg-story-bottom">
+              <p>HELORA starts with a simple question: would we wear it every day? We look through many pieces, keep the few that feel right, then refine the finish and check each one before it reaches you. Quiet pieces, chosen with care.</p>
+              <a className="hg-story-link" href="/en?about=1">Our story <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
         </section>
         <section id="pieces" className="hg-start">
           <div className="hg-pieces-container">

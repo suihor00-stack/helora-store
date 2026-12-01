@@ -26,13 +26,13 @@
   text-transform:uppercase;
   color:var(--taupe);
 }
-.hg-home .hg-story-copy .hg-eyebrow { color:#D8C9AA; }
 .hg-home .hg-meaning-label { color:var(--gold); }
 .hg-home :is(.hg-nav a,.hg-actions a,.hg-actions button) { font-weight:500; }
 .hg-home .hg-story-copy h2 {
   font-family:var(--font-display);
   font-weight:700;
-  font-size:clamp(40px,6vw,88px);
+  font-size:clamp(44px,5.6vw,84px);
+  max-width:none;
   letter-spacing:-.045em;
   line-height:.95;
 }
@@ -76,12 +76,34 @@
 .hg-home .hg-storyband {
   background:var(--emerald);
   color:var(--ivory);
-  grid-template-columns:minmax(300px,.88fr) minmax(150px,.42fr) minmax(0,1.42fr);
-  min-height:560px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0;
+  min-height:max(100vh,680px);
+  align-items:stretch;
 }
-.hg-home .hg-photo-rail { gap:6px; }
-.hg-home .hg-photo-rail img { min-height:0; }
-.hg-home .hg-story-mainimg { min-height:560px; }
+.hg-home .hg-story-mainimg { grid-column:1; grid-row:1; min-height:100%; height:100%; width:100%; object-fit:cover; object-position:center top; border-radius:0; }
+.hg-home .hg-story-copy { grid-column:2; grid-row:1; min-width:0; padding:clamp(32px,5vw,72px); display:flex; flex-direction:column; justify-content:space-between; gap:40px; }
+.hg-home .hg-story-copy .hg-eyebrow { margin:0 0 24px; max-width:none; color:var(--gold); font:400 11px/1.5 var(--font-ui); letter-spacing:.18em; text-transform:uppercase; }
+.hg-home .hg-story-product { display:flex; flex-direction:column; align-items:center; align-self:center; max-width:100%; gap:20px; color:var(--ivory); text-decoration:none; }
+.hg-home .hg-story-product img { width:clamp(180px,17vw,240px); max-width:100%; height:auto; max-height:240px; object-fit:contain; filter:drop-shadow(0 20px 40px rgba(0,0,0,.25)); transition:transform .4s ease; }
+.hg-home .hg-story-product:hover img { transform:scale(1.03); }
+.hg-home .hg-story-product-placeholder { display:grid; place-items:center; width:clamp(180px,17vw,240px); aspect-ratio:1; padding:20px; border:1px dashed rgba(244,241,234,.35); color:rgba(244,241,234,.8); text-align:center; font:400 12px/1.6 var(--font-ui); }
+.hg-home .hg-story-product-caption { color:rgba(244,241,234,.8); font:400 12px/1.5 var(--font-ui); text-align:center; }
+.hg-home .hg-story-product:is(:hover,:focus,:active), .hg-home .hg-story-product-caption { text-decoration:none; }
+.hg-home .hg-story-bottom p { margin:0; max-width:460px; color:rgba(244,241,234,.9); font:400 15px/1.7 var(--font-ui); }
+.hg-home .hg-story-link { display:inline-flex; align-items:center; gap:6px; margin-top:24px; color:var(--ivory); opacity:.85; font:400 13px/1.5 var(--font-ui); text-decoration:none; transition:opacity .25s ease; }
+.hg-home .hg-story-link span { display:inline-block; transition:transform .25s ease; }
+.hg-home .hg-story-link:hover { opacity:1; text-decoration:none; }
+.hg-home .hg-story-link:hover span { transform:translate(3px,-3px); }
+@media(max-width:819px) {
+  .hg-home .hg-storyband { grid-template-columns:minmax(0,1fr); min-height:0; }
+  .hg-home .hg-story-mainimg { grid-column:1; grid-row:1; aspect-ratio:4/5; min-height:0; height:auto; }
+  .hg-home .hg-story-copy { grid-column:1; grid-row:2; min-height:680px; gap:40px; }
+  .hg-home .hg-story-product img, .hg-home .hg-story-product-placeholder { width:160px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hg-home .hg-story-product img, .hg-home .hg-story-link, .hg-home .hg-story-link span { transition:none; }
+}
 .hg-home .hg-home-nav a:hover,
 .hg-home .hg-home-actions .hg-home-heart:hover,
 .hg-home .hg-home-actions .hg-home-action-icon:hover { color:var(--burgundy); }
@@ -275,16 +297,12 @@
   .hg-home .hg-home-actions { margin-left:auto; gap:12px; }
   .hg-home .hg-home-actions a { font-size:10px; }
   .hg-home .hg-home-actions .hg-home-heart { min-width:18px; }
-  .hg-home .hg-storyband { grid-template-columns:minmax(0,1fr) 84px; }
-  .hg-home .hg-photo-rail { grid-column:2; grid-row:1/3; }
-  .hg-home .hg-story-mainimg { grid-column:1; grid-row:2; min-height:0; }
 }
 @media(max-width:390px) {
   .hg-home .hg-home-header { padding:7px 12px; }
   .hg-home .hg-home-actions { gap:9px; }
   .hg-home .hg-home-actions a { font-size:9px; }
   .hg-home .hg-home-actions .hg-home-heart svg { width:17px; height:17px; }
-  .hg-home .hg-storyband { grid-template-columns:minmax(0,1fr) 76px; }
 }
 
 /* Footer-only refinements for the selected homepage preview. */

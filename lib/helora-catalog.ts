@@ -9,6 +9,8 @@ export type HeloraProduct = {
   priceSG: number;
   imageStudio: string;
   imageLifestyle: string | undefined;
+  /** Optional transparent PNG artwork for the editorial product spotlight. */
+  cutout?: string;
   /** Kept for existing bag, order, and product-page consumers. */
   image: string;
   material: string;
@@ -29,7 +31,7 @@ type CatalogEntry = Omit<HeloraProduct, DetailField> & Partial<Pick<HeloraProduc
 // The first three entries intentionally retain their existing store values.
 // REPLACE with HELORA studio photography on #F3F1EC.
 const catalogEntries: CatalogEntry[] = [
-  { id: 'solace', slug: 'solace-pendant', name: 'Solace Pendant', collection: 'essentials', category: 'Necklaces', priceMY: 449, priceSG: 149, imageStudio: 'helora-placeholder-studio.svg', imageLifestyle: 'helora-necklace.jpg', image: 'helora-necklace.jpg', material: '925 sterling silver' },
+  { id: 'solace', slug: 'solace-pendant', name: 'Solace Pendant', collection: 'essentials', category: 'Necklaces', priceMY: 449, priceSG: 149, imageStudio: 'helora-placeholder-studio.svg', imageLifestyle: 'helora-necklace.jpg', cutout: '', image: 'helora-necklace.jpg', material: '925 sterling silver' },
   { id: 'arc', slug: 'arc-hoops', name: 'Arc Hoops', collection: 'essentials', category: 'Earrings', priceMY: 499, priceSG: 169, imageStudio: 'helora-placeholder-studio.svg', imageLifestyle: 'helora-hoops.jpg', image: 'helora-hoops.jpg', material: '925 sterling silver' },
   { id: 'rill', slug: 'rill-signet', name: 'Rill Signet', collection: 'signature', category: 'Rings', priceMY: 799, priceSG: 259, imageStudio: 'helora-placeholder-studio.svg', imageLifestyle: 'helora-detail.jpg', image: 'helora-detail.jpg', material: '925 sterling silver' },
   // REPLACE with HELORA studio photography on #F3F1EC.

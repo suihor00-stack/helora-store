@@ -33,13 +33,13 @@ Keep the exact product-page note “Design preview — no purchase was created.�
 
 **How to apply:** Do not remove or rewrite it during design cleanup or launch preparation without a new request.
 
-The second homepage section should follow the user's supplied reference concept: a statement text area, a narrow vertical strip of photo stills and a large jewellery-wearing photograph.
+The second homepage section uses one lifestyle photograph on the left and an emerald text panel on the right, with a small linked product between the heading and bottom copy. Do not restore the repeated photo strip.
 
-**Why:** The user explicitly requested this layout and said the loss of forest green made the overall site feel inconsistent.
+**Why:** The user replaced the earlier repeated-stills layout with a split-photo reference, specifying that its layout and mood are references only, not its brand, copy or images.
 
-**How to apply:** Carry forest green through this section and supporting shopping-page designs. Treat the supplied shopping bag, login, delivery, payment and orders screenshots as layout references, not as permission to copy their brand or to activate real transactions.
+**How to apply:** Preserve HELORA's existing lifestyle photo, stack photo before panel on phones, and use only an actual configured product cut-out or the explicitly labelled placeholder. Carry forest green through supporting shopping-page designs. Shopping bag, login, delivery, payment and orders references are not permission to copy their brand or activate real transactions.
 
-The homepage's required sequence is dark-photo hero → emerald “Wear Your Aura.” editorial → ivory products → deep brownish burgundy “Halo + Aura” meaning section → stone newsletter → emerald footer. The ivory products separate emerald and burgundy; remove the earlier ivory transition strip rather than keeping it elsewhere. Keep the “A note from HELORA / Be more of yourself” homepage section removed. The product introduction is the large bold espresso “The ones you reach for.” with eyebrow “THE PIECES WE RETURN TO” and left-aligned description underneath. Products must be three equal aligned columns on desktop/tablet, not staggered; phones use one horizontal swipe row. Use a centered underlined “View all pieces →” text link, not an outlined button. Only show the active MY or SG market price, never both.
+The homepage's required sequence is dark-photo hero → emerald photo-and-panel editorial → ivory products → deep brownish burgundy “Halo + Aura” meaning section → stone newsletter → emerald footer. The ivory products separate emerald and burgundy; remove the earlier ivory transition strip rather than keeping it elsewhere. Keep the “A note from HELORA / Be more of yourself” homepage section removed. The product introduction is the large bold espresso “The ones you reach for.” with eyebrow “THE PIECES WE RETURN TO” and left-aligned description underneath. Products must be three equal aligned columns on desktop/tablet, not staggered; phones use one horizontal swipe row. Use a centered underlined “View all pieces →” text link, not an outlined button. Only show the active MY or SG market price, never both.
 
 **Why:** The user explicitly specified this final order, copy and color separation in their targeted homepage brief.
 
