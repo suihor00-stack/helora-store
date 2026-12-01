@@ -9,8 +9,8 @@ The product-detail preview's S/M/L choices are illustrative UI choices, not conf
 
 **How to apply:** Keep unknown specifications marked TBC, omit unconfirmed stock hints, and do not convert preview options into a real size chart or stock claim. Use only existing product photos rather than manufacturing extra gallery views.
 
-Keep checkout demo disclosures and confirmation wording exactly as supplied unless the user explicitly requests a specific change; the user will remove demo texts themselves.
+Keep checkout and account demo disclosures and confirmation wording exactly as supplied unless the user explicitly requests a specific change; the user will remove demo texts themselves.
 
 **Why:** The user explicitly said to leave all demo texts exactly as they are and that they will remove them themselves.
 
-**How to apply:** Do not proactively clean up preview warnings or rewrite them while refining the checkout. A specifically requested button-label replacement is limited to that button.
+**How to apply:** Do not proactively clean up preview warnings or rewrite them while refining checkout or account pages. A specifically requested button-label replacement is limited to that button.
