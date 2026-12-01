@@ -29,10 +29,6 @@
 .hg-home .hg-story-copy .hg-eyebrow { color:#D8C9AA; }
 .hg-home .hg-meaning-label { color:var(--gold); }
 .hg-home :is(.hg-nav a,.hg-actions a,.hg-actions button) { font-weight:500; }
-.hg-home .hg-footer-links h3 {
-  font-family:var(--font-ui);
-  font-weight:500;
-}
 .hg-home .hg-story-copy h2 {
   font-family:var(--font-display);
   font-weight:700;
@@ -238,7 +234,6 @@
 .hg-home-newsletter-form button:hover { color:var(--emerald); }
 .hg-home-newsletter-fineprint,.hg-home-newsletter-status { margin:0; font-size:10px; line-height:1.5; color:var(--ink); max-width:220px; }
 .hg-home-newsletter-status { margin-top:12px; }
-.hg-home .hg-footer a:hover { color:var(--ivory); }
 @media (max-width:767px) {
   .hg-meaning-grid { grid-template-columns:minmax(0,1fr); gap:44px; margin-top:38px; }
   .hg-home .hg-meaning { padding-top:44px; padding-bottom:63px; }
