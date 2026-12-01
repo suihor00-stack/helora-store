@@ -25,7 +25,6 @@ function progressIndex(status: OrderStatus) {
 
 function StatusTimeline({ order }: { order: PricedOrder }) {
   const current = progressIndex(order.status);
-  const hasMissingTimelineData = order.timeline.some((step) => !step.date || !step.time);
   return (
     <section className="hg-detail-section hg-detail-status-section" aria-labelledby="hg-detail-status">
       <h2 id="hg-detail-status">Status</h2>
@@ -40,15 +39,15 @@ function StatusTimeline({ order }: { order: PricedOrder }) {
               <span className="hg-timeline-marker" aria-hidden="true" />
               <div>
                 <strong>{step.label}</strong>
-                {step.date && step.time
-                  ? <span className="hg-timeline-time">{step.date} · {step.time}</span>
-                  : <span className="hg-timeline-time">Updates will appear here.</span>}
+                {step.date
+                  ? <span className="hg-timeline-time"><span>{step.date}</span>{step.time&&<span>{step.time}</span>}</span>
+                  : <span className="hg-timeline-time">—</span>}
+                {index===3 && order.status!=='Delivered' && <span className="hg-timeline-time">Updates will appear here.</span>}
               </div>
             </li>
           );
         })}
       </ol>
-      {!order.tracking && !hasMissingTimelineData && <p className="hg-detail-disclosure">Updates will appear here.</p>}
       {order.tracking&&<p className="hg-detail-disclosure">Tracking: {order.tracking.number} · {order.tracking.courier}{order.tracking.url&&/^https:\/\//.test(order.tracking.url)&&<> · <a href={order.tracking.url} target="_blank" rel="noopener noreferrer">Track with courier ↗</a></>}</p>}
       <p className="hg-detail-disclosure">Fictional sample tracking for layout demonstration only. No carrier or tracking claim.</p>
     </section>

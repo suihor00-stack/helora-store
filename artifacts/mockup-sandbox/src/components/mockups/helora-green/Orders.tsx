@@ -5,6 +5,7 @@ import './Orders.css';
 
 type Filter = 'All' | 'In transit' | 'Delivered';
 const filters: Filter[] = ['All', 'In transit', 'Delivered'];
+const ORDERS_FILTER_MIN = 10;
 
 function statusClass(status: OrderStatus) {
   return `hg-order-status hg-order-status-${status.toLowerCase().replace(' ', '-')}`;
@@ -66,7 +67,8 @@ export default function Orders() {
     () => sampleOrders.map((order) => priceOrder(order, products)).filter((order): order is PricedOrder => order !== null),
     [products],
   );
-  const filtered = records.filter((order) => filter === 'All' || order.status === filter);
+  const showFilters = records.length > ORDERS_FILTER_MIN;
+  const filtered = records.filter((order) => !showFilters || filter === 'All' || order.status === filter);
   const counts: Record<Filter, number> = {
     All: records.length,
     'In transit': records.filter((order) => order.status === 'In transit').length,
@@ -87,9 +89,9 @@ export default function Orders() {
           </nav>
           <p className="hg-notice-inline">Sample account records only. No personal information is shown.</p>
         </aside>
-        <section className="hg-orders-main" aria-labelledby="hg-orders-title">
+        <section className="hg-orders-main" aria-labelledby="hg-orders-title" data-show-filters={showFilters}>
           <h1 id="hg-orders-title">My orders</h1>
-          <div className="hg-tabs hg-order-filters" role="tablist" aria-label="Filter orders">
+          {showFilters && <div className="hg-tabs hg-order-filters" role="tablist" aria-label="Filter orders">
             {filters.map((tab) => (
               <button
                 key={tab}
@@ -103,7 +105,7 @@ export default function Orders() {
                 {tab}<span>{counts[tab]}</span>
               </button>
             ))}
-          </div>
+          </div>}
           {filtered.length ? (
             <div className="hg-order-list">
               {filtered.map((order) => <OrderCard key={order.id} order={order} />)}
