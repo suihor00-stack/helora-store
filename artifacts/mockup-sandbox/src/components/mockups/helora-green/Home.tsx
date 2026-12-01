@@ -46,7 +46,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
           <div className="hg-story-copy">
             <div className="hg-story-top">
               <p className="hg-eyebrow">HELORA · BASED IN MALAYSIA</p>
-              <h2>We believe<br/>in choosing well.</h2>
+              <h2>Quiet things<br/>carry weight.</h2>
             </div>
             {storyProduct ? <a className="hg-story-product" href={`/__mockup/product/${storyProduct.slug}`} data-testid="story-product-link">
               {storyProduct.cutout
@@ -55,8 +55,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
               <span className="hg-story-product-caption">{storyProduct.name} · {marketPrice(storyProduct,market)} ↗</span>
             </a> : <p role="alert">Product unavailable: solace-pendant</p>}
             <div className="hg-story-bottom">
-              <p>HELORA starts with a simple question: would we wear it every day? We look through many pieces, keep the few that feel right, then refine the finish and check each one before it reaches you. Quiet pieces, chosen with care.</p>
-              <a className="hg-story-link" href="/en?about=1">Our story <span aria-hidden="true">↗</span></a>
+              <p>Jewellery should feel like part of you, not something you have to think about. Pieces that sit quietly, stay with you through the day, and make you feel a little more like yourself.</p>
             </div>
           </div>
         </section>
