@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
-import { heloraProducts } from '../../../../../../lib/helora-catalog';
+import { heloraCatalog, heloraProducts } from '../../../../../../lib/helora-catalog';
 import { formatMoney, marketPrice, setMarket, useMarket, type Market } from './_market';
 import './_group.css';
 
 export const BASE = '/__mockup/preview/helora-green/';
 export const SHOP_PATH = '/__mockup/shop';
 export const photo = (name: string) => `/__mockup/images/${name}`;
-export type CartLine = { id: string; qty: number };
+export type CartLine = { id: string; qty: number; size?: string };
 const BAG_KEY = 'helora-green-demo:bag';
 const DELIVERY_KEY = 'helora-green-demo:delivery';
 export function getDemoBag(): CartLine[] {
@@ -33,7 +33,11 @@ export const items = heloraProducts.map(product => ({
 export const money = formatMoney;
 export function useItems() {
   const market = useMarket();
-  return items.map(item => ({...item, price:market === 'SG' ? item.priceSG : item.priceMY}));
+  return heloraCatalog.map(item => ({
+    ...item,
+    detail:'Jewellery chosen with care, finished and checked by HELORA. Pieces to live in, and keep close.',
+    price:market === 'SG' ? item.priceSG : item.priceMY,
+  }));
 }
 
 export function Header({count}:{count?:number}) {

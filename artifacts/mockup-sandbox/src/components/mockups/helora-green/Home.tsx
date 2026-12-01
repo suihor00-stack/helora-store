@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
+import meaningLogoAsset from '../../../../../../attached_assets/image_1796103614776.svg?url';
 import { heloraCatalog } from '../../../../../../lib/helora-catalog';
 import { BASE, Footer, photo, SHOP_PATH } from './_shared';
 import { useMarket } from './_market';
@@ -63,7 +64,17 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
               </span>
               <span className="hg-formula-eqrow">
                 <span className="hg-formula-eq">=</span>
-                <svg className="hg-meaning-wordmark" viewBox="0 0 632 257" role="img" aria-label="HELORA" xmlns="http://www.w3.org/2000/svg"><path fill="#F4F1EA" fillRule="evenodd" d="M351 44 348 27 344 23 332 21 342 19 348 14 350 1 353 13 357 18 370 20 369 22 358 23 353 28 351 44ZM125 235H87L92 232 97 225V160H29V225L30 228 39 235H1L9 230 12 221V74L10 64 1 58H40L32 62 29 68V156H97V68L93 61 86 58H125L118 62 115 67 114 88 115 225 118 231 125 235ZM226 235H130L137 231 141 224V69L139 64 131 58H224L226 95 218 75 204 62 196 60H164L159 67 158 223 163 232 193 233 204 231 210 228 220 218 230 198 226 235ZM392 253 383 257H378L386 253 390 248V241L385 238H375L332 248 302 249 285 245 265 236 234 235 242 230 245 223V71L243 64 234 58H271V60L267 61 262 68V225L264 229 267 232 276 235 304 236 357 224H379L391 229 397 236 398 243 392 253ZM356 216 334 213 322 206 311 195 298 171 293 149 294 117 304 88 314 74 322 67 333 61 344 58 364 59 374 63 384 70 394 81 404 99 410 124 409 155 403 176 398 186 392 195 378 208 356 216ZM631 237H592L598 234 600 230V222L562 82 559 87 542 150 560 168 572 189 575 207 570 222 561 230 545 235H507L490 231 482 226 476 219 465 190 456 174 447 165 441 163V220L444 230 452 233V235H414V233H417L422 229 424 224 425 105 424 68 419 61 415 60V58L481 59 501 68 512 81 518 100V118L514 133 507 145 497 154 483 160 450 163 466 170 477 180 486 196 496 222 504 229 518 232H543L553 230 561 226 568 216 569 208 565 194 553 178 538 165 528 196V209L536 216 506 215 514 212 520 205 529 183 534 162 518 152V150L525 138 539 147 559 77 556 60H573L616 220 621 231 631 237ZM355 214 369 207 376 199 383 186 390 159 391 124 385 93 375 73 366 64 360 61 345 60 335 65 328 72 318 91 312 116 311 144 315 173 324 195 339 211 355 214ZM466 159 482 152 494 136 498 120V90L490 74 482 66 467 60H448L444 63 441 73V159H466ZM200 179 198 178V164L195 157 189 153 173 152 186 150 194 146 198 137V124H200V137L204 146 211 150H221V152H213L204 156 200 166V179Z"/></svg>
+                <svg className="hg-meaning-wordmark" viewBox="0 950 2555 960" role="img" aria-label="HELORA" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <filter id="hg-meaning-logo-ivory" colorInterpolationFilters="sRGB">
+                      <feColorMatrix type="luminanceToAlpha" result="logo-luminance"/>
+                      <feComponentTransfer in="logo-luminance" result="logo-ink-mask"><feFuncA type="table" tableValues="1 1 0 0"/></feComponentTransfer>
+                      <feFlood floodColor="#F4F1EA" result="logo-ivory"/>
+                      <feComposite in="logo-ivory" in2="logo-ink-mask" operator="in"/>
+                    </filter>
+                  </defs>
+                  <image href={meaningLogoAsset} x="0" y="0" width="2839" height="2839" preserveAspectRatio="none" filter="url(#hg-meaning-logo-ivory)"/>
+                </svg>
               </span>
             </h2>
             </div>

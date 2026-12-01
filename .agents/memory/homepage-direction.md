@@ -63,8 +63,8 @@ The meaning section's aura should resemble the user's soft, luminous reference: 
 
 **How to apply:** Use edge-transparent closest-side gradients spanning the full section, not filter:blur layers, screen blending or a measured/clipped square. The user rejected the previous clipped, hard-edged, muddy result. Expose --aura-intensity on the section: desktop 0.9, mobile 0.7. Keep the ring and grain, with the mobile core behind the headline block.
 
-The meaning-equation wordmark must be inline SVG in ivory #F4F1EA with aria-label "HELORA", not PNG or text. Keep its gold underline removed.
+The meaning-equation wordmark must use the user's original vector logo artwork in ivory #F4F1EA with aria-label "HELORA". Never redraw, trace, retype or regenerate it. Keep its gold underline removed.
 
-**Why:** The user explicitly requested these targeted refinements while keeping halo and aura dominant.
+**Why:** The user explicitly supplied the original high-resolution logo to replace the earlier traced rendering while preserving the formula's existing alignment and composition.
 
 **How to apply:** Restrict this treatment to the meaning equation; do not replace wordmarks elsewhere or restore the underline. The user's latest proportioned-lockup brief supersedes both the earlier 15%-smaller logo and equal-width rectangle: centre the whole lockup in the left column, with the logo row widest and dominant and the words-plus group about 70–75% of its width. Words and equals stay optically left-aligned; use tight matching row gaps and cqw-relative internal proportions. Vertically centre the formula and right copy to one midline. Below 820px keep the formula intact, scaling as a unit.
