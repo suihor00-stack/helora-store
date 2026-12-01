@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { heloraCatalog } from '../../../../../../lib/helora-catalog';
 import { BASE, Footer, photo, SHOP_PATH } from './_shared';
-import { getMarket } from './_market';
+import { useMarket } from './_market';
 import { HomeHeader } from './_HomeHeader';
 import { ProductTile } from './_ProductTile';
 import { Aura } from './_Aura';
@@ -31,7 +31,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
     document.addEventListener('keydown',onKeyDown);
     return ()=>document.removeEventListener('keydown',onKeyDown);
   },[modal]);
-  const market=getMarket();
+  const market=useMarket();
   return <div className="hg hg-home">
       <HomeHeader/>
       <main className="hg-page">
@@ -47,7 +47,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
         <section id="pieces" className="hg-start">
           <div className="hg-pieces-container">
           <div className="hg-best-head"><p className="hg-eyebrow">THE PIECES WE RETURN TO</p><h2>The ones you reach for.</h2><p className="hg-pieces-description">Small expressions of self, meant to be worn often. Find the one that feels like you.</p></div>
-          <div className="hg-bestgrid">{heloraCatalog.slice(0,3).map(product=><ProductTile key={product.id} product={product} market={market} categoryAnchor/>)}</div>
+          <div className="hg-bestgrid">{heloraCatalog.slice(0,3).map(product=><ProductTile key={product.id} product={product} priority categoryAnchor/>)}</div>
           <div className="hg-view-all-wrap"><a className="hg-view-all" href={`${SHOP_PATH}?market=${market}`}>VIEW ALL PIECES →</a></div>
           </div>
         </section>

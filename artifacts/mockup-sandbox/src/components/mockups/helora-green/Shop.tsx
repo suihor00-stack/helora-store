@@ -4,7 +4,7 @@ import { heloraCatalog } from '../../../../../../lib/helora-catalog';
 import { Footer, BASE, SHOP_PATH } from './_shared';
 import { HomeHeader } from './_HomeHeader';
 import { ProductTile } from './_ProductTile';
-import { getMarket, setMarket, type Market } from './_market';
+import { useMarket } from './_market';
 import { filterAndSortCatalog, type CatalogCategory, type CatalogCollection, type CatalogSort } from './_catalog-filter';
 import './_group.css';
 import './Home.css';
@@ -22,7 +22,7 @@ export default function Shop() {
   const [collection, setCollection] = useState<CatalogCollection>('all');
   const [sort, setSort] = useState<CatalogSort>('featured');
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [market, updateMarket] = useState<Market>(getMarket);
+  const market = useMarket();
   const products = filterAndSortCatalog(heloraCatalog, { category, collection, sort, market });
   const hasFilters = category !== 'All' || collection !== 'all' || sort !== 'featured';
 
@@ -30,14 +30,6 @@ export default function Shop() {
     setCategory('All');
     setCollection('all');
     setSort('featured');
-  }
-
-  function changeMarket(next: Market) {
-    updateMarket(next);
-    setMarket(next);
-    const url = new URL(window.location.href);
-    url.searchParams.set('market', next);
-    window.history.replaceState(null, '', url);
   }
 
   return <div className="hg hg-home hg-shop">
@@ -65,11 +57,6 @@ export default function Shop() {
                 <option value="newest">Newest</option>
               </select>
             </label>
-            <label className="hg-shop-market">Market
-              <select data-testid="market-switch" value={market} onChange={event => changeMarket(event.target.value as Market)} aria-label="Market">
-                <option value="MY">MY</option><option value="SG">SG</option>
-              </select>
-            </label>
           </div>
         </div>
         {filtersOpen && <div className="hg-shop-filters" aria-label="Collection filters">
@@ -85,7 +72,7 @@ export default function Shop() {
           {categories.map(item => <button data-testid={`category-tab-${item.toLowerCase()}`} type="button" key={item} className={category === item ? 'active' : ''} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}
         </nav>
         {products.length > 0
-          ? <div className="hg-shop-grid">{products.map(product => <ProductTile key={product.id} product={product} market={market}/>)}</div>
+          ? <div className="hg-shop-grid">{products.map((product, index) => <ProductTile key={product.id} product={product} priority={index < 3}/>)}</div>
           : <div className="hg-shop-empty">
               <p className="hg-eyebrow">NO PIECES IN THIS EDIT</p>
               <h2>Nothing here just yet.</h2>

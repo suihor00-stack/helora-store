@@ -1,27 +1,43 @@
+import { useSyncExternalStore } from 'react';
 import type { HeloraProduct } from '../../../../../../lib/helora-catalog';
 
 export type Market = 'MY' | 'SG';
-const MARKET_KEY = 'helora-green-demo:market';
+const MARKET_KEY = 'helora_market';
+const listeners = new Set<() => void>();
+let memoryMarket: Market = 'MY';
 
-// This isolated preview has no storefront market provider. Explicit preview
-// URLs take priority; the detail-page switch persists the choice for the home.
 export function getMarket(): Market {
-  const requested = new URLSearchParams(window.location.search).get('market');
-  if (requested === 'MY' || requested === 'SG') {
-    setMarket(requested);
-    return requested;
-  }
   try {
     return localStorage.getItem(MARKET_KEY) === 'SG' ? 'SG' : 'MY';
-  } catch { return 'MY'; }
+  } catch { return memoryMarket; }
 }
 
 export function setMarket(market: Market) {
-  try { localStorage.setItem(MARKET_KEY, market); } catch { /* URL retains preview choice. */ }
+  memoryMarket = market;
+  try { localStorage.setItem(MARKET_KEY, market); } catch { /* Keep the choice for this session when storage is blocked. */ }
+  listeners.forEach(listener => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === MARKET_KEY || event.key === null) listener();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener('storage', onStorage);
+  };
+}
+
+export function useMarket() {
+  return useSyncExternalStore(subscribe, getMarket, () => 'MY' as Market);
+}
+
+export function formatMoney(value: number, market: Market = getMarket()) {
+  return `${market === 'SG' ? 'S$' : 'RM'} ${value.toLocaleString(market === 'SG' ? 'en-SG' : 'en-MY')}`;
 }
 
 export function marketPrice(product: Pick<HeloraProduct, 'priceMY' | 'priceSG'>, market: Market) {
-  return market === 'SG'
-    ? `S$ ${product.priceSG.toLocaleString('en-SG')}`
-    : `RM ${product.priceMY.toLocaleString('en-MY')}`;
+  return formatMoney(market === 'SG' ? product.priceSG : product.priceMY, market);
 }

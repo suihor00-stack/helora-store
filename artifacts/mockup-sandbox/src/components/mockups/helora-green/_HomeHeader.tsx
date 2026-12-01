@@ -1,10 +1,10 @@
 import { Heart, ShoppingCart, UserRound } from 'lucide-react';
-import { getMarket } from './_market';
+import { useMarket } from './_market';
 import { BASE, SHOP_PATH, getDemoBag, photo } from './_shared';
 
 export function HomeHeader() {
   const count = getDemoBag().reduce((sum, line) => sum + line.qty, 0);
-  const market = getMarket();
+  const market = useMarket();
   const homeHref = `${BASE}Home?market=${market}`;
   const isShopPage = window.location.pathname === SHOP_PATH || window.location.pathname.endsWith('/Shop');
   const categoryHref = (category: string, anchor: string) => isShopPage

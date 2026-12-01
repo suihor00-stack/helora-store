@@ -40,6 +40,10 @@
 .hg-footer-language { display:grid; gap:6px; color:#F4F1EA; font-size:11px; }
 .hg-footer-language select { color:#F4F1EA; border:1px solid #F4F1EA; background:#213A32; padding:6px; max-width:140px; }
 .hg-footer-language option { color:#F4F1EA; background:#213A32; }
+.hg-copyright { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }
+.hg-footer-region { display:flex; align-items:center; gap:8px; font:400 12px Inter,sans-serif; color:#F4F1EA; }
+.hg-footer-region select { padding:6px 8px; font:400 12px Inter,sans-serif; color:#F4F1EA; border:1px solid rgba(244,241,234,.4); border-radius:0; background:transparent; }
+.hg-footer-region option { color:#F4F1EA; background:#213A32; }
 .hg .hg-collection { display:flex; gap:5px; align-items:center; font-size:10px; }
 .hg-collection i { display:inline-block; width:5px; height:5px; border-radius:50%; background:#213A32; flex:none; }
 .hg-collection-signature i { background:#5A1F2A; }

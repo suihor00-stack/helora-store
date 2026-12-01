@@ -27,6 +27,12 @@ The separate H monogram logo should appear only as the browser-tab icon, not in 
 
 **How to apply:** Use the custom wordmark for on-page brand marks; reserve the monogram for the favicon.
 
+Keep the exact product-page note “Design preview — no purchase was created.” The user will remove it themselves before launch.
+
+**Why:** The user explicitly protected this demo note while requesting currency and product-image fixes.
+
+**How to apply:** Do not remove or rewrite it during design cleanup or launch preparation without a new request.
+
 The second homepage section should follow the user's supplied reference concept: a statement text area, a narrow vertical strip of photo stills and a large jewellery-wearing photograph.
 
 **Why:** The user explicitly requested this layout and said the loss of forest green made the overall site feel inconsistent.

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
-import { BASE, Frame, Notice, getDemoBag, getDemoDelivery, items, money, photo } from './_shared';
+import { BASE, Frame, Notice, getDemoBag, getDemoDelivery, useItems, money, photo } from './_shared';
 import './PaymentPreview.css';
 
 export default function PaymentPreview() {
+  const items=useItems();
   const [method,setMethod]=useState('online');
   const [confirmed,setConfirmed]=useState(false);
   const bag=getDemoBag();

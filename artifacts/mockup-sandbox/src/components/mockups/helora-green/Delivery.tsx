@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { BASE, Frame, Notice, getDemoBag, getDemoDelivery, items, money, setDemoDelivery } from './_shared';
+import { BASE, Frame, Notice, getDemoBag, getDemoDelivery, useItems, money, setDemoDelivery } from './_shared';
 
 export default function Delivery() {
+  const items=useItems();
   const [method,setMethodState]=useState<'courier'|'pickup'>(getDemoDelivery);
   const setMethod=(value:'courier'|'pickup')=>{setMethodState(value);setDemoDelivery(value)};
   const [feedback,setFeedback]=useState('');
@@ -22,7 +23,7 @@ export default function Delivery() {
         <label className="hg-field full">State<select defaultValue=""><option value="" disabled>Select state</option>{['Kuala Lumpur','Selangor','Penang','Johor','Sabah','Sarawak','Other'].map(state=><option key={state}>{state}</option>)}</select></label>
       </div>
       <h2 style={{font:'700 18px Arial,Helvetica,sans-serif',color:'var(--forest)',margin:'22px 0 2px'}}>Choose a delivery method</h2>
-      <label className={`hg-choice ${method==='courier'?'selected':''}`}><input type="radio" name="delivery" checked={method==='courier'} onChange={()=>setMethod('courier')}/><span><strong>Standard courier · RM 12</strong><small>Usually arrives in 3–5 working days within Malaysia.</small></span></label>
+      <label className={`hg-choice ${method==='courier'?'selected':''}`}><input type="radio" name="delivery" checked={method==='courier'} onChange={()=>setMethod('courier')}/><span><strong>Standard courier · {money(12)}</strong><small>Usually arrives in 3–5 working days within Malaysia.</small></span></label>
       <label className={`hg-choice ${method==='pickup'?'selected':''}`}><input type="radio" name="delivery" checked={method==='pickup'} onChange={()=>setMethod('pickup')}/><span><strong>Atelier collection · Free</strong><small>We’ll show collection details in this preview after choosing.</small></span></label>
       <div className="hg-form-actions"><a href={`${BASE}Bag`}>← Return to bag</a><button className="hg-btn" onClick={()=>setFeedback('Delivery choice noted for this preview. Your details were not sent or saved.')}>SAVE DELIVERY PREVIEW <ArrowRight size={15}/></button></div>
       {feedback&&<div className="hg-state" role="status">{feedback}</div>}

@@ -1,16 +1,17 @@
-import { useMemo, useState } from 'react';
-import { BASE, Frame, Notice, items, money, photo } from './_shared';
+import { useState } from 'react';
+import { BASE, Frame, Notice, useItems, money, photo } from './_shared';
 
 const sampleRecords: {id:string;date:string;status:string;lines:[string,number][];delivery:string;payment:string}[]=[
   {id:'H-2408',date:'18 Aug 2025',status:'Delivered',lines:[['solace',1],['arc',1]],delivery:'Kuala Lumpur · Sample address omitted',payment:'Sample method · not charged'},
   {id:'H-2416',date:'02 Sep 2025',status:'In transit',lines:[['rill',1]],delivery:'Selangor · Sample address omitted',payment:'Sample method · not charged'},
 ];
-const records = sampleRecords.map(record => ({...record, total:record.lines.reduce((sum,[id,qty])=>sum+items.find(item=>item.id===id)!.price*qty,0)}));
 export default function Orders() {
+  const items=useItems();
+  const records = sampleRecords.map(record => ({...record, total:record.lines.reduce((sum,[id,qty])=>sum+items.find(item=>item.id===id)!.price*qty,0)}));
   const [filter,setFilter]=useState('All orders');
   const [expanded,setExpanded]=useState<string|null>('H-2408');
   const [detailTab,setDetailTab]=useState('Delivery details');
-  const filtered=useMemo(()=>records.filter(o=>filter==='All orders'||(filter==='Delivered'?o.status==='Delivered':o.status==='In transit')),[filter]);
+  const filtered=records.filter(o=>filter==='All orders'||(filter==='Delivered'?o.status==='Delivered':o.status==='In transit'));
   return <Frame><Notice/><main className="hg-page hg-orders-layout">
     <aside className="hg-side-menu"><h2>Your account</h2><nav><a href={`${BASE}Login`}>My details</a><a href={`${BASE}Orders`}>My orders</a><a href={`${BASE}Login`}>Address book</a><a href={`${BASE}Login`}>Account preferences</a></nav><p className="hg-notice-inline" style={{marginTop:22}}>Sample account records only. No personal information is shown.</p></aside>
     <section className="hg-orders-main"><p className="hg-eyebrow">A little history</p><h1>My orders</h1><div className="hg-tabs" role="tablist">{['All orders','In transit','Delivered'].map(tab=><button key={tab} role="tab" aria-selected={filter===tab} className={filter===tab?'active':''} onClick={()=>setFilter(tab)}>{tab}</button>)}</div>

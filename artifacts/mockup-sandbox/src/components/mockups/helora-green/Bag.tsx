@@ -1,15 +1,16 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
-import { BASE, Frame, Notice, getDemoBag, items, money, photo, ProductCards, setDemoBag } from './_shared';
+import { BASE, Frame, Notice, getDemoBag, useItems, money, photo, ProductCards, setDemoBag } from './_shared';
 
 export default function Bag() {
+  const items=useItems();
   const [bag,setBagState]=useState(getDemoBag);
   const updateBag=(next: typeof bag | ((old:typeof bag)=>typeof bag))=>setBagState(old=>{
     const value=typeof next==='function'?next(old):next;
     setDemoBag(value);
     return value;
   });
-  const lines=useMemo(()=>bag.map(line=>({...items.find(p=>p.id===line.id)!,qty:line.qty})),[bag]);
+  const lines=useMemo(()=>bag.map(line=>({...items.find(p=>p.id===line.id)!,qty:line.qty})),[bag,items]);
   const total=lines.reduce((sum,line)=>sum+line.price*line.qty,0);
   const change=(id:string,delta:number)=>updateBag(old=>old.map(line=>line.id===id?{...line,qty:line.qty+delta}:line).filter(line=>line.qty>0));
   const add=(id:string)=>updateBag(old=>old.some(line=>line.id===id)?old.map(line=>line.id===id?{...line,qty:line.qty+1}:line):[...old,{id,qty:1}]);
