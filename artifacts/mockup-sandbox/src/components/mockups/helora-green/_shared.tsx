@@ -11,7 +11,6 @@ export const SHOP_PATH = '/__mockup/shop';
 export const photo = (name: string) => `/__mockup/images/${name}`;
 export type CartLine = { id: string; qty: number; size?: string };
 const BAG_KEY = 'helora-green-demo:bag';
-const DELIVERY_KEY = 'helora-green-demo:delivery';
 export function getDemoBag(): CartLine[] {
   try {
     const value = sessionStorage.getItem(BAG_KEY);
@@ -21,12 +20,6 @@ export function getDemoBag(): CartLine[] {
 }
 export function setDemoBag(bag: CartLine[]) {
   try { sessionStorage.setItem(BAG_KEY,JSON.stringify(bag)); } catch { /* demo remains usable in memory */ }
-}
-export function getDemoDelivery(): 'courier'|'pickup' {
-  try { return sessionStorage.getItem(DELIVERY_KEY)==='pickup'?'pickup':'courier'; } catch { return 'courier'; }
-}
-export function setDemoDelivery(method:'courier'|'pickup') {
-  try { sessionStorage.setItem(DELIVERY_KEY,method); } catch { /* demo remains usable in memory */ }
 }
 export const items = heloraProducts.map(product => ({
   ...product,
