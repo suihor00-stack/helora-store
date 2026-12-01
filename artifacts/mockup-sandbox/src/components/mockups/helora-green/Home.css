@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,200;1,500&display=swap');
-
 .hg.hg-home {
   --burgundy: #5A1F2A;
   --burgundy-hover: #7A2E3B;
@@ -211,12 +209,11 @@
 }
 .hg-meaning-left { display:flex; align-items:center; justify-content:center; min-width:0; }
 .hg-home .hg-meaning-grid .hg-formula {
-  --words-style:normal;
   position:relative;
   isolation:isolate;
   container-type:inline-size;
-  display:grid;
-  grid-template-columns:max-content;
+  display:flex;
+  flex-direction:column;
   align-items:stretch;
   width:clamp(300px,36vw,540px);
   max-width:100%;
@@ -225,17 +222,13 @@
   font-family:'Inter Tight','Inter',sans-serif;
   letter-spacing:0;
 }
-.hg-formula-pair { display:flex; align-items:center; gap:3cqw; }
-.hg-formula-words { display:flex; flex-direction:column; gap:.22em; font-size:33cqw; font-weight:500; font-style:var(--words-style); letter-spacing:-.045em; line-height:.92; }
+.hg-formula-pair { display:flex; align-items:center; gap:4cqw; }
+.hg-formula-words { display:flex; flex-direction:column; gap:.22em; font-size:33cqw; font-weight:500; letter-spacing:-.045em; line-height:.92; }
 .hg-formula-words > span { display:block; }
-.hg-formula-plus { color:#B79A63; font-family:'Inter Tight','Inter',sans-serif; font-style:normal; font-weight:200; font-size:28cqw; line-height:1; letter-spacing:0; align-self:center; flex:none; }
-.hg-formula-eqrow { display:flex; align-items:center; gap:3cqw; margin-top:8cqw; width:100%; min-width:0; padding-right:2.3cqw; }
-.hg-formula-eq { color:#B79A63; font-family:'Inter Tight','Inter',sans-serif; font-style:normal; font-weight:200; font-size:24cqw; line-height:1; letter-spacing:0; margin-left:0; transform:translate(-2.3cqw,.65cqw); flex:none; }
-/* Compensate for the supplied SVG's empty left margin, without editing its artwork. */
-.hg-formula-eqrow .hg-meaning-wordmark { flex:1 1 0; width:0; min-width:0; height:auto; display:block; margin-left:-14cqw; }
-@container style(--words-style:italic) {
-  .hg-formula-words { letter-spacing:-.04em; }
-}
+.hg-formula-plus { color:#B79A63; font-weight:300; font-size:15cqw; line-height:1; letter-spacing:0; flex:none; }
+.hg-formula-eqrow { display:flex; align-items:center; gap:4cqw; margin-top:8cqw; width:100%; min-width:0; }
+.hg-formula-eq { color:#B79A63; font-weight:300; font-size:12cqw; line-height:1; margin-left:-.5cqw; flex:none; }
+.hg-formula-eqrow .hg-meaning-wordmark { flex:1 1 auto; width:100%; min-width:0; height:auto; display:block; }
 @media (max-width:819px) {
   .hg-home .hg-meaning-grid .hg-formula { width:clamp(260px,78vw,420px); }
 }
