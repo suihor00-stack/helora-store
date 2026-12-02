@@ -1,4 +1,7 @@
 .hg.hg-home {
+  width:100%;
+  max-width:none;
+  margin-inline:0;
   --burgundy: #5A1F2A;
   --burgundy-hover: #7A2E3B;
   --emerald: #213A32;
@@ -12,6 +15,7 @@
   --font-product: 'Barlow Condensed', sans-serif;
   font-family:var(--font-ui);
 }
+.hg-home > .hg-home-page { width:100%; max-width:none; margin:0; }
 .hg-home :is(h1,h2,h3) {
   font-family:var(--font-display);
   font-weight:700;
@@ -108,7 +112,7 @@
 .hg-home .hg-home-actions .hg-home-heart:hover,
 .hg-home .hg-home-actions .hg-home-action-icon:hover { color:var(--burgundy); }
 .hg-home .hg-start { padding:52px 0 80px; background:var(--ivory); }
-.hg-pieces-container { width:100%; max-width:1200px; margin-inline:auto; padding:0 clamp(20px,5vw,64px); }
+.hg-pieces-container,.hg-home-content { width:100%; max-width:1200px; margin:0 auto; padding-inline:clamp(20px,5vw,64px); }
 .hg-home .hg-best-head { display:block; margin-bottom:36px; }
 .hg-home .hg-best-head .hg-eyebrow { max-width:none; margin:0 0 16px; color:var(--taupe); }
 .hg-home .hg-best-head h2 {
@@ -184,7 +188,7 @@
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  padding:63px clamp(24px,4.7vw,72px) 96px;
+  padding:63px 0 96px;
   background:var(--burgundy);
   color:var(--ivory);
 }
@@ -239,13 +243,17 @@
 .hg-home .hg-meaning-copy a:hover { color:var(--gold); }
 .hg-home .hg-home-newsletter {
   min-height:255px;
-  padding:56px clamp(24px,5vw,72px);
+  padding:56px 0;
+  display:grid;
+  align-items:center;
+  background:var(--stone);
+  color:var(--ink);
+}
+.hg-home-newsletter-inner {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(110px,.65fr);
   gap:clamp(24px,4vw,52px);
   align-items:center;
-  background:var(--stone);
-  color:var(--ink);
 }
 .hg-home-newsletter .hg-eyebrow { color:var(--taupe); margin-bottom:15px; }
 .hg-home .hg-home-newsletter h2 { margin:0; font:700 clamp(40px,6vw,88px)/.95 var(--font-display); letter-spacing:-.045em; }
@@ -259,7 +267,7 @@
 @media (max-width:767px) {
   .hg-meaning-grid { grid-template-columns:minmax(0,1fr); gap:44px; margin-top:38px; }
   .hg-home .hg-meaning { padding-top:44px; padding-bottom:63px; }
-  .hg-home .hg-home-newsletter { grid-template-columns:minmax(0,1fr); gap:30px; }
+  .hg-home-newsletter-inner { grid-template-columns:minmax(0,1fr); gap:30px; }
   .hg-home-newsletter-fineprint { max-width:290px; }
 }
 @media (prefers-reduced-motion:reduce) {

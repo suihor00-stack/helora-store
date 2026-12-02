@@ -36,7 +36,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
   const storyProduct=heloraCatalog.find(product=>product.slug==='solace-pendant' && product.collection==='essentials');
   return <div className="hg hg-home">
       <HomeHeader/>
-      <main className="hg-page">
+      <main className="hg-page hg-home-page">
         <section className="hg-hero">
           <img src={photo('helora-campaign-current.jpg')} alt="A HELORA campaign portrait in warm amber light wearing sculptural jewellery"/>
           <div className="hg-hero-copy"><img src={photo('helora-wordmark-white.png')} alt="HELORA"/><p>WEAR YOUR AURA.</p><a className="hg-btn hg-home-cta" href={`${BASE}Home#pieces`}>Shop the collection <ArrowRight size={15}/></a></div>
@@ -68,6 +68,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
         </section>
         <section className="hg-meaning" aria-labelledby="hg-meaning-title">
           <Aura/>
+          <div className="hg-home-content">
           <div className="hg-meaning-label"><span>THE MEANING</span><span>02</span></div>
           <div className="hg-meaning-grid">
             <div className="hg-meaning-left">
@@ -99,8 +100,10 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
               <a href="#rings">Discover Signature →</a>
             </div>
           </div>
+          </div>
         </section>
         <section className="hg-home-newsletter" aria-labelledby="hg-newsletter-title">
+          <div className="hg-home-content hg-home-newsletter-inner">
           <div><p className="hg-eyebrow">HELORA, in your inbox</p><h2 id="hg-newsletter-title">Keep in touch.</h2></div>
           <div>
             <form className="hg-home-newsletter-form" onSubmit={event=>{event.preventDefault();setNewsletterPreview(true)}}>
@@ -110,6 +113,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
             {newsletterPreview&&<p className="hg-home-newsletter-status" role="status">Design preview — no subscription was created.</p>}
           </div>
           <p className="hg-home-newsletter-fineprint">Studio notes, new pieces, occasional thoughts. Unsubscribe anytime.</p>
+          </div>
         </section>
       </main>
       <Footer shopHref={`${SHOP_PATH}?market=${market}`} market={market}/>

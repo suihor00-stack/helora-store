@@ -1,10 +1,10 @@
 .hg .hg-footer {
-  padding:72px clamp(20px,5vw,64px) 32px;
+  padding:72px 0 32px;
   background:#213A32;
   color:#F4F1EA;
   font-family:Inter,sans-serif;
 }
-.hg-footer .hg-footer-inner { max-width:1200px; margin-inline:auto; }
+.hg-footer .hg-footer-inner { width:100%; max-width:1200px; margin:0 auto; padding-inline:clamp(20px,5vw,64px); }
 .hg-footer .hg-footer-top { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:32px; align-items:start; }
 .hg-footer .hg-footer-brand { grid-column:1/6; min-width:0; }
 .hg-footer .hg-footer-logo { display:block; width:auto; height:56px; max-width:100%; overflow:hidden; opacity:1; }
