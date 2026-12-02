@@ -3,6 +3,12 @@ name: Homepage visual direction
 description: User-specified homepage identity and scope of the editorial redesign.
 ---
 
+The approved Design frames are the reference for the Website app, not an alternative storefront users should see separately. All real Website routes must share the approved header and footer. “Our Story” must open a standalone `/about` page, never a modal over the homepage.
+
+**Why:** The user found the Website still showed the retired “Start here.” title and dark “Wear Your Aura.” box while the approved design existed only in the canvas, and explicitly requested one consistent Website version.
+
+**How to apply:** For future Website changes, work on the actual Website artifact and preserve this shared layout across shopping, checkout, account and informational routes. Do not mistake a Design-frame edit for an implemented Website change.
+
 The homepage should feel like a clean, confident, minimal editorial store using HELORA branding and warm campaign photography. Forest green must remain a visible unifying brand color alongside warm ivory and pale stone, rather than letting espresso brown dominate. Use the supplied custom HELORA wordmark artwork wherever the brand appears, never retype it in a font. Header, hero and footer retain their image assets; the meaning equation uses the user's requested inline SVG rendition.
 
 **Why:** The user replaced the earlier delicate-serif direction with a bold store direction, while explicitly protecting their existing wordmark assets.

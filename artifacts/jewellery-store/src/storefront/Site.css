@@ -1,0 +1,31 @@
+/* Shared Website shell; no sandbox stylesheet or old homepage layout is loaded. */
+html { scroll-behavior:auto; }
+body { margin:0; background:#F4F1EA; font-family:Inter,sans-serif; }
+.hg.hg-shared-chrome { min-height:0; }
+.hg-content-page { max-width:1200px; margin:auto; padding:56px 24px 88px; }
+.hg-content-page :is(h1,h2,h3) { color:#2B1D1A; font-family:'Inter Tight',Inter,sans-serif; }
+.hg-content-page h1 { font-size:clamp(36px,5vw,64px); margin:0 0 32px; }
+.hg-content-page h2 { font-size:28px; margin:0 0 24px; }
+.hg-content-page h3 { font-size:24px; }
+.hg-content-page p { font-size:15px; line-height:1.8; margin:0 0 20px; }
+.hg-content-page em { color:inherit; font-style:normal; }
+.hg-content-page a { color:#213A32; text-underline-offset:4px; }
+.hg-content-section { padding-top:32px; margin-top:32px; border-top:1px solid #E4E0D6; }
+.hg-about-founder,.hg-about-meaning { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+.hg-founder-placeholder { min-height:480px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px; background:#E4E0D6; color:#8A7A72; }
+.hg-reading { max-width:800px; }
+.hg-content-page .hg-content-meta { color:#8A7A72; font-size:12px; }
+.hg-journal-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 32px; margin:48px 0; }
+.hg-journal-art { height:220px; display:grid; place-items:center; background:#213A32; color:#F4F1EA; font:500 72px 'Inter Tight',sans-serif; margin-bottom:24px; }
+.hg-journal-grid article:nth-child(even) .hg-journal-art { background:#5A1F2A; }
+.hg-content-page :is(.loose-page,.collection-detail-page) { background:transparent; color:#2B1D1A; font-family:Inter,sans-serif; }
+.hg-content-page :is(.loose-page,.collection-detail-page) :is(h1,h2,h3,button,input,select) { font-family:inherit; }
+.hg-content-page .collection-detail-nav { display:none; }
+.hg-content-page .collection-detail-hero { background:#213A32; color:#F4F1EA; }
+.hg-content-page .collection-detail-hero h1,.hg-content-page .collection-detail-hero em { color:inherit; }
+.hg-content-page .collection-detail-page > footer { display:none; }
+@media(max-width:760px) {
+  .hg-content-page { padding:32px 18px 56px; }
+  .hg-about-founder,.hg-about-meaning,.hg-journal-grid { grid-template-columns:1fr; gap:32px; }
+  .hg-founder-placeholder { min-height:320px; }
+}
