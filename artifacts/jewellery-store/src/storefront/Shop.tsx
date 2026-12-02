@@ -34,7 +34,7 @@ export default function Shop() {
 
   return <div className="hg hg-home hg-shop">
     <HomeHeader/>
-    <main className="hg-shop-main">
+    <main className="container hg-shop-main">
       <div className="hg-shop-breadcrumb" aria-label="Breadcrumb">
         <a href={`${BASE}Home?market=${market}`}>Home</a><span aria-hidden="true">/</span><span>Shop</span><span aria-hidden="true">/</span><strong>Shop All</strong>
       </div>

@@ -57,8 +57,8 @@ export function Checkout({initialStep,noCod=false}:{initialStep:Step;noCod?:bool
     navigate('Payment');
   }
   return <Frame><Notice/><div className="hg-checkout-surface">
-    <div className="hg-checkout-header"><img src={photo('helora-wordmark.png')} alt="HELORA"/></div>
-    <main className="hg-page hg-checkout hg-checkout-refined">
+    <div className="hg-checkout-header"><div className="container"><img src={photo('helora-wordmark.png')} alt="HELORA"/></div></div>
+    <main className="container hg-page hg-checkout hg-checkout-refined">
       <section className="hg-checkout-main" ref={main} style={reservedHeight?{minHeight:reservedHeight}:undefined}>
         <nav className="hg-checkout-progress" aria-label="Checkout progress">
           {step==='Payment'?<a href={`${BASE}Delivery`} onClick={e=>{e.preventDefault();navigate('Delivery');}}><Check size={12}/>Details</a>:<span className="active" aria-current="step">Details</span>}

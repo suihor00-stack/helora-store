@@ -165,7 +165,7 @@ export default function OrderDetail() {
   return (
     <Frame>
       <Notice />
-      <main className="hg-page hg-order-detail-page">
+      <main className="container hg-page hg-order-detail-page">
         <a className="hg-back-orders" href={`${BASE}account/orders`}>← My orders</a>
         {order ? (
           <>

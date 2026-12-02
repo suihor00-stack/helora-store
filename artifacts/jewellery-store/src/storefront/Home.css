@@ -112,7 +112,6 @@
 .hg-home .hg-home-actions .hg-home-heart:hover,
 .hg-home .hg-home-actions .hg-home-action-icon:hover { color:var(--burgundy); }
 .hg-home .hg-start { padding:52px 0 80px; background:var(--ivory); }
-.hg-pieces-container,.hg-home-content { width:100%; max-width:1200px; margin:0 auto; padding-inline:clamp(20px,5vw,64px); }
 .hg-home .hg-best-head { display:block; margin-bottom:36px; }
 .hg-home .hg-best-head .hg-eyebrow { max-width:none; margin:0 0 16px; color:var(--taupe); }
 .hg-home .hg-best-head h2 {
@@ -290,7 +289,7 @@
   .hg-home .hg-bestgrid::-webkit-scrollbar { display:none; }
   .hg-home .hg-bestcard { scroll-snap-align:start; }
 }
-.hg-product-detail { max-width:1200px; margin:auto; padding:48px clamp(20px,5vw,64px) 80px; }
+.hg-product-detail { padding-block:48px 80px; }
 .hg-product-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:32px; align-items:center; }
 .hg-product-detail-image { aspect-ratio:4/5; background:#F3F1EC; }
 .hg-product-detail-image img { width:100%; height:100%; padding:8%; object-fit:contain; }

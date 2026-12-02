@@ -1,4 +1,4 @@
-.hg-shop-main { max-width:1200px; margin:0 auto; padding:22px clamp(20px,5vw,64px) 88px; }
+.hg-shop-main { padding-block:22px 88px; }
 .hg-shop-breadcrumb { display:flex; align-items:center; gap:10px; color:var(--taupe); font:400 11px/1.5 var(--font-ui); }
 .hg-shop-breadcrumb a { text-decoration:none; }
 .hg-shop-breadcrumb a:hover { color:var(--emerald); text-decoration:underline; text-underline-offset:3px; }

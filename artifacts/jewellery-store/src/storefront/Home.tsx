@@ -60,7 +60,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
           </div>
         </section>
         <section id="pieces" className="hg-start">
-          <div className="hg-pieces-container">
+          <div className="container hg-pieces-container">
           <div className="hg-best-head"><p className="hg-eyebrow">THE PIECES WE RETURN TO</p><h2>The ones you reach for.</h2><p className="hg-pieces-description">Small expressions of self, meant to be worn often. Find the one that feels like you.</p></div>
           <div className="hg-bestgrid">{heloraCatalog.slice(0,3).map(product=><ProductTile key={product.id} product={product} priority categoryAnchor/>)}</div>
           <div className="hg-view-all-wrap"><a className="hg-view-all" href={`${SHOP_PATH}?market=${market}`}>VIEW ALL PIECES →</a></div>
@@ -68,7 +68,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
         </section>
         <section className="hg-meaning" aria-labelledby="hg-meaning-title">
           <Aura/>
-          <div className="hg-home-content">
+          <div className="container hg-home-content">
           <div className="hg-meaning-label"><span>THE MEANING</span><span>02</span></div>
           <div className="hg-meaning-grid">
             <div className="hg-meaning-left">
@@ -103,7 +103,7 @@ export default function Home({loginPreview=false}:{loginPreview?:boolean}) {
           </div>
         </section>
         <section className="hg-home-newsletter" aria-labelledby="hg-newsletter-title">
-          <div className="hg-home-content hg-home-newsletter-inner">
+          <div className="container hg-home-content hg-home-newsletter-inner">
           <div><p className="hg-eyebrow">HELORA, in your inbox</p><h2 id="hg-newsletter-title">Keep in touch.</h2></div>
           <div>
             <form className="hg-home-newsletter-form" onSubmit={event=>{event.preventDefault();setNewsletterPreview(true)}}>

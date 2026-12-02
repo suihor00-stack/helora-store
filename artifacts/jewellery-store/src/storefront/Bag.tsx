@@ -15,7 +15,7 @@ export default function Bag() {
   const change=(id:string,size:string|undefined,delta:number)=>updateBag(old=>old.map(line=>line.id===id&&line.size===size?{...line,qty:line.qty+delta}:line).filter(line=>line.qty>0));
   const add=(id:string)=>updateBag(old=>old.some(line=>line.id===id)?old.map(line=>line.id===id?{...line,qty:line.qty+1}:line):[...old,{id,qty:1}]);
   const count=bag.reduce((sum,line)=>sum+line.qty,0);
-  return <Frame count={count}><Notice/><main className="hg-page hg-checkout">
+  return <Frame count={count}><Notice/><main className="container hg-page hg-checkout">
     <section className="hg-checkout-main">
       <p className="hg-eyebrow">Your edit / {count} {count===1?'piece':'pieces'}</p><h1>Shopping bag</h1>
       {lines.length?<div className="hg-products">{lines.map(line=><article className="hg-line" key={`${line.id}:${line.size??''}`}>

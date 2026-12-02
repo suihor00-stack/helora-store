@@ -36,7 +36,7 @@ export function canonicalPath(path:string,search=window.location.search) {
 }
 
 function ContentShell({children}:{children:ReactNode}) {
-  return <Frame><Notice/><div className="hg-content-page">{children}</div></Frame>;
+  return <Frame><Notice/><div className="container hg-content-page">{children}</div></Frame>;
 }
 
 function WebsiteRoutes() {

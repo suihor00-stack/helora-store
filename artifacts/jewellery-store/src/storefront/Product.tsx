@@ -76,7 +76,7 @@ export default function Product() {
 
   return <div className="hg hg-home hg-product-page" data-collection={product?.collection}>
     <HomeHeader />
-    <main className="hg-product-detail">
+    <main className="container hg-product-detail">
       {!product ? <section className="hg-product-not-found" aria-live="polite">
         <p className="hg-product-eyebrow">HELORA · PIECES TO KEEP CLOSE</p>
         <h1>We couldn’t find that piece.</h1>

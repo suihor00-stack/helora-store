@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 .hg-account-orders {
-  max-width: 1200px;
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 64px;
   padding: 52px 24px 88px;
@@ -271,7 +270,6 @@
 }
 
 .hg-order-detail-page {
-  max-width: 1200px;
   padding: 38px 24px 88px;
 }
 .hg-back-orders {
@@ -302,9 +300,6 @@
 .hg-detail-header > div > span:first-child {
   color: #8a7a72;
   font: 400 14px/1.4 "Inter", sans-serif;
-}
-.hg-detail-main-column {
-  max-width: 1200px;
 }
 .hg-detail-section {
   padding-top: 19px;

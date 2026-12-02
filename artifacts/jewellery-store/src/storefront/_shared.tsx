@@ -42,7 +42,7 @@ export function Header({count}:{count?:number}) {
 export function Footer({shopHref = SHOP_PATH}: {shopHref?: string; market?: Market}) {
   const market = useMarket();
   return <footer className="hg-footer" id="site-footer">
-    <div className="hg-footer-inner">
+    <div className="container hg-footer-inner">
       <div className="hg-footer-top">
         <div className="hg-footer-brand"><FooterLogo/><p className="hg-footer-tagline">Wear Your Aura.</p></div>
         <nav className="hg-footer-links" aria-label="Footer">

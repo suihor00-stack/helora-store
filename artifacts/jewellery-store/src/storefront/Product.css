@@ -12,9 +12,7 @@
 }
 
 .hg-product-page .hg-product-detail {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 29px clamp(20px, 5vw, 64px) 0;
+  padding-block: 29px 0;
 }
 
 .hg-product-page .hg-product-breadcrumbs {
@@ -462,7 +460,6 @@
 }
 
 .hg-product-page .hg-product-recommendations-head {
-  max-width: 1200px;
   margin: 0 auto 30px;
 }
 
@@ -475,7 +472,6 @@
 
 .hg-product-page .hg-product-recommendation-grid {
   display: grid;
-  max-width: 1200px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   align-items: start;

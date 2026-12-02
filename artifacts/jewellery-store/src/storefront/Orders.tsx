@@ -78,7 +78,7 @@ export default function Orders() {
   return (
     <Frame>
       <Notice />
-      <main className="hg-page hg-orders-layout hg-account-orders">
+      <main className="container hg-page hg-orders-layout hg-account-orders">
         <aside className="hg-side-menu hg-orders-side">
           <h2>Your account</h2>
           <nav aria-label="Account">

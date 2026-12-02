@@ -11,6 +11,7 @@ export function HomeHeader({count:providedCount}:{count?:number}) {
     ? `${SHOP_PATH}?category=${encodeURIComponent(category)}&market=${market}`
     : `${homeHref}#${anchor}`;
   return <header className="hg-header hg-home-header">
+    <div className="container hg-header-inner">
     <nav className="hg-nav hg-home-nav" aria-label="Main navigation">
       <a data-testid="header-shop-link" href={`${SHOP_PATH}?market=${market}`}>Shop</a>
       <a data-testid="header-category-necklaces" href={categoryHref('Necklaces','necklaces')}>Necklaces</a>
@@ -22,6 +23,7 @@ export function HomeHeader({count:providedCount}:{count?:number}) {
       <a className="hg-home-heart" href={`${BASE}wishlist`} aria-label="Wishlist"><Heart size={19} strokeWidth={1.6}/></a>
       <a className="hg-home-action-icon" href={`${BASE}account`} aria-label="Account" title="Account"><UserRound size={19} strokeWidth={1.6} aria-hidden="true"/></a>
       <a className="hg-home-action-icon" href={`${BASE}bag`} aria-label={`Cart, ${count} items`} title="Cart"><ShoppingCart size={19} strokeWidth={1.6} aria-hidden="true"/><span className="hg-home-cart-count">{count}</span></a>
+    </div>
     </div>
   </header>;
 }
