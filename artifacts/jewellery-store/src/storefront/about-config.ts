@@ -4,7 +4,8 @@ export const aboutConfig = {
   breadcrumb: ['Home', 'About us'],
   rows: [
     {
-      heading: ['About', 'HELORA'],
+      heading: 'About HELORA',
+      lead: 'Your aura, worn close.',
       image: 'helora-wearing-editorial.jpg',
       imageAlt: 'HELORA rings and bracelets worn in a quiet, sunlit portrait',
       blocks: [
@@ -14,7 +15,8 @@ export const aboutConfig = {
       ],
     },
     {
-      heading: ['Our', 'Promise'],
+      heading: 'Our Promise',
+      lead: 'Fine details, quietly finished.',
       image: 'helora-detail.jpg',
       imageAlt: 'A HELORA ring and pendant arranged in warm natural light',
       blocks: [
@@ -24,5 +26,6 @@ export const aboutConfig = {
       ],
     },
   ],
+  nameBand: { label: 'THE NAME', heading: 'Halo + aura = HELORA.' },
   shopLink: { label: 'Shop the pieces →', href: '/shop' },
 } as const;

@@ -1,5 +1,9 @@
 .hg.hg .helora-about.helora-about {
-  padding-block: clamp(22px, 2.6vw, 38px) clamp(48px, 6vw, 84px);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-block: clamp(22px, 2.6vw, 38px) 0;
+  background: #F4F1EA;
   color: #2B1D1A;
   font-family: 'Inter', sans-serif;
 }
@@ -8,7 +12,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  margin: 0 0 clamp(18px, 2vw, 28px);
+  margin-block: 0 clamp(18px, 2vw, 28px);
   color: #8A7A72;
   font: 400 12px/1.4 'Inter', sans-serif;
 }
@@ -27,11 +31,6 @@
   color: #2B1D1A;
 }
 
-.hg.hg .helora-about .helora-about__rows {
-  display: grid;
-  gap: clamp(26px, 3vw, 44px);
-}
-
 .hg.hg .helora-about .helora-about__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -44,7 +43,9 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
   object-fit: cover;
 }
 
@@ -52,31 +53,39 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .hg.hg .helora-about .helora-about__heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
   margin: 0;
   color: #2B1D1A;
   font: 700 clamp(32px, 3.6vw, 56px)/1.05 'Inter Tight', sans-serif;
   letter-spacing: -0.04em;
+  text-align: left;
+}
+
+.hg.hg .helora-about .helora-about__lead {
+  max-width: 22ch;
+  margin: 28px 0 0;
+  color: #2B1D1A;
+  font: 500 clamp(20px, 1.9vw, 28px)/1.3 'Inter Tight', sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .hg.hg .helora-about .helora-about__blocks {
   display: grid;
-  gap: 28px;
-  margin: auto 0 0;
-  padding: 0 0 8px;
+  gap: 0;
+  margin: 56px 0 0;
+  padding: 0;
 }
 
 .hg.hg .helora-about .helora-about__block {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 26fr) minmax(0, 74fr);
   gap: 12px;
   align-items: start;
+  border-top: 1px solid #E4E0D6;
+  padding-block: 20px;
 }
 
 .hg.hg .helora-about .helora-about__block dt {
@@ -91,11 +100,62 @@
   max-width: 46ch;
   margin: 0;
   color: #2B1D1A;
-  font: 400 15px/1.6 'Inter', sans-serif;
+  font: 400 16px/1.65 'Inter', sans-serif;
+}
+
+.hg.hg .helora-about .helora-about__row--mirrored .helora-about__image {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.hg.hg .helora-about .helora-about__row--mirrored .helora-about__copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.hg.hg .helora-about .helora-about__band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-block: clamp(56px, 6vw, 96px);
+  padding-block: clamp(56px, 7vw, 112px);
+  background: #5A1F2A;
+  text-align: center;
+}
+
+/* The homepage aura's gradient colours, without its noise blend or filters. */
+.hg.hg .helora-about .helora-about__band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .5;
+  background:
+    radial-gradient(ellipse 45% 110% at 50% 50%, rgba(246,221,168,.80) 0%, rgba(224,164,88,.66) 14%, rgba(200,90,78,.50) 36%, rgba(142,47,69,.30) 62%, rgba(90,31,42,0) 100%),
+    radial-gradient(ellipse 40% 90% at 25% 15%, rgba(224,110,92,.50) 0%, rgba(224,110,92,.22) 50%, rgba(224,110,92,0) 100%),
+    radial-gradient(ellipse 50% 100% at 40% 95%, rgba(47,110,92,.55) 0%, rgba(47,110,92,.22) 52%, rgba(47,110,92,0) 100%),
+    radial-gradient(ellipse 35% 80% at 75% 60%, rgba(200,90,120,.38) 0%, rgba(200,90,120,0) 100%);
+}
+
+.hg.hg .helora-about .helora-about__band-label {
+  margin: 0 0 18px;
+  color: #B79A63;
+  font: 400 12px/1.5 'Inter', sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.hg.hg .helora-about .helora-about__band-heading {
+  margin: 0;
+  color: #F4F1EA;
+  font: 700 clamp(28px, 3.4vw, 52px)/1.05 'Inter Tight', sans-serif;
+  letter-spacing: -.04em;
+  white-space: nowrap;
 }
 
 .hg.hg .helora-about .helora-about__shop {
-  margin-top: clamp(34px, 4vw, 58px);
+  padding-block: 80px;
   text-align: center;
 }
 
@@ -125,37 +185,17 @@
     min-height: 0;
   }
 
-  .hg.hg .helora-about .helora-about__heading {
-    margin-bottom: 28px;
-  }
-
-  .hg.hg .helora-about .helora-about__blocks {
-    margin-top: 0;
-  }
-}
-
-@media (max-width: 900px) {
-  .hg.hg .helora-about .helora-about__rows {
-    gap: 48px;
-  }
-
-  .hg.hg .helora-about .helora-about__row {
-    gap: 18px;
-  }
-
-  .hg.hg .helora-about .helora-about__heading {
-    justify-content: flex-start;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-
-  .hg.hg .helora-about .helora-about__blocks {
-    gap: 20px;
-    padding-bottom: 0;
+  .hg.hg .helora-about .helora-about__row--mirrored > :is(.helora-about__image, .helora-about__copy) {
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .hg.hg .helora-about .helora-about__block {
     grid-template-columns: minmax(0, 1fr);
     gap: 5px;
+  }
+
+  .hg.hg .helora-about .helora-about__band {
+    margin-block: 48px;
   }
 }
