@@ -3,11 +3,11 @@ name: Homepage visual direction
 description: User-specified homepage identity and scope of the editorial redesign.
 ---
 
-When fixed container caps conflict with filling wide screens, prioritize fluid content at roughly 80–90% of the viewport across the Website. The user explicitly chose fluid width over the originally suggested 1560px cap.
+Use the user's latest, restrained desktop scale: a shared 1320px capped container with ivory side margins, rather than the previously approved uncapped fluid-width approach.
 
-**Why:** The user found capped page columns too narrow on approximately 2500px screens and confirmed that viewport coverage takes priority.
+**Why:** After reviewing the fluid version, the user said the site felt too large and explicitly replaced that decision with the 1320px cap and smaller typography.
 
-**How to apply:** Keep one shared content boundary for navigation, pages and footer; retain edge-to-edge section backgrounds. Do not reintroduce a fixed desktop cap from an older brief.
+**How to apply:** Keep navigation, pages and footer on one shared content boundary, with full-bleed section backgrounds outside it. Do not restore the superseded 80–90% viewport-width target.
 
 The approved Design frames are the reference for the Website app, not an alternative storefront users should see separately. All real Website routes must share the approved header and footer. “Our Story” must open a standalone `/about` page, never a modal over the homepage.
 
