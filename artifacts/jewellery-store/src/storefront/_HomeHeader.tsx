@@ -1,6 +1,7 @@
 import { Heart, ShoppingCart, UserRound } from 'lucide-react';
 import { useMarket } from './_market';
 import { BASE, SHOP_PATH, getDemoBag, photo } from './_shared';
+import { showAboutInHeader } from './about-config';
 
 export function HomeHeader({count:providedCount}:{count?:number}) {
   const count = providedCount ?? getDemoBag().reduce((sum, line) => sum + line.qty, 0);
@@ -17,6 +18,7 @@ export function HomeHeader({count:providedCount}:{count?:number}) {
       <a data-testid="header-category-necklaces" href={categoryHref('Necklaces','necklaces')}>Necklaces</a>
       <a data-testid="header-category-earrings" href={categoryHref('Earrings','earrings')}>Earrings</a>
       <a data-testid="header-category-rings" href={categoryHref('Rings','rings')}>Rings</a>
+      {showAboutInHeader && <a data-testid="header-about-link" href={`${BASE}about`}>About us</a>}
     </nav>
     <a className="hg-home-brand" href={homeHref} aria-label="HELORA home"><img className="hg-logo" src={photo('helora-wordmark.png')} alt="HELORA"/></a>
     <div className="hg-actions hg-home-actions">

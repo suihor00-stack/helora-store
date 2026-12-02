@@ -21,7 +21,7 @@ export function footerColumns(shopHref: string) {
       {label:'Contact Us',href:`${BASE}contact`,enabled:true},
     ]},
     {title:'HELORA',links:[
-      {label:'Our Story',href:`${BASE}about`,enabled:true},
+      {label:'About us',href:`${BASE}about`,enabled:true},
       {label:'Journal',href:`${BASE}journal`,enabled:true},
     ]},
   ] satisfies {title:string;links:FooterLink[]}[];

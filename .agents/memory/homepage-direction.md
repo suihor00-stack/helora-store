@@ -9,7 +9,7 @@ Use the user's latest, restrained desktop scale: a shared 1320px capped containe
 
 **How to apply:** Keep navigation, pages and footer on one shared content boundary, with full-bleed section backgrounds outside it. Do not restore the superseded 80–90% viewport-width target.
 
-The approved Design frames are the reference for the Website app, not an alternative storefront users should see separately. All real Website routes must share the approved header and footer. “Our Story” must open a standalone `/about` page, never a modal over the homepage.
+The approved Design frames are the reference for the Website app, not an alternative storefront users should see separately. All real Website routes must share the approved header and footer. “About us” must open a standalone `/about` page, never a modal over the homepage.
 
 **Why:** The user found the Website still showed the retired “Start here.” title and dark “Wear Your Aura.” box while the approved design existed only in the canvas, and explicitly requested one consistent Website version.
 

@@ -26,6 +26,7 @@ export function canonicalPath(path:string,search=window.location.search) {
   if(params.get('about')==='1' && local==='/')return '/about';
   const aliases:Record<string,string>={
     '/Home':'/','/Shop':'/shop','/shop-all':'/shop','/Bag':'/bag','/cart':'/bag',
+    '/our-story':'/about',
     '/Login':'/account','/login':'/account','/Orders':'/account/orders',
     '/Delivery':'/checkout/delivery','/delivery':'/checkout/delivery',
     '/Payment':'/checkout/payment','/PaymentPreview':'/checkout/payment','/payment':'/checkout/payment',
@@ -53,7 +54,7 @@ function WebsiteRoutes() {
     }
   },[path,location,navigate]);
   useEffect(()=>{
-    const label=path==='/'?'HELORA':path.startsWith('/product/')?'Jewellery':path.includes('orders')?'My orders':path.includes('checkout')?'Checkout':path==='/about'?'Our Story':path==='/shop'?'Shop All':path.slice(1).split('/')[0].replace(/^\w/,c=>c.toUpperCase());
+    const label=path==='/'?'HELORA':path.startsWith('/product/')?'Jewellery':path.includes('orders')?'My orders':path.includes('checkout')?'Checkout':path==='/about'?'About us':path==='/shop'?'Shop All':path.slice(1).split('/')[0].replace(/^\w/,c=>c.toUpperCase());
     document.title=label==='HELORA'?label:`${label} · HELORA`;
     let meta=document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if(!meta){meta=document.createElement('meta');meta.name='description';document.head.append(meta);}

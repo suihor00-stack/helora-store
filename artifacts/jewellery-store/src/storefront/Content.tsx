@@ -3,35 +3,7 @@ import { journalEntries, legalPages } from '../LegacyContent';
 import { heloraCatalog, type HeloraProduct } from '../../../../lib/helora-catalog';
 import { ProductTile } from './_ProductTile';
 import { useProductSaved } from './_product-actions';
-
-export function About() {
-  return <Frame><Notice/><main className="container hg-content-page hg-about-page">
-    <p className="hg-eyebrow">HELORA / About</p>
-    <section className="hg-content-section">
-      <p className="hg-eyebrow">A note from our founder <span>01</span></p>
-      <div className="hg-about-founder">
-        <div className="hg-founder-placeholder" role="img" aria-label="Founder portrait space"><span>Founder portrait</span><small>Your photograph will live here</small></div>
-        <div><h1>Be more<br/><em>of yourself.</em></h1>
-          <p>When I first entered the corporate world, my love for dressing up and jewellery earned me the nickname “butterfly.” I was once told to tone it down — to look more professional and less expressive.</p>
-          <p>It made me wonder:</p>
-          <p>Why should we become less of ourselves just to fit someone else's idea of who we should be?</p>
-          <p>That thought became HELORA.</p>
-          <p>We create jewellery not to change who you are, but to reflect who you already are — pieces you choose because they feel like you, not because they seek anyone else's approval.</p>
-          <p>And I learned something along the way: when you feel free to be yourself, you quietly give others permission to do the same.</p>
-          <p>You were never meant to blend in.</p><p>Wear Your <em>Aura.</em></p><p>Founder of HELORA</p>
-        </div>
-      </div>
-    </section>
-    <section className="hg-content-section"><p className="hg-eyebrow">The meaning <span>02</span></p>
-      <div className="hg-about-meaning"><h2>HALO + AURA<br/>= HELORA</h2><div>
-        <h3>What makes you, you?</h3>
-        <p>The way you dress. The way you carry yourself. The little details you choose — even when no one else notices.</p>
-        <p>We call that your aura.</p><p>HELORA is inspired by halo + aura — the light you show and the presence you carry.</p>
-        <p>Because the most beautiful thing you can wear isn&apos;t someone else&apos;s idea of you.</p><p>It&apos;s your own.</p>
-      </div></div>
-    </section>
-  </main></Frame>;
-}
+export { default as About } from './About';
 
 export function Journal({slug}:{slug?:string}) {
   const entry=journalEntries.find(item=>item.slug===slug);
