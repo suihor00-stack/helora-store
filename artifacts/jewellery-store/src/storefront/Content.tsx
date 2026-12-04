@@ -4,6 +4,7 @@ import { heloraCatalog, type HeloraProduct } from '../../../../lib/helora-catalo
 import { ProductTile } from './_ProductTile';
 import { useProductSaved } from './_product-actions';
 export { default as About } from './About';
+export { default as Contact } from './Contact';
 
 export function Journal({slug}:{slug?:string}) {
   const entry=journalEntries.find(item=>item.slug===slug);
@@ -28,7 +29,4 @@ function SavedTile({product}:{product:HeloraProduct}) {
 }
 export function Wishlist() {
   return <Frame><Notice/><main className="container hg-content-page"><h1>Wishlist</h1><div className="hg-bestgrid">{heloraCatalog.map(product=><SavedTile key={product.id} product={product}/>)}</div><a href={`${BASE}shop`}>Shop All</a></main></Frame>;
-}
-export function Contact() {
-  return <Frame><Notice/><main className="container hg-content-page hg-reading"><h1>Contact Us</h1><p><a href="mailto:hello@helora.my">hello@helora.my</a></p></main></Frame>;
 }
