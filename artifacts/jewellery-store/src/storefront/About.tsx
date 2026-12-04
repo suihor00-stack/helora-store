@@ -1,11 +1,40 @@
+import { useLayoutEffect, useRef } from 'react';
 import { BASE, Frame, photo } from './_shared';
 import { aboutConfig } from './about-config';
 import './About.css';
 
 export default function About() {
+  const pageRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+    const copies = [...page.querySelectorAll<HTMLElement>('.helora-about__copy')];
+    const update = () => {
+      for (const copy of copies) {
+        const blocks = copy.querySelector<HTMLElement>('.helora-about__blocks');
+        const image = copy.previousElementSibling as HTMLElement | null;
+        if (!blocks || !image) continue;
+        const height = image.getBoundingClientRect().height;
+        // Prefer 37%; move upward only when the complete copy needs more room.
+        const start = Math.max(0, Math.min(height * 0.37, height - blocks.offsetHeight));
+        copy.style.setProperty('--about-info-start', `${start}px`);
+      }
+    };
+    const observer = new ResizeObserver(update);
+    for (const copy of copies) {
+      observer.observe(copy);
+      if (copy.previousElementSibling) observer.observe(copy.previousElementSibling);
+      const blocks = copy.querySelector('.helora-about__blocks');
+      if (blocks) observer.observe(blocks);
+    }
+    update();
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <Frame>
-      <main className="container helora-about" aria-label="About HELORA">
+      <main ref={pageRef} className="container helora-about" aria-label="About HELORA">
         <nav className="helora-about__breadcrumbs" aria-label="Breadcrumb">
           <a href={BASE}>{aboutConfig.breadcrumb[0]}</a>
           <span aria-hidden="true">/</span>
