@@ -19,6 +19,8 @@
 .hg button,.hg input,.hg select { font: inherit; }
 .hg button { cursor: pointer; }
 .hg a { color: inherit; }
+.hg a.hg-refund-contact-link { color: #2B1D1A; text-decoration: none; }
+.hg a.hg-refund-contact-link:hover { color: #2B1D1A; text-decoration: underline; }
 .hg a.hg-btn { color:var(--paper); }
 .hg a.hg-btn:hover { color:var(--forest); }
 .hg a.hg-btn-outline { color:var(--forest); }
