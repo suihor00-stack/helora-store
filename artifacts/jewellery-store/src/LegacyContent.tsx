@@ -276,11 +276,13 @@ export const legalPages: LegalPage[] = [
     slug: 'refunds-returns',
     title: 'Refund & Return Policy',
     eyebrow: 'Legal / 04',
-    intro: 'Our draft 30-day return framework for pieces that do not feel right.',
+    intro: 'Our draft 7-day return framework for pieces that do not feel right.',
     sections: [
-      { heading: '30-day window', body: 'You may request a return within 30 days of delivery. The piece must be unworn, undamaged and returned in its original packaging, with any tags or accompanying materials included.' },
-      { heading: 'How to start', body: 'Email HELORA with your order number and a short reason for the return. We will review the request and share the return address and next steps. Please wait for approval before sending anything back.' },
-      { heading: 'Refunds and exceptions', body: 'Once the return is received and checked, approved refunds are issued to the original payment method, excluding non-refundable delivery charges where applicable. Custom, personalised, worn or damaged pieces may not qualify. Faulty items will be reviewed with care.' },
+      { heading: 'Changed your mind', body: 'You can return an unworn piece within 7 days of delivery. Trying on is fine. Please keep it unworn and unmarked, in its original packaging. Pierced earrings and sale items cannot be returned for change of mind, unless faulty. Return shipping is at your cost, so please use a tracked service. For Singapore orders, returns go to our Malaysian address.' },
+      { heading: 'If something is not right', body: 'If your order arrives damaged or incorrect, message us within 48 hours with a photo. If a piece is faulty, tell us as soon as you notice. We cover return shipping and will repair, replace or refund as the law requires. Natural tarnish from perfume, chlorine or chemicals is not a fault.' },
+      { heading: 'How to start', body: 'Message us on WhatsApp or email hello@helora.my with your order number and a short reason. Please wait for our reply before sending anything back.' },
+      { heading: 'Refunds', body: 'We check each return when it arrives. Approved refunds go to your original payment method within 7 business days of inspection, in the original currency. If a piece is not in its original condition, we may refund a reduced amount. Bank fees and currency differences are not refunded.' },
+      { heading: 'Your rights', body: 'This policy does not affect your statutory rights under the laws of Malaysia and Singapore.' },
     ],
   },
   {
