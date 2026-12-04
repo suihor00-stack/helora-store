@@ -16,12 +16,33 @@ export default function About() {
         const image = copy.previousElementSibling as HTMLElement | null;
         if (!blocks || !image) continue;
         const height = image.getBoundingClientRect().height;
-        // Prefer 37%; move upward only when the complete copy needs more room.
-        const start = Math.max(0, Math.min(height * 0.37, height - blocks.offsetHeight));
+        const contentHeight = [...blocks.children].reduce(
+          (total, block) => total + block.getBoundingClientRect().height, 0,
+        );
+        const gapCount = Math.max(0, blocks.children.length - 1);
+        let gap = 52;
+        let groupHeight = contentHeight + gap * gapCount;
+        let start = height * 0.38;
+        // Move toward 30% first; tighten the gap only if that is insufficient.
+        if (start + groupHeight > height) {
+          start = Math.max(height * 0.30, height - groupHeight);
+        }
+        if (start + groupHeight > height) {
+          gap = 36;
+          groupHeight = contentHeight + gap * gapCount;
+        }
+        // Keep the complete text visible even at narrower desktop widths.
+        start = Math.max(0, Math.min(start, height - groupHeight));
+        copy.style.setProperty('--about-info-gap', `${gap}px`);
         copy.style.setProperty('--about-info-start', `${start}px`);
       }
     };
-    const observer = new ResizeObserver(update);
+    // Apply resize-driven writes in the next frame to avoid observer-loop errors.
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    });
     for (const copy of copies) {
       observer.observe(copy);
       if (copy.previousElementSibling) observer.observe(copy.previousElementSibling);
@@ -29,7 +50,10 @@ export default function About() {
       if (blocks) observer.observe(blocks);
     }
     update();
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (

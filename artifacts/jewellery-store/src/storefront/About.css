@@ -68,7 +68,7 @@
 
 .hg.hg .helora-about .helora-about__blocks {
   display: grid;
-  gap: 36px;
+  gap: var(--about-info-gap, 52px);
   margin: 0;
   padding: 0;
 }
@@ -76,14 +76,14 @@
 @media (min-width: 901px) {
   .hg.hg .helora-about .helora-about__blocks {
     position: absolute;
-    top: var(--about-info-start, 37%);
+    top: var(--about-info-start, 38%);
     width: 100%;
   }
 }
 
 .hg.hg .helora-about .helora-about__block {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 28fr) minmax(0, 72fr);
   gap: 16px;
   align-items: first baseline;
 }
@@ -160,7 +160,7 @@
   }
 
   .hg.hg .helora-about .helora-about__blocks {
-    gap: 36px;
+    gap: var(--about-info-gap, 52px);
     padding-bottom: 0;
   }
 
