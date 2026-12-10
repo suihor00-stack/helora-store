@@ -1,0 +1,114 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "mDLqBvnUbebT4ilxpZ4oz"
+uri = "file://screenshots/aesop-comparison-home.jpg"
+type = "image"
+title = "Homepage — Before / After"
+description = "HELORA 首页从原有珠宝视觉调整为燕麦白、Fraunces 与克制留白的前后对比。"
+logical_id = "3aa7c0c1-f192-4710-affa-88f386de765f"
+content_hash = "sha256:599c1bf02184f2cdb2700d32e7ad47353d1ecbbe7de38f4643271b21076e97f2"
+size = 212060
+mtime_ms = 1788702121011
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/3aa7c0c1-f192-4710-affa-88f386de765f/85d9583f-7396-4730-acb9-09a3fb3963f6"
+storage_version_token = "1788702151384170"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "eZySwXRnxJdsOLcJOp9A9"
+uri = "file://screenshots/aesop-comparison-about.jpg"
+type = "image"
+title = "About — Before / After"
+description = "About 弹窗去除彩色斜体、大面积强调色与装饰性动效后的前后对比。"
+logical_id = "d5eefa98-9508-49cb-bf69-5477009413a9"
+content_hash = "sha256:a930c903e64c08006f8afbc4c556408ed9dcda7caca6ceb431cdded84ef1d34d"
+size = 203561
+mtime_ms = 1788702121607
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/d5eefa98-9508-49cb-bf69-5477009413a9/4217fbfb-a2b2-4b64-81fe-1d9ed0dd711e"
+storage_version_token = "1788702152723336"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "sIMwGQ8fyS2bErt5mpssd"
+uri = "file://screenshots/aesop-comparison-stone-library.jpg"
+type = "image"
+title = "Stone Library — Before / After"
+description = "Stone Library 列表改为文字筛选、细边框与单一中性色系统后的前后对比。"
+logical_id = "d88e0050-9fdf-4a5f-965e-c66c4d6fb062"
+content_hash = "sha256:3987d886d6c16597f8b542d8fcd18924e716a1f4bfef694d3d844891ea1ea872"
+size = 238065
+mtime_ms = 1788702122339
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/d88e0050-9fdf-4a5f-965e-c66c4d6fb062/592b3dc3-f84a-4dc1-9792-2e1af58d099e"
+storage_version_token = "1788702153990534"
+content_type = "image/jpeg"
+
+[[outputs]]
+id = "GIsMoTi_YRAEadlL_-89h"
+uri = "file://generated-artifacts/helora-targeted-edits-review.html"
+type = "html"
+title = "HELORA 完整改动审核清单"
+description = "列出全部11个改动文件、文案原文与替换后内容、商品价格配置及完整逐文件差异。"
+logical_id = "b8430b0d-6259-44ae-8e5b-2f9ef30464b9"
+content_hash = "sha256:6b9f9ebf2852ac5ba01288e22f76fb665d52e875aac9d9880b7555e7dedeb665"
+size = 78167
+mtime_ms = 1795691802928
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/b8430b0d-6259-44ae-8e5b-2f9ef30464b9/b7fd42d8-80f1-458a-ba84-10acbd1e7cea"
+storage_version_token = "1795691831863214"
+content_type = "text/html"
+
+[[outputs]]
+id = "2DmTKYrzNQlz20zqR7pwi"
+uri = "file://generated-artifacts/helora-burgundy-home-review.html"
+type = "html"
+title = "HELORA 首页配色与文案改动清单"
+description = "全部3个修改文件、每条文字及技术字符串变化、完整差异与手机 WCAG AA 对比度结果。"
+logical_id = "70dadea2-f030-45af-ba32-502c00f13028"
+content_hash = "sha256:fc1e0b30f6c83a540ff8bbb2f55248b8f788300b5f7ffd1cc971f15d1fc89e74"
+size = 20821
+mtime_ms = 1795954499364
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/70dadea2-f030-45af-ba32-502c00f13028/b73846c5-c97d-40e0-9147-96633e81943b"
+storage_version_token = "1795954525485857"
+content_type = "text/html"
+
+[[outputs]]
+id = "MXTks8X3xAf0q9X2OG2ox"
+uri = "file://generated-artifacts/helora-products-order-review.html"
+type = "html"
+title = "HELORA 商品区顺序与文字改动清单"
+description = "全部3个改动文件、每项新增与移除字符串、完整差异与桌面／手机检查结果。"
+logical_id = "f08c4989-dacc-4349-9405-6c5437c1e7d9"
+content_hash = "sha256:2acd4011395797fac244f0a47bd391caa21bd1764edb86d29e0a88c72d3272fc"
+size = 11074
+mtime_ms = 1795962868914
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/f08c4989-dacc-4349-9405-6c5437c1e7d9/3c55a76c-8354-41a1-b13a-27a3f4314d51"
+storage_version_token = "1795962886730443"
+content_type = "text/html"
+
+[[outputs]]
+id = "1Iittiv27in5xt457hi_V"
+uri = "file://generated-artifacts/helora-type-and-product-review.html"
+type = "html"
+title = "HELORA 字体与商品卡片修改清单"
+description = "全部修改文件、样式参数与完整差异，附验证结果和预览范围说明。"
+logical_id = "f6c79d47-02d4-4245-b7dd-3e768cc99045"
+content_hash = "sha256:e00777d8b1d2464200e0667946642c5a54913e1ee274f548adc1cc624893ea1c"
+size = 29892
+mtime_ms = 1795964798970
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/f6c79d47-02d4-4245-b7dd-3e768cc99045/b831e383-6b15-4cb2-882f-2349d3626e46"
+storage_version_token = "1795964816768195"
+content_type = "text/html"
+
+[[outputs]]
+id = "FbWk-BEvvK2n4c6dK4SHX"
+uri = "file://generated-artifacts/helora-shop-restyle-review.html"
+type = "html"
+title = "HELORA 首页与 Shop All 完整修改清单"
+description = "列出全部17个修改文件、所有样式参数、完整差异和验证结果。"
+logical_id = "069ca794-6866-47be-8214-d85ecfa23ada"
+content_hash = "sha256:9ad4ec5d45a6313b03e2e8c46e20fd625c102a5e82c38ce7db86f766c1abed43"
+size = 84509
+mtime_ms = 1796023776984
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:70f91690-827a-49cb-8dbb-d4365fdfc207/069ca794-6866-47be-8214-d85ecfa23ada/7ce8772c-6bbe-40e1-9fac-a0628b6f4b89"
+storage_version_token = "1796023834880675"
+content_type = "text/html"

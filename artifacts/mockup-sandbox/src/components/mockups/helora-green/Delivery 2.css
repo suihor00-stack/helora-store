@@ -1,0 +1,6 @@
+/* Delivery method cards only; all existing layout, typography and form styles stay intact. */
+.hg .hg-delivery-choice.selected {
+  border-color:#213A32;
+  box-shadow:inset 0 0 0 1px #213A32;
+}
+.hg .hg-delivery-choice input { accent-color:#213A32; }

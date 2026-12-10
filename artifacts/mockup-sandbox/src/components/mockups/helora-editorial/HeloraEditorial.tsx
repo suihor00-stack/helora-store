@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { heloraProducts } from "../../../../../../lib/helora-catalog";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -28,74 +29,13 @@ type BagLine = Product & { quantity: number };
 const heroImage = "/__mockup/images/helora-editorial-hero.jpg";
 const detailImage = "/__mockup/images/helora-editorial-detail.jpg";
 
-const products: Product[] = [
-  {
-    id: "01",
-    name: "The Solace Pendant",
-    category: "Necklaces",
-    price: 285,
-    image: heroImage,
-    material: "14k recycled gold · freshwater pearl",
-    note: "A small, luminous anchor.",
-    detail:
-      "Hand-finished in our London studio, the Solace holds one quiet pearl on a fine, adjustable chain.",
-  },
-  {
-    id: "02",
-    name: "Arc Hoops",
-    category: "Earrings",
-    price: 210,
-    image: detailImage,
-    material: "14k recycled gold",
-    note: "Everyday, with a little edge.",
-    detail:
-      "An imperfect circle with a softly hammered surface. Light enough for all-day wear, considered enough to keep.",
-  },
-  {
-    id: "03",
-    name: "Rill Signet",
-    category: "Rings",
-    price: 340,
-    image: heroImage,
-    material: "14k recycled gold · hand-textured",
-    note: "A thumbprint in metal.",
-    detail:
-      "A low, sculpted signet with a hand-drawn line through its face. Each one carries the marks of its making.",
-  },
-  {
-    id: "04",
-    name: "Stillwater Chain",
-    category: "Necklaces",
-    price: 390,
-    image: detailImage,
-    material: "14k recycled gold · 18”",
-    note: "The one you never take off.",
-    detail:
-      "A fine curb chain with a soft, fluid drape. Layer it or let it speak alone.",
-  },
-  {
-    id: "05",
-    name: "Morrow Studs",
-    category: "Earrings",
-    price: 155,
-    image: heroImage,
-    material: "Sterling silver · vermeil",
-    note: "Small light, close to the skin.",
-    detail:
-      "Pebble-like studs made to sit close. Sold as a pair and polished by hand.",
-  },
-  {
-    id: "06",
-    name: "Contour Band",
-    category: "Rings",
-    price: 265,
-    image: detailImage,
-    material: "14k recycled gold",
-    note: "A line that keeps returning.",
-    detail:
-      "A gently undulating band that catches light from every angle. Wear it alone or in a stack.",
-  },
-];
+const products: Product[] = heloraProducts.map(product => ({
+  ...product,
+  price: product.priceMY,
+  image: `/__mockup/images/${product.image}`,
+  note: 'Chosen and finished with care.',
+  detail: 'Jewellery chosen with care, finished and checked by HELORA. Pieces to live in, and keep close.',
+}));
 
 const categories = ["All pieces", "Necklaces", "Earrings", "Rings"];
 
@@ -797,7 +737,7 @@ export function HeloraEditorial() {
       <main className="helora-main">
         <div className="helora-topline">
           <span>Complimentary shipping on orders over $150</span>
-          <span>Made slowly in London</span>
+          <span>Made with care, worn often.</span>
         </div>
         <header className="helora-mobile-header">
           <button
@@ -852,7 +792,7 @@ export function HeloraEditorial() {
               <em>matters.</em>
             </h1>
             <p className="helora-lede">
-              Jewellery for the life you are already living. Made by hand,
+              Jewellery for the life you are already living. Chosen and finished with care,
               meant to gather stories.
             </p>
             <button
@@ -1069,7 +1009,7 @@ export function HeloraEditorial() {
             </article>
             <article className="helora-journal-card">
               <div className="helora-journal-art">
-                <img src={heroImage} alt="A close look at handmade gold jewellery" />
+                <img src={heroImage} alt="A close look at gold-toned jewellery" />
                 <span>Making / 02</span>
               </div>
               <p className="helora-eyebrow">In the studio</p>
@@ -1134,7 +1074,7 @@ export function HeloraEditorial() {
           </div>
           <div className="helora-footer-end">
             <span>© 2024 HELORA London</span>
-            <span>Made slowly, worn often.</span>
+            <span>Made with care, worn often.</span>
           </div>
         </footer>
       </main>

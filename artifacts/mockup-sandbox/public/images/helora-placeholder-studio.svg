@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Grey studio image placeholder">
+  <rect width="600" height="750" fill="#F3F1EC"/>
+  <g fill="none" stroke="#b8b7b2" stroke-width="2">
+    <circle cx="300" cy="333" r="104"/>
+    <path d="M300 229v-52m-87 104-38-38m279 0-38 38M196 333h-52m312 0h-52"/>
+    <path d="M260 495c12-20 26-30 40-30s28 10 40 30"/>
+  </g>
+  <text x="300" y="571" fill="#8a8984" font-family="Arial,sans-serif" font-size="13" letter-spacing="3" text-anchor="middle">STUDIO IMAGE</text>
+</svg>

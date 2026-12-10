@@ -1,6 +1,6 @@
-# [Project name]
+# HELORA Jewellery Store
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+An editorial jewellery storefront with product collections, a shopping bag, journal content, and an enquiry-led Stone Library.
 
 ## Run & Operate
 
@@ -30,7 +30,7 @@ _Populate as you build — non-obvious choices a reader couldn't infer from the 
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Stone Library media production and delivery requirements are documented in `artifacts/jewellery-store/STONE_LIBRARY_MEDIA.md`.
 
 ## User preferences
 
